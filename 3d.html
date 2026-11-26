@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>04 / 3D Graphics — MMS102 Multimedia Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+  <script src="js/main.js" defer></script>
+  <script type="module" src="js/viewer3d.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div class="page-curtain" id="page-curtain" aria-hidden="true"></div>
+  <div class="cursor-ring" id="cursor-ring" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-mark" href="index.html" aria-label="MMS102 Portfolio Home">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>R.S / A.Z</span>
+        <span class="brand-sub">MMS102</span>
+      </a>
+      <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
+        <a class="nav-link" href="index.html"><span class="nav-idx">00</span>Home</a>
+        <a class="nav-link" href="images.html"><span class="nav-idx">01</span>Images</a>
+        <a class="nav-link" href="video.html"><span class="nav-idx">02</span>Video</a>
+        <a class="nav-link" href="audio.html"><span class="nav-idx">03</span>Audio</a>
+        <a class="nav-link" href="3d.html" aria-current="page"><span class="nav-idx">04</span>3D Graphics</a>
+        <a class="nav-link" href="team.html"><span class="nav-idx">05</span>Team</a>
+      </nav>
+      <div class="header-controls">
+        <button type="button" class="icon-btn" id="theme-toggle" aria-pressed="false">LIGHT</button>
+        <button type="button" class="icon-btn" id="motion-toggle" aria-pressed="false">MOTION: ON</button>
+        <button type="button" class="icon-btn menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="primary-nav">MENU</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="page-hero">
+      <div class="container">
+        <div class="page-hero-top">
+          <div>
+            <span class="kicker">04 / 3D Graphics &amp; Interactive WebGL</span>
+            <h1 class="display-title display-lg">INTERACTIVE<br>3D VIEWER<span class="sup-index">04</span></h1>
+            <p class="lead-text">
+              Explore 3D models directly in the browser with Three.js. Rotate, orbit, and zoom using mouse, touch, or keyboard controls, toggle wireframe topology, and switch studio lighting rigs.
+            </p>
+          </div>
+        </div>
+        <div class="protocol-warning" role="status">
+          Important: ES Modules and 3D model loaders require a local HTTP server (<code>python -m http.server 8000</code>). Opening directly via <code>file://</code> is blocked by browser CORS policy.
+        </div>
+      </div>
+    </section>
+
+    <section class="section-pad">
+      <div class="container">
+        <!-- Interactive Three.js 3D Viewer -->
+        <section class="viewer-shell reveal" aria-labelledby="viewer-heading">
+          <div class="viewer-toolbar">
+            <div class="pill-bar" role="group" aria-label="Select 3D model">
+              <button type="button" class="filter-pill is-active" data-model="arrow" aria-pressed="true">01 / Arrow (OBJ + PBR)</button>
+              <button type="button" class="filter-pill" data-model="bow" aria-pressed="false">02 / Wooden Bow (FBX + PBR)</button>
+              <button type="button" class="filter-pill" data-model="saddle" aria-pressed="false">03 / Leather Saddle (FBX + PBR)</button>
+              <button type="button" class="filter-pill" data-model="bird" aria-pressed="false">04 / Stylized Bird (FBX)</button>
+            </div>
+            <div class="header-controls">
+              <button type="button" class="icon-btn" id="v3d-rotate" aria-pressed="true">AUTO-ROTATE: ON</button>
+              <button type="button" class="icon-btn" id="v3d-wire" aria-pressed="false">WIREFRAME</button>
+              <button type="button" class="icon-btn" id="v3d-light">LIGHT: STUDIO</button>
+              <button type="button" class="icon-btn" id="v3d-reset">RESET CAMERA</button>
+            </div>
+          </div>
+
+          <div class="viewer-canvas-wrap" id="viewer-container" tabindex="0" aria-label="Interactive 3D model viewport. Drag to orbit, scroll or pinch to zoom, arrow keys to rotate, plus and minus to zoom.">
+            <div class="viewer-loader" id="viewer-loader">Loading 3D model &amp; PBR textures...</div>
+            <div class="viewer-overlay">
+              <span class="viewer-hint" id="viewer-heading">Drag: Orbit · Scroll/Pinch: Zoom · Right-Drag: Pan · Arrows / + -: Keyboard</span>
+              <span class="viewer-hint" id="viewer-stats">Model: Arrow (OBJ)</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Detailed 3D Model Breakdown Cards -->
+        <div class="work-grid">
+          <article class="work-card span-6 reveal">
+            <div class="work-body">
+              <div class="work-header">
+                <h2 class="work-title">01 — Arrow Prop (OBJ + PBR)<span class="sup-index">01</span></h2>
+                <span class="work-tag">OBJ + BaseColor/Metal/Rough</span>
+              </div>
+              <dl class="work-meta-list">
+                <div><dt>Concept / Purpose</dt><dd>Game-ready medieval/stylized projectile asset built for the Character Design environment scene.</dd></div>
+                <div><dt>Tools &amp; Techniques</dt><dd>3D modeling, UV unwrapping, PBR metallic/roughness texturing, Three.js OBJLoader.</dd></div>
+                <div><dt>Work Performed</dt><dd>Optimized OBJ geometry, linked BaseColor, Metallic, and Roughness maps, and calibrated specular response in WebGL.</dd></div>
+                <div><dt>Author</dt><dd>Rashid Srazhadin — Asset integration, texture optimization, and Three.js PBR setup.</dd></div>
+              </dl>
+            </div>
+          </article>
+
+          <article class="work-card span-6 reveal">
+            <div class="work-body">
+              <div class="work-header">
+                <h2 class="work-title">02 — Wooden Bow (FBX + PBR)<span class="sup-index">02</span></h2>
+                <span class="work-tag">FBX + Normal/Roughness</span>
+              </div>
+              <dl class="work-meta-list">
+                <div><dt>Concept / Purpose</dt><dd>Curved timber bow prop paired with the arrow asset for character equipment storytelling.</dd></div>
+                <div><dt>Tools &amp; Techniques</dt><dd>FBX export, tangent-space Normal mapping, wood grain BaseColor &amp; Roughness calibration.</dd></div>
+                <div><dt>Work Performed</dt><dd>Downscaled 4K textures to web-ready 1024px PBR maps, bound normal/roughness shaders, and normalized pivot scale.</dd></div>
+                <div><dt>Author</dt><dd>Rashid Srazhadin — Scene integration, PBR shader setup, and web optimization.</dd></div>
+              </dl>
+            </div>
+          </article>
+
+          <article class="work-card span-6 reveal">
+            <div class="work-body">
+              <div class="work-header">
+                <h2 class="work-title">03 — Leather Saddle (FBX + PBR)<span class="sup-index">03</span></h2>
+                <span class="work-tag">FBX + Full PBR Stack</span>
+              </div>
+              <dl class="work-meta-list">
+                <div><dt>Concept / Purpose</dt><dd>Detailed equestrian prop showcasing stitched leather, buckles, and multi-material roughness contrast.</dd></div>
+                <div><dt>Tools &amp; Techniques</dt><dd>FBXLoader, BaseColor, Metallic, Normal, and Roughness maps, 3-point studio lighting.</dd></div>
+                <div><dt>Work Performed</dt><dd>Converted 40MB+ raw textures into fast-loading 1024px maps while preserving stitch normal detail.</dd></div>
+                <div><dt>Author</dt><dd>Rashid Srazhadin — Texture pipeline optimization and WebGL material tuning.</dd></div>
+              </dl>
+            </div>
+          </article>
+
+          <article class="work-card span-6 reveal">
+            <div class="work-body">
+              <div class="work-header">
+                <h2 class="work-title">04 — Stylized Bird &amp; Maya Rigging<span class="sup-index">04</span></h2>
+                <span class="work-tag">FBX + rigged.mb</span>
+              </div>
+              <dl class="work-meta-list">
+                <div><dt>Concept / Purpose</dt><dd>Companion creature mesh (<code>bird.fbx</code>) alongside Rashid's character rigging study (<code>rigged.mb</code> in Autodesk Maya).</dd></div>
+                <div><dt>Tools &amp; Techniques</dt><dd>Autodesk Maya skeletal rigging, joint hierarchy, IK/FK controls, FBX export, Three.js shading.</dd></div>
+                <div><dt>Work Performed</dt><dd>Built clean joint hierarchy and control curves in <code>rigged.mb</code> (see turntable in <a href="video.html" style="text-decoration: underline;">Video</a>) and integrated interactive bird FBX preview.</dd></div>
+                <div><dt>Author</dt><dd>Rashid Srazhadin — Character rigging in Maya and WebGL viewer integration.</dd></div>
+              </dl>
+            </div>
+          </article>
+
+          <!-- Reserved Group Slot for Zhaksybaiuly Assyl -->
+          <article class="work-card span-12 reserved-card reveal">
+            <div class="work-body">
+              <div class="work-header">
+                <h2 class="work-title">Teammate Showcase Slot — Zhaksybaiuly Assyl</h2>
+                <span class="work-tag">Group Member Slot</span>
+              </div>
+              <dl class="work-meta-list">
+                <div><dt>Concept / Purpose</dt><dd>Dedicated 3D graphics slot reserved for Zhaksybaiuly Assyl's 3D model, environment prop, or sculpt.</dd></div>
+                <div><dt>Tools &amp; Techniques</dt><dd>Pending teammate glTF/GLB/OBJ/FBX upload.</dd></div>
+                <div><dt>Work Performed</dt><dd>Three.js loader registry and automatic bounding-box camera framing ready for additional models.</dd></div>
+                <div><dt>Author</dt><dd>Zhaksybaiuly Assyl — Contributor (pending media upload).</dd></div>
+              </dl>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div><strong>MMS102 Multimedia Portfolio</strong> — 04 / 3D Graphics</div>
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="index.html">Home</a>
+        <a href="images.html">Images</a>
+        <a href="video.html">Video</a>
+        <a href="audio.html">Audio</a>
+        <a href="3d.html">3D Graphics</a>
+        <a href="team.html">Team &amp; Archive</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

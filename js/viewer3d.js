@@ -1,0 +1,292 @@
+/**
+ * MMS102 — Interactive Three.js 3D Viewer
+ * Supports OBJ + FBX models, PBR textures, OrbitControls (mouse/touch),
+ * keyboard rotation/zoom, wireframe toggle, lighting presets, and camera reset.
+ */
+import * as THREE from "three";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+import { OBJLoader } from "three/addons/loaders/OBJLoader.js";
+import { FBXLoader } from "three/addons/loaders/FBXLoader.js";
+
+const container = document.getElementById("viewer-container");
+const loaderEl = document.getElementById("viewer-loader");
+const statsEl = document.getElementById("viewer-stats");
+const modelButtons = document.querySelectorAll("[data-model]");
+const rotateBtn = document.getElementById("v3d-rotate");
+const wireBtn = document.getElementById("v3d-wire");
+const lightBtn = document.getElementById("v3d-light");
+const resetBtn = document.getElementById("v3d-reset");
+
+if (container) {
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(42, container.clientWidth / container.clientHeight, 0.05, 200);
+  camera.position.set(2.6, 1.8, 3.2);
+
+  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.setSize(container.clientWidth, container.clientHeight);
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.15;
+  container.appendChild(renderer.domElement);
+
+  const controls = new OrbitControls(camera, renderer.domElement);
+  controls.enableDamping = true;
+  controls.dampingFactor = 0.06;
+  controls.enablePan = true;
+  controls.minDistance = 0.8;
+  controls.maxDistance = 12;
+  controls.autoRotate = true;
+  controls.autoRotateSpeed = 1.4;
+
+  // Studio Lighting
+  const hemiLight = new THREE.HemisphereLight(0xf6f6ff, 0x1a1a24, 1.1);
+  scene.add(hemiLight);
+
+  const keyLight = new THREE.DirectionalLight(0xffffff, 2.2);
+  keyLight.position.set(4, 6, 4);
+  scene.add(keyLight);
+
+  const rimLight = new THREE.DirectionalLight(0xd4ff2a, 1.3);
+  rimLight.position.set(-4, 3, -4);
+  scene.add(rimLight);
+
+  const fillLight = new THREE.DirectionalLight(0x88aaff, 0.8);
+  fillLight.position.set(0, -2, 4);
+  scene.add(fillLight);
+
+  // Subtle Grid Floor
+  const grid = new THREE.GridHelper(8, 24, 0x444452, 0x22222a);
+  grid.position.y = -0.9;
+  scene.add(grid);
+
+  const texLoader = new THREE.TextureLoader();
+  const objLoader = new OBJLoader();
+  const fbxLoader = new FBXLoader();
+
+  let currentRoot = null;
+  let wireframeEnabled = false;
+  let lightPresetIdx = 0;
+
+  const MODELS = {
+    arrow: {
+      label: "Arrow (OBJ + PBR)",
+      type: "obj",
+      path: "assets/models/arrow/arrow.obj",
+      textures: {
+        map: "assets/models/arrow/basecolor.jpg",
+        metalnessMap: "assets/models/arrow/metallic.jpg",
+        roughnessMap: "assets/models/arrow/roughness.jpg"
+      }
+    },
+    bow: {
+      label: "Wooden Bow (FBX + PBR)",
+      type: "fbx",
+      path: "assets/models/bow/wooden_bow.fbx",
+      textures: {
+        map: "assets/models/bow/basecolor.jpg",
+        normalMap: "assets/models/bow/normal.jpg",
+        roughnessMap: "assets/models/bow/roughness.jpg"
+      }
+    },
+    saddle: {
+      label: "Leather Saddle (FBX + PBR)",
+      type: "fbx",
+      path: "assets/models/saddle/saddle.fbx",
+      textures: {
+        map: "assets/models/saddle/basecolor.jpg",
+        metalnessMap: "assets/models/saddle/metallic.jpg",
+        normalMap: "assets/models/saddle/normal.jpg",
+        roughnessMap: "assets/models/saddle/roughness.jpg"
+      }
+    },
+    bird: {
+      label: "Stylized Bird (FBX)",
+      type: "fbx",
+      path: "assets/models/bird/bird.fbx",
+      textures: null
+    }
+  };
+
+  function loadTex(url, isColor = false) {
+    const t = texLoader.load(url);
+    if (isColor) t.colorSpace = THREE.SRGBColorSpace;
+    return t;
+  }
+
+  function fitCameraToObject(obj) {
+    const box = new THREE.Box3().setFromObject(obj);
+    const size = box.getSize(new THREE.Vector3());
+    const center = box.getCenter(new THREE.Vector3());
+    const maxDim = Math.max(size.x, size.y, size.z) || 1;
+    const scale = 2.1 / maxDim;
+
+    obj.scale.multiplyScalar(scale);
+    box.setFromObject(obj);
+    box.getCenter(center);
+
+    obj.position.sub(center);
+    obj.position.y += 0.05;
+
+    controls.target.set(0, 0, 0);
+    camera.position.set(2.5, 1.5, 3.0);
+    controls.update();
+  }
+
+  function applyMaterial(obj, cfg) {
+    let mat;
+    if (cfg.textures) {
+      mat = new THREE.MeshStandardMaterial({
+        map: cfg.textures.map ? loadTex(cfg.textures.map, true) : null,
+        normalMap: cfg.textures.normalMap ? loadTex(cfg.textures.normalMap) : null,
+        roughnessMap: cfg.textures.roughnessMap ? loadTex(cfg.textures.roughnessMap) : null,
+        metalnessMap: cfg.textures.metalnessMap ? loadTex(cfg.textures.metalnessMap) : null,
+        metalness: cfg.textures.metalnessMap ? 0.85 : 0.15,
+        roughness: 0.75,
+        wireframe: wireframeEnabled
+      });
+    } else {
+      mat = new THREE.MeshStandardMaterial({
+        color: 0xd9d6ce,
+        metalness: 0.2,
+        roughness: 0.45,
+        wireframe: wireframeEnabled
+      });
+    }
+
+    obj.traverse((child) => {
+      if (child.isMesh) {
+        child.material = mat;
+        child.castShadow = true;
+        child.receiveShadow = true;
+      }
+    });
+  }
+
+  function loadModel(key) {
+    const cfg = MODELS[key];
+    if (!cfg) return;
+    loaderEl.classList.remove("is-hidden");
+    loaderEl.textContent = `Loading ${cfg.label}...`;
+
+    if (currentRoot) {
+      scene.remove(currentRoot);
+      currentRoot = null;
+    }
+
+    const onLoaded = (obj) => {
+      applyMaterial(obj, cfg);
+      fitCameraToObject(obj);
+      scene.add(obj);
+      currentRoot = obj;
+      loaderEl.classList.add("is-hidden");
+      if (statsEl) statsEl.textContent = `Model: ${cfg.label}`;
+    };
+
+    const onError = (err) => {
+      console.error(err);
+      loaderEl.textContent = "Could not load 3D model. Run via local HTTP server (python -m http.server 8000).";
+    };
+
+    if (cfg.type === "obj") {
+      objLoader.load(cfg.path, onLoaded, undefined, onError);
+    } else {
+      fbxLoader.load(cfg.path, onLoaded, undefined, onError);
+    }
+  }
+
+  modelButtons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      modelButtons.forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle("is-active", active);
+        b.setAttribute("aria-pressed", String(active));
+      });
+      loadModel(btn.dataset.model);
+    });
+  });
+
+  rotateBtn?.addEventListener("click", () => {
+    controls.autoRotate = !controls.autoRotate;
+    rotateBtn.setAttribute("aria-pressed", String(controls.autoRotate));
+    rotateBtn.textContent = controls.autoRotate ? "AUTO-ROTATE: ON" : "AUTO-ROTATE: OFF";
+  });
+
+  wireBtn?.addEventListener("click", () => {
+    wireframeEnabled = !wireframeEnabled;
+    wireBtn.setAttribute("aria-pressed", String(wireframeEnabled));
+    if (currentRoot) {
+      currentRoot.traverse((c) => {
+        if (c.isMesh && c.material) c.material.wireframe = wireframeEnabled;
+      });
+    }
+  });
+
+  const LIGHT_PRESETS = [
+    { name: "STUDIO", key: 0xffffff, rim: 0xd4ff2a, hemi: 1.1 },
+    { name: "WARM", key: 0xffd7a8, rim: 0xff7b39, hemi: 0.9 },
+    { name: "CYBER RIM", key: 0x99ccff, rim: 0xd4ff2a, hemi: 0.65 }
+  ];
+
+  lightBtn?.addEventListener("click", () => {
+    lightPresetIdx = (lightPresetIdx + 1) % LIGHT_PRESETS.length;
+    const p = LIGHT_PRESETS[lightPresetIdx];
+    keyLight.color.setHex(p.key);
+    rimLight.color.setHex(p.rim);
+    hemiLight.intensity = p.hemi;
+    lightBtn.textContent = `LIGHT: ${p.name}`;
+  });
+
+  resetBtn?.addEventListener("click", () => {
+    camera.position.set(2.5, 1.5, 3.0);
+    controls.target.set(0, 0, 0);
+    controls.update();
+  });
+
+  // Keyboard support when viewport focused
+  container.addEventListener("keydown", (e) => {
+    const step = 0.14;
+    if (e.key === "ArrowLeft") {
+      if (currentRoot) currentRoot.rotation.y -= step;
+      e.preventDefault();
+    } else if (e.key === "ArrowRight") {
+      if (currentRoot) currentRoot.rotation.y += step;
+      e.preventDefault();
+    } else if (e.key === "ArrowUp") {
+      if (currentRoot) currentRoot.rotation.x -= step;
+      e.preventDefault();
+    } else if (e.key === "ArrowDown") {
+      if (currentRoot) currentRoot.rotation.x += step;
+      e.preventDefault();
+    } else if (e.key === "+" || e.key === "=") {
+      camera.position.multiplyScalar(0.9);
+      e.preventDefault();
+    } else if (e.key === "-") {
+      camera.position.multiplyScalar(1.1);
+      e.preventDefault();
+    }
+  });
+
+  window.addEventListener("resize", () => {
+    const w = container.clientWidth;
+    const h = container.clientHeight;
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+    renderer.setSize(w, h);
+  });
+
+  function animate() {
+    requestAnimationFrame(animate);
+    const reduced =
+      document.documentElement.getAttribute("data-motion") === "reduced" ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduced) {
+      controls.autoRotate = false;
+    }
+    controls.update();
+    renderer.render(scene, camera);
+  }
+
+  loadModel("arrow");
+  animate();
+}
