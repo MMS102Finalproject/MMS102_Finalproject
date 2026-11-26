@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>05 / Team &amp; Archive — MMS102 Multimedia Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div class="page-curtain" id="page-curtain" aria-hidden="true"></div>
+  <div class="cursor-ring" id="cursor-ring" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-mark" href="index.html" aria-label="MMS102 Portfolio Home">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>R.S / A.Z</span>
+        <span class="brand-sub">MMS102</span>
+      </a>
+      <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
+        <a class="nav-link" href="index.html"><span class="nav-idx">00</span>Home</a>
+        <a class="nav-link" href="images.html"><span class="nav-idx">01</span>Images</a>
+        <a class="nav-link" href="video.html"><span class="nav-idx">02</span>Video</a>
+        <a class="nav-link" href="audio.html"><span class="nav-idx">03</span>Audio</a>
+        <a class="nav-link" href="3d.html"><span class="nav-idx">04</span>3D Graphics</a>
+        <a class="nav-link" href="team.html" aria-current="page"><span class="nav-idx">05</span>Team</a>
+      </nav>
+      <div class="header-controls">
+        <button type="button" class="icon-btn" id="theme-toggle" aria-pressed="false">LIGHT</button>
+        <button type="button" class="icon-btn" id="motion-toggle" aria-pressed="false">MOTION: ON</button>
+        <button type="button" class="icon-btn menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="primary-nav">MENU</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="page-hero">
+      <div class="container">
+        <span class="kicker">05 / Group Contributions &amp; Engineering Archive</span>
+        <h1 class="display-title display-lg">TEAM &amp; BEYOND<br>MULTIMEDIA<span class="sup-index">09</span></h1>
+        <p class="lead-text">
+          Transparent breakdown of group responsibilities for MMS102 alongside Rashid Srazhadin's broader software, AI, and web engineering projects.
+        </p>
+      </div>
+    </section>
+
+    <section class="section-pad">
+      <div class="container">
+        <div style="margin-bottom: 1.5rem;">
+          <span class="kicker">MMS102 Group Documentation</span>
+          <h2 class="display-title display-md">TEAM CONTRIBUTIONS</h2>
+        </div>
+
+        <div class="table-wrap reveal" style="margin-bottom: 4rem;">
+          <table class="contrib-table">
+            <thead>
+              <tr>
+                <th>Student name</th>
+                <th>Area of responsibility</th>
+                <th>Specific work completed</th>
+                <th>Related files or website sections</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Rashid Srazhadin</strong></td>
+                <td>Website Architecture, Design System, Canvas 2D, Three.js &amp; Multimedia Production</td>
+                <td>Designed and built the multi-page editorial UI, dark/light themes, reduced-motion controls, Canvas 2D Hero &amp; Before/After Grade Lab, Web Audio spectrum visualizer, Three.js OBJ/FBX PBR viewer, and produced/optimized all VFX videos, character renders, engine audio mixes, and 3D assets.</td>
+                <td><code>index.html</code>, <code>images.html</code>, <code>video.html</code>, <code>audio.html</code>, <code>3d.html</code>, <code>team.html</code>, <code>css/style.css</code>, <code>js/*.js</code>, <code>assets/*</code></td>
+              </tr>
+              <tr>
+                <td><strong>Zhaksybaiuly Assyl</strong></td>
+                <td>Group Media Production &amp; Content Integration</td>
+                <td>Co-creator of the MMS102 group portfolio. Dedicated showcase slots and contribution structure are prepared across Image Editing, Video Editing, Audio Editing, and 3D Graphics for Assyl's media deliverables and testing/QA review.</td>
+                <td><code>images.html</code>, <code>video.html</code>, <code>audio.html</code>, <code>3d.html</code>, <code>CONTRIBUTION_REPORT.md</code></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div style="margin-bottom: 1.75rem;">
+          <span class="kicker">Software, AI &amp; Web Systems</span>
+          <h2 class="display-title display-md">ENGINEERING ARCHIVE</h2>
+          <p class="lead-text">Selected interactive web, AI, and desktop systems built by Rashid Srazhadin.</p>
+        </div>
+
+        <div class="work-grid">
+          <article class="work-card span-6 reveal">
+            <div class="work-body">
+              <div class="work-header">
+                <h3 class="work-title">PDT / PDD Test Preparation Platform</h3>
+                <span class="work-tag">Live Web App</span>
+              </div>
+              <p class="lead-text" style="font-size: 0.92rem;">
+                Interactive driving-theory preparation platform with AI-powered explanations and a browser-based driving circuit simulator.
+              </p>
+              <div style="margin-top: auto; padding-top: 0.75rem;">
+                <a class="btn btn-primary" href="https://pdd-tests.pages.dev/" target="_blank" rel="noopener noreferrer">Open pdd-tests.pages.dev ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="work-card span-6 reveal">
+            <div class="work-body">
+              <div class="work-header">
+                <h3 class="work-title">GeoAI Lab (GeoChem AI)</h3>
+                <span class="work-tag">Python · Multi-Agent AI</span>
+              </div>
+              <p class="lead-text" style="font-size: 0.92rem;">
+                Local multi-agent Python system automating geochemical anomaly detection and ICP-MS dataset analysis for mineral exploration.
+              </p>
+            </div>
+          </article>
+
+          <article class="work-card span-4 reveal">
+            <div class="work-body">
+              <div class="work-header">
+                <h3 class="work-title">SDU Portal Bridge</h3>
+                <span class="work-tag">Browser Extension</span>
+              </div>
+              <p class="lead-text" style="font-size: 0.9rem;">
+                Workflow extension streamlining student portal navigation and schedule/grade access at SDU University.
+              </p>
+            </div>
+          </article>
+
+          <article class="work-card span-4 reveal">
+            <div class="work-body">
+              <div class="work-header">
+                <h3 class="work-title">Fast Local File Delivery</h3>
+                <span class="work-tag">LAN Web Tool</span>
+              </div>
+              <p class="lead-text" style="font-size: 0.9rem;">
+                High-speed local network file transfer utility for moving large video and 3D production files across devices.
+              </p>
+            </div>
+          </article>
+
+          <article class="work-card span-4 reveal">
+            <div class="work-body">
+              <div class="work-header">
+                <h3 class="work-title">01OBD_Sim &amp; Engine Audio</h3>
+                <span class="work-tag">C++ / Acoustics</span>
+              </div>
+              <p class="lead-text" style="font-size: 0.9rem;">
+                Real-time engine simulation and acoustic sound-library tuning (featured in <a href="audio.html" style="text-decoration: underline;">03 / Audio</a>).
+              </p>
+            </div>
+          </article>
+
+          <article class="work-card span-4 reveal">
+            <div class="work-body">
+              <div class="work-header">
+                <h3 class="work-title">DFM Wave Portal</h3>
+                <span class="work-tag">3D / CAD Web</span>
+              </div>
+              <p class="lead-text" style="font-size: 0.9rem;">
+                Design-for-manufacturing portal generating 3D assembly guides and 4-sheet CNC nesting maps (featured in <a href="images.html" style="text-decoration: underline;">01 / Images</a>).
+              </p>
+            </div>
+          </article>
+
+          <article class="work-card span-4 reveal">
+            <div class="work-body">
+              <div class="work-header">
+                <h3 class="work-title">AnyDeskMine AI &amp; ScreenTime</h3>
+                <span class="work-tag">Desktop / Automation</span>
+              </div>
+              <p class="lead-text" style="font-size: 0.9rem;">
+                AI-assisted remote workflow tooling and lightweight desktop screen-time telemetry with Rainmeter integration.
+              </p>
+            </div>
+          </article>
+
+          <article class="work-card span-4 reveal">
+            <div class="work-body">
+              <div class="work-header">
+                <h3 class="work-title">USPP / DSSOU Systems</h3>
+                <span class="work-tag">Desktop UI &amp; Assets</span>
+              </div>
+              <p class="lead-text" style="font-size: 0.9rem;">
+                Testing and educational simulation tooling with custom restored emblem graphics (featured in <a href="images.html" style="text-decoration: underline;">01 / Images</a>).
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div><strong>MMS102 Multimedia Portfolio</strong> — 05 / Team &amp; Archive</div>
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="index.html">Home</a>
+        <a href="images.html">Images</a>
+        <a href="video.html">Video</a>
+        <a href="audio.html">Audio</a>
+        <a href="3d.html">3D Graphics</a>
+        <a href="team.html">Team &amp; Archive</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

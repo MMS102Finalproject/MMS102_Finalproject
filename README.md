@@ -1,0 +1,46 @@
+# MMS102 Final Project — Multimedia Portfolio Website
+
+An interactive, multi-page editorial studio portfolio presenting multimedia works across **Image Editing**, **Video Editing**, **Audio Editing**, and **3D Graphics**.
+
+## Team Members
+- **Rashid Srazhadin** — Website Architecture, Design System, Canvas 2D, Three.js 3D Viewer, 3D/VFX/Audio Production
+- **Zhaksybaiuly Assyl** — Group Co-Creator (reserved showcase slots across all four media sections)
+
+*(GitHub usernames can be added here prior to final repository submission.)*
+
+---
+
+## Launch Instructions (Local Web Server)
+Because the **3D Graphics Viewer** (`OBJLoader`, `FBXLoader`, ES Modules) and **Web Audio API** (`AnalyserNode`) require HTTP origin access (blocked by browser CORS on `file://`), run the site using a local web server:
+
+```powershell
+cd mms102-multimedia-portfolio
+python -m http.server 8000
+```
+
+Then open **`http://localhost:8000`** in Chrome, Edge, or Firefox.
+
+---
+
+## Multi-Page Structure
+- `index.html` — Home introduction, Canvas 2D kinetic vector field, 4 media portals, and showreel preview
+- `images.html` — 01 / Image Editing: 11 renders & diagrams, aspect-preserving fullscreen lightbox, and interactive Canvas 2D Before/After & Color Grading Lab
+- `video.html` — 02 / Video Editing: 7 VFX/simulation/motion videos with direct playback, full-screen support, and production credits
+- `audio.html` — 03 / Audio Editing: 6 normalized audio tracks (VFX mixes & OBD Engine Sim synthesis) + live Canvas 2D Web Audio spectrum visualizer
+- `3d.html` — 04 / 3D Graphics: Interactive Three.js PBR model viewer (Arrow OBJ, Wooden Bow FBX, Leather Saddle FBX, Stylized Bird FBX) + Maya rigging notes
+- `team.html` — 05 / Team Contributions table & Engineering Archive
+
+---
+
+## Canvas 2D, Animations & Technologies Used
+1. **Canvas 2D API:**
+   - `js/home-canvas.js`: Interactive kinetic vector/dot field reacting to cursor proximity.
+   - `js/images.js`: Interactive Before/After split-wipe comparison and live exposure/contrast/saturation/tint grading on `<canvas>`.
+   - `js/audio.js`: Real-time Web Audio API `AnalyserNode` frequency & waveform visualizer with 3 modes (`Spectrum Bars`, `Oscilloscope`, `Radial Pulse`).
+2. **Website Interface Animations:**
+   - Implemented with CSS transitions (`cubic-bezier(0.16, 1, 0.3, 1)`), `IntersectionObserver` scroll reveals (`.reveal`), subtle magnetic buttons, custom desktop cursor ring, and smooth multi-page curtain transitions (`js/main.js`).
+   - Respects `prefers-reduced-motion: reduce` and includes a manual **MOTION: ON/OFF** toggle in the header, plus **DARK/LIGHT** theme switching.
+3. **Libraries & External Code:**
+   - **Three.js (`0.170.0`)** via jsDelivr CDN (`three`, `OrbitControls`, `OBJLoader`, `FBXLoader`) for interactive WebGL 3D viewing.
+   - **Google Fonts**: `Syne`, `Plus Jakarta Sans`, `JetBrains Mono`.
+   - **FFmpeg**: Used during build preparation to transcode videos to web-optimized H.264 (`-movflags +faststart`), normalize audio (`loudnorm`), and resize PBR textures to `<= 1024px`.
