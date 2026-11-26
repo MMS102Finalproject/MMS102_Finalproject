@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>03 / Audio Editing — MMS102 Multimedia Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
+  <script src="js/audio.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div class="page-curtain" id="page-curtain" aria-hidden="true"></div>
+  <div class="cursor-ring" id="cursor-ring" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-mark" href="index.html" aria-label="MMS102 Portfolio Home">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>R.S / A.Z</span>
+        <span class="brand-sub">MMS102</span>
+      </a>
+      <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
+        <a class="nav-link" href="index.html"><span class="nav-idx">00</span>Home</a>
+        <a class="nav-link" href="images.html"><span class="nav-idx">01</span>Images</a>
+        <a class="nav-link" href="video.html"><span class="nav-idx">02</span>Video</a>
+        <a class="nav-link" href="audio.html" aria-current="page"><span class="nav-idx">03</span>Audio</a>
+        <a class="nav-link" href="3d.html"><span class="nav-idx">04</span>3D Graphics</a>
+        <a class="nav-link" href="team.html"><span class="nav-idx">05</span>Team</a>
+      </nav>
+      <div class="header-controls">
+        <button type="button" class="icon-btn" id="theme-toggle" aria-pressed="false">LIGHT</button>
+        <button type="button" class="icon-btn" id="motion-toggle" aria-pressed="false">MOTION: ON</button>
+        <button type="button" class="icon-btn menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="primary-nav">MENU</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="page-hero">
+      <div class="container">
+        <div class="page-hero-top">
+          <div>
+            <span class="kicker">03 / Audio Editing &amp; Sound Design</span>
+            <h1 class="display-title display-lg">ACOUSTIC MIXES<br>&amp; ENGINE SYNTH<span class="sup-index">06</span></h1>
+            <p class="lead-text">
+              Normalized VFX sound mixes and OBD Engine Simulator acoustic synthesis samples. Press Play on any track to drive the real-time Web Audio + Canvas 2D spectrum visualizer below.
+            </p>
+          </div>
+          <div class="pill-bar" role="group" aria-label="Filter audio tracks">
+            <button type="button" class="filter-pill is-active" data-filter="all" aria-pressed="true">All (6)</button>
+            <button type="button" class="filter-pill" data-filter="vfx-mix" aria-pressed="false">VFX Sound Mixes</button>
+            <button type="button" class="filter-pill" data-filter="engine-sim" aria-pressed="false">Engine Acoustics</button>
+          </div>
+        </div>
+        <div class="protocol-warning" role="status">
+          Note: Real-time Web Audio frequency analysis requires running via a local HTTP server (<code>python -m http.server 8000</code>). Audio playback still works directly.
+        </div>
+      </div>
+    </section>
+
+    <section class="section-pad">
+      <div class="container">
+        <!-- Real-Time Canvas 2D Audio Visualizer -->
+        <section class="lab-panel reveal" aria-labelledby="viz-title">
+          <div class="page-hero-top" style="margin-bottom: 1.25rem;">
+            <div>
+              <span class="kicker">Canvas 2D + Web Audio API</span>
+              <h2 class="display-title display-md" id="viz-title" style="margin-bottom: 0.2rem;">REAL-TIME SPECTRUM ANALYZER</h2>
+              <p class="lead-text" id="now-playing-label" style="font-size: 0.92rem;">Ready — select any track below to visualize frequencies.</p>
+            </div>
+            <div class="pill-bar" role="group" aria-label="Visualizer mode">
+              <button type="button" class="filter-pill is-active" data-viz-mode="bars" aria-pressed="true">Spectrum Bars</button>
+              <button type="button" class="filter-pill" data-viz-mode="wave" aria-pressed="false">Oscilloscope</button>
+              <button type="button" class="filter-pill" data-viz-mode="radial" aria-pressed="false">Radial Pulse</button>
+            </div>
+          </div>
+          <div class="canvas-stage">
+            <canvas id="audio-canvas" width="1120" height="280" aria-label="Live Canvas 2D audio frequency visualizer"></canvas>
+          </div>
+        </section>
+
+        <!-- Track List -->
+        <div class="work-grid" id="audio-list">
+          <article class="track-card work-card span-6 reveal" data-category="vfx-mix">
+            <div class="work-header">
+              <h2 class="work-title">VFX Master Reel — Stereo Mix<span class="sup-index">01</span></h2>
+              <span class="work-tag">VFX Mix · 2m 19s</span>
+            </div>
+            <div class="track-controls">
+              <button type="button" class="btn btn-primary track-play" aria-label="Play VFX Master Reel Stereo Mix">PLAY</button>
+              <input type="range" class="track-seek" min="0" max="100" value="0" aria-label="Seek track position">
+              <span class="track-time">0:00 / 0:00</span>
+              <button type="button" class="icon-btn track-mute" aria-label="Mute or unmute track">MUTE</button>
+            </div>
+            <audio preload="metadata" src="assets/audio/vfx_reel_mix.mp3"></audio>
+            <dl class="work-meta-list">
+              <div><dt>Concept / Purpose</dt><dd>Full-length audiovisual soundtrack unifying impact SFX, transitions, and music pacing for the VFX showreel.</dd></div>
+              <div><dt>Tools &amp; Techniques</dt><dd>Premiere Pro, FFmpeg EBU R128 loudness normalization (<code>loudnorm</code>), crossfades, dynamic range balance.</dd></div>
+              <div><dt>Work Performed</dt><dd>Extracted and balanced dialogue/SFX stems against music bed, added smooth fades, and normalized output to broadcast loudness.</dd></div>
+              <div><dt>Author</dt><dd>Rashid Srazhadin — Sound editing, mixing, and loudness mastering.</dd></div>
+            </dl>
+          </article>
+
+          <article class="track-card work-card span-6 reveal" data-category="vfx-mix">
+            <div class="work-header">
+              <h2 class="work-title">Rigid-Body Destruction — Impact SFX<span class="sup-index">02</span></h2>
+              <span class="work-tag">VFX Mix · 14s</span>
+            </div>
+            <div class="track-controls">
+              <button type="button" class="btn btn-primary track-play" aria-label="Play Rigid-Body Destruction Impact SFX">PLAY</button>
+              <input type="range" class="track-seek" min="0" max="100" value="0" aria-label="Seek track position">
+              <span class="track-time">0:00 / 0:00</span>
+              <button type="button" class="icon-btn track-mute" aria-label="Mute or unmute track">MUTE</button>
+            </div>
+            <audio preload="metadata" src="assets/audio/destruction_sfx.mp3"></audio>
+            <dl class="work-meta-list">
+              <div><dt>Concept / Purpose</dt><dd>Give physical weight and sub-bass punch to simulated structural collapse and debris scatter.</dd></div>
+              <div><dt>Tools &amp; Techniques</dt><dd>Multi-layer impact Foley, low-end transient shaping, FFmpeg loudness normalization.</dd></div>
+              <div><dt>Work Performed</dt><dd>Aligned fracture transients to visual keyframes, layered debris tail sounds, and cleaned clipping peaks.</dd></div>
+              <div><dt>Author</dt><dd>Rashid Srazhadin — SFX layering, timing, and mastering.</dd></div>
+            </dl>
+          </article>
+
+          <article class="track-card work-card span-6 reveal" data-category="vfx-mix">
+            <div class="work-header">
+              <h2 class="work-title">Porsche Assembly — Mechanical Whooshes<span class="sup-index">03</span></h2>
+              <span class="work-tag">VFX Mix · 17s</span>
+            </div>
+            <div class="track-controls">
+              <button type="button" class="btn btn-primary track-play" aria-label="Play Porsche Assembly Mechanical Whooshes">PLAY</button>
+              <input type="range" class="track-seek" min="0" max="100" value="0" aria-label="Seek track position">
+              <span class="track-time">0:00 / 0:00</span>
+              <button type="button" class="icon-btn track-mute" aria-label="Mute or unmute track">MUTE</button>
+            </div>
+            <audio preload="metadata" src="assets/audio/porsche_sfx.mp3"></audio>
+            <dl class="work-meta-list">
+              <div><dt>Concept / Purpose</dt><dd>Synchronized mechanical lock-in cues and aerodynamic risers for the procedural Porsche reveal.</dd></div>
+              <div><dt>Tools &amp; Techniques</dt><dd>Keyframe-locked SFX editing, stereo panning, fade-in/out envelopes, loudness normalization.</dd></div>
+              <div><dt>Work Performed</dt><dd>Timed metallic snap cues to chassis assembly beats and smoothed tail reverb.</dd></div>
+              <div><dt>Author</dt><dd>Rashid Srazhadin — Sound design and sync editing.</dd></div>
+            </dl>
+          </article>
+
+          <article class="track-card work-card span-6 reveal" data-category="engine-sim">
+            <div class="work-header">
+              <h2 class="work-title">OBD Engine Sim — Smooth Idle Synthesis<span class="sup-index">04</span></h2>
+              <span class="work-tag">Engine Sim · 10s</span>
+            </div>
+            <div class="track-controls">
+              <button type="button" class="btn btn-primary track-play" aria-label="Play OBD Engine Sim Smooth Idle Synthesis">PLAY</button>
+              <input type="range" class="track-seek" min="0" max="100" value="0" aria-label="Seek track position">
+              <span class="track-time">0:00 / 0:00</span>
+              <button type="button" class="icon-btn track-mute" aria-label="Mute or unmute track">MUTE</button>
+            </div>
+            <audio preload="metadata" src="assets/audio/obd_engine_idle_smooth.mp3"></audio>
+            <dl class="work-meta-list">
+              <div><dt>Concept / Purpose</dt><dd>Synthesized low-RPM combustion acoustic loop built for the 01OBD_Sim real-time engine simulator.</dd></div>
+              <div><dt>Tools &amp; Techniques</dt><dd>Engine-Sim acoustic pipeline, seamless loop stitching, fade-in/out envelopes, loudness normalization.</dd></div>
+              <div><dt>Work Performed</dt><dd>Selected clean harmonic impulse sample, stitched seamless 10s loop with 0.4s/0.8s fades, and normalized gain.</dd></div>
+              <div><dt>Author</dt><dd>Rashid Srazhadin — Acoustic tuning, loop editing, and normalization.</dd></div>
+            </dl>
+          </article>
+
+          <article class="track-card work-card span-6 reveal" data-category="engine-sim">
+            <div class="work-header">
+              <h2 class="work-title">OBD Engine Sim — Mid-Range Harmonics<span class="sup-index">05</span></h2>
+              <span class="work-tag">Engine Sim · 10s</span>
+            </div>
+            <div class="track-controls">
+              <button type="button" class="btn btn-primary track-play" aria-label="Play OBD Engine Sim Mid-Range Harmonics">PLAY</button>
+              <input type="range" class="track-seek" min="0" max="100" value="0" aria-label="Seek track position">
+              <span class="track-time">0:00 / 0:00</span>
+              <button type="button" class="icon-btn track-mute" aria-label="Mute or unmute track">MUTE</button>
+            </div>
+            <audio preload="metadata" src="assets/audio/obd_engine_midrange.mp3"></audio>
+            <dl class="work-meta-list">
+              <div><dt>Concept / Purpose</dt><dd>Capture mid-RPM exhaust resonance for dynamic pitch/load blending in the OBD simulator.</dd></div>
+              <div><dt>Tools &amp; Techniques</dt><dd>Harmonic wavetable looping, crossfade smoothing, spectral balance.</dd></div>
+              <div><dt>Work Performed</dt><dd>Eliminated loop boundary clicks, applied smooth entry/exit fades, and encoded MP3 demo stream.</dd></div>
+              <div><dt>Author</dt><dd>Rashid Srazhadin — Sound library curation and audio editing.</dd></div>
+            </dl>
+          </article>
+
+          <article class="track-card work-card span-6 reveal" data-category="engine-sim">
+            <div class="work-header">
+              <h2 class="work-title">OBD Engine Sim — EQ-Adjusted Exhaust<span class="sup-index">06</span></h2>
+              <span class="work-tag">Engine Sim · 10s</span>
+            </div>
+            <div class="track-controls">
+              <button type="button" class="btn btn-primary track-play" aria-label="Play OBD Engine Sim EQ-Adjusted Exhaust">PLAY</button>
+              <input type="range" class="track-seek" min="0" max="100" value="0" aria-label="Seek track position">
+              <span class="track-time">0:00 / 0:00</span>
+              <button type="button" class="icon-btn track-mute" aria-label="Mute or unmute track">MUTE</button>
+            </div>
+            <audio preload="metadata" src="assets/audio/obd_engine_eq_tuned.mp3"></audio>
+            <dl class="work-meta-list">
+              <div><dt>Concept / Purpose</dt><dd>Demonstrate parametric EQ shaping to tame harsh 2–4 kHz resonances while preserving low-end growl.</dd></div>
+              <div><dt>Tools &amp; Techniques</dt><dd>Parametric equalization, noise reduction, loop envelope shaping, loudness normalization.</dd></div>
+              <div><dt>Work Performed</dt><dd>Applied EQ attenuation on resonant peaks, stitched clean 10s demonstration loop, and balanced stereo level.</dd></div>
+              <div><dt>Author</dt><dd>Rashid Srazhadin — EQ processing and audio mastering.</dd></div>
+            </dl>
+          </article>
+
+          <!-- Reserved Group Slot for Zhaksybaiuly Assyl -->
+          <article class="track-card work-card span-12 reserved-card reveal" data-category="all">
+            <div class="work-header">
+              <h2 class="work-title">Teammate Showcase Slot — Zhaksybaiuly Assyl</h2>
+              <span class="work-tag">Group Member Slot</span>
+            </div>
+            <dl class="work-meta-list">
+              <div><dt>Concept / Purpose</dt><dd>Dedicated audio slot reserved for Zhaksybaiuly Assyl's podcast edit, soundscape, or music mix.</dd></div>
+              <div><dt>Tools &amp; Techniques</dt><dd>Pending teammate audio upload (Audition / Audacity / FL Studio).</dd></div>
+              <div><dt>Work Performed</dt><dd>Accessible custom player controls and Web Audio Canvas 2D visualizer integration ready for immediate track insertion.</dd></div>
+              <div><dt>Author</dt><dd>Zhaksybaiuly Assyl — Contributor (pending media upload).</dd></div>
+            </dl>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div><strong>MMS102 Multimedia Portfolio</strong> — 03 / Audio Editing</div>
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="index.html">Home</a>
+        <a href="images.html">Images</a>
+        <a href="video.html">Video</a>
+        <a href="audio.html">Audio</a>
+        <a href="3d.html">3D Graphics</a>
+        <a href="team.html">Team &amp; Archive</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
