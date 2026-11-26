@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MMS102 — Multimedia Portfolio | Rashid Srazhadin &amp; Zhaksybaiuly Assyl</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
+  <script src="js/home-canvas.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div class="page-curtain" id="page-curtain" aria-hidden="true"></div>
+  <div class="cursor-ring" id="cursor-ring" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-mark" href="index.html" aria-label="MMS102 Portfolio Home">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>R.S / A.Z</span>
+        <span class="brand-sub">MMS102</span>
+      </a>
+
+      <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
+        <a class="nav-link" href="index.html" aria-current="page"><span class="nav-idx">00</span>Home</a>
+        <a class="nav-link" href="images.html"><span class="nav-idx">01</span>Images</a>
+        <a class="nav-link" href="video.html"><span class="nav-idx">02</span>Video</a>
+        <a class="nav-link" href="audio.html"><span class="nav-idx">03</span>Audio</a>
+        <a class="nav-link" href="3d.html"><span class="nav-idx">04</span>3D Graphics</a>
+        <a class="nav-link" href="team.html"><span class="nav-idx">05</span>Team</a>
+      </nav>
+
+      <div class="header-controls">
+        <button type="button" class="icon-btn" id="theme-toggle" aria-pressed="false">LIGHT</button>
+        <button type="button" class="icon-btn" id="motion-toggle" aria-pressed="false">MOTION: ON</button>
+        <button type="button" class="icon-btn menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="primary-nav">MENU</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero-section">
+      <canvas class="hero-canvas" id="hero-canvas" aria-hidden="true"></canvas>
+      <div class="container hero-content">
+        <div class="hero-grid">
+          <div>
+            <span class="kicker">SDU University · MMS102 Final Project · Group Portfolio</span>
+            <h1 class="display-title display-xl">
+              KINETIC<br>
+              MULTIMEDIA<br>
+              EXHIBITION<span class="sup-index">2026</span>
+            </h1>
+            <p class="lead-text">
+              An interactive multi-page studio portfolio by <strong>Rashid Srazhadin</strong> and <strong>Zhaksybaiuly Assyl</strong> — uniting 3D simulation, VFX compositing, acoustic synthesis, character rendering, and interactive web engineering.
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-primary magnetic" href="video.html">Watch VFX Showreel →</a>
+              <a class="btn magnetic" href="3d.html">Launch 3D Viewer</a>
+              <a class="btn btn-ghost" href="team.html">Team &amp; Archive</a>
+            </div>
+          </div>
+
+          <aside class="hero-meta-card reveal" aria-label="Portfolio overview">
+            <div class="meta-row">
+              <span class="meta-label">Creators</span>
+              <span>Rashid Srazhadin &amp; Zhaksybaiuly Assyl</span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-label">Disciplines</span>
+              <span>Image · Video · Audio · 3D</span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-label">Interactive Tech</span>
+              <span>Canvas 2D · Web Audio · Three.js</span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-label">Architecture</span>
+              <span>6 Separate HTML Pages</span>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <div class="ticker-wrap" aria-hidden="true">
+      <div class="ticker-track">
+        <span>01 / IMAGE EDITING &amp; CANVAS 2D COMPARE</span>
+        <span>•</span>
+        <span>02 / VFX &amp; MOTION SHOWREEL</span>
+        <span>•</span>
+        <span>03 / ENGINE ACOUSTICS &amp; SOUND DESIGN</span>
+        <span>•</span>
+        <span>04 / INTERACTIVE THREE.JS PBR VIEWER</span>
+        <span>•</span>
+        <span>05 / TEAM CONTRIBUTIONS &amp; ENGINEERING ARCHIVE</span>
+        <span>•</span>
+        <span>01 / IMAGE EDITING &amp; CANVAS 2D COMPARE</span>
+        <span>•</span>
+        <span>02 / VFX &amp; MOTION SHOWREEL</span>
+        <span>•</span>
+        <span>03 / ENGINE ACOUSTICS &amp; SOUND DESIGN</span>
+        <span>•</span>
+        <span>04 / INTERACTIVE THREE.JS PBR VIEWER</span>
+        <span>•</span>
+        <span>05 / TEAM CONTRIBUTIONS &amp; ENGINEERING ARCHIVE</span>
+      </div>
+    </div>
+
+    <section class="section-pad">
+      <div class="container">
+        <div class="page-hero-top" style="margin-bottom: 2.2rem;">
+          <div>
+            <span class="kicker">Curated Sections</span>
+            <h2 class="display-title display-lg">EXPLORE THE ARCHIVE</h2>
+          </div>
+          <p class="lead-text" style="max-width: 44ch;">
+            Each discipline lives on its own dedicated page with direct media playback, full production credits, and interactive Canvas 2D or WebGL inspection tools.
+          </p>
+        </div>
+
+        <div class="portals-grid">
+          <a class="portal-card is-wide reveal" href="images.html">
+            <div class="portal-media">
+              <img src="assets/images/char_render_01.jpg" alt="3D character studio render preview" loading="lazy">
+            </div>
+            <div class="portal-body">
+              <div class="portal-top">
+                <span>01 / IMAGE EDITING</span>
+                <span>11 WORKS + CANVAS LAB →</span>
+              </div>
+              <h3 class="portal-title">Visual Compositions &amp; Renders</h3>
+              <p class="lead-text">High-resolution character renders, 3D logo stills, DFM engineering diagrams, fullscreen aspect-preserving lightbox, and a live Canvas 2D Before/After grading lab.</p>
+            </div>
+          </a>
+
+          <a class="portal-card is-narrow reveal" href="video.html">
+            <div class="portal-media">
+              <img src="assets/posters/porsche_assembling.jpg" alt="Porsche 3D assembling VFX frame" loading="lazy">
+            </div>
+            <div class="portal-body">
+              <div class="portal-top">
+                <span>02 / VIDEO EDITING</span>
+                <span>7 FILMS →</span>
+              </div>
+              <h3 class="portal-title">VFX, Simulation &amp; Motion</h3>
+              <p class="lead-text">Full-length VFX showreel, procedural Porsche assembly, rigid-body destruction, fluid splash simulation, GTA V IRL composite, and 3D turntable.</p>
+            </div>
+          </a>
+
+          <a class="portal-card is-narrow reveal" href="audio.html">
+            <div class="portal-media">
+              <img src="assets/posters/destruction_sim.jpg" alt="Destruction simulation sound design visual" loading="lazy">
+            </div>
+            <div class="portal-body">
+              <div class="portal-top">
+                <span>03 / AUDIO EDITING</span>
+                <span>6 TRACKS + VISUALIZER →</span>
+              </div>
+              <h3 class="portal-title">Sound Design &amp; Engine Acoustics</h3>
+              <p class="lead-text">Normalized VFX mixes and OBD Engine Simulator acoustic synthesis samples driven by a real-time Web Audio + Canvas 2D spectrum visualizer.</p>
+            </div>
+          </a>
+
+          <a class="portal-card is-wide reveal" href="3d.html">
+            <div class="portal-media">
+              <img src="assets/images/damir_logo_render.jpg" alt="3D metallic logo render preview" loading="lazy">
+            </div>
+            <div class="portal-body">
+              <div class="portal-top">
+                <span>04 / 3D GRAPHICS</span>
+                <span>4 INTERACTIVE MODELS + RIGGING →</span>
+              </div>
+              <h3 class="portal-title">Interactive Three.js 3D Viewer</h3>
+              <p class="lead-text">Inspect OBJ and FBX assets with PBR textures in real time: orbit, zoom, switch studio lighting rigs, toggle wireframe, and explore Maya rigging work.</p>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-pad" style="border-top: 1px solid var(--border); background: var(--bg-alt);">
+      <div class="container">
+        <div class="page-hero-top" style="margin-bottom: 1.75rem;">
+          <div>
+            <span class="kicker">Featured Reel</span>
+            <h2 class="display-title display-md">VFX &amp; 3D SHOWREEL PREVIEW</h2>
+          </div>
+          <a class="btn magnetic" href="video.html">Open Full Video Gallery →</a>
+        </div>
+
+        <article class="work-card span-12 reveal">
+          <div class="work-media-wrap">
+            <video class="video-frame" controls playsinline preload="metadata" poster="assets/posters/vfx_showreel.jpg">
+              <source src="assets/video/vfx_showreel.mp4" type="video/mp4">
+              Your browser does not support HTML5 video playback.
+            </video>
+          </div>
+          <div class="work-body">
+            <div class="work-header">
+              <h3 class="work-title">VFX &amp; Procedural Simulation Master Reel</h3>
+              <span class="work-tag">2m 19s · H.264</span>
+            </div>
+            <dl class="work-meta-list">
+              <div><dt>Concept / Purpose</dt><dd>A curated showreel combining procedural vehicle assembly, rigid-body destruction, fluid dynamics, and live-action compositing.</dd></div>
+              <div><dt>Tools &amp; Techniques</dt><dd>Maya, Houdini / Blender Simulation, Premiere Pro, After Effects, color grading, beat-synced sequencing.</dd></div>
+              <div><dt>Work Performed</dt><dd>Edited pacing to audio cues, balanced exposure and contrast across 3D and live-action shots, and mastered stereo audio levels.</dd></div>
+              <div><dt>Author</dt><dd>Rashid Srazhadin — Direction, 3D/VFX simulation, editing, and sound mixing.</dd></div>
+            </dl>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>MMS102 Multimedia Portfolio</strong> — Rashid Srazhadin &amp; Zhaksybaiuly Assyl (SDU University, 2026)
+      </div>
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="index.html">Home</a>
+        <a href="images.html">Images</a>
+        <a href="video.html">Video</a>
+        <a href="audio.html">Audio</a>
+        <a href="3d.html">3D Graphics</a>
+        <a href="team.html">Team &amp; Archive</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
