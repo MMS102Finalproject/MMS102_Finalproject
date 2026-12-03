@@ -567,27 +567,43 @@ html[data-theme="light"] .studio-toast strong {
 @media (max-width: 1024px) {
   .primary-nav {
     position: fixed;
-    inset: 74px 0 0 0;
-    background: var(--bg);
+    top: 74px;
+    left: 0;
+    right: 0;
+    width: 100%;
+    height: calc(100vh - 74px);
+    height: calc(100dvh - 74px);
+    background-color: var(--bg);
     flex-direction: column;
     align-items: stretch;
     padding: 2rem var(--gutter);
     gap: 0.75rem;
+    overflow-y: auto;
     transform: translateX(100%);
-    transition: transform var(--dur-med) var(--ease-expo);
-    z-index: 999;
+    visibility: hidden;
+    pointer-events: none;
+    transition: transform var(--dur-med) var(--ease-expo), visibility var(--dur-med) ease;
+    z-index: 1050;
     border-top: 1px solid var(--border);
   }
 
   .primary-nav.is-open {
     transform: translateX(0);
+    visibility: visible;
+    pointer-events: auto;
   }
 
-  .nav-link {
+  .primary-nav .nav-link {
     font-size: 1.35rem;
     font-family: var(--font-display);
     padding: 0.9rem 1.25rem;
+    background: var(--surface);
     border-color: var(--border);
+  }
+
+  .primary-nav .nav-link[aria-current="page"] {
+    background: var(--accent);
+    color: var(--accent-ink);
   }
 
   .menu-toggle {

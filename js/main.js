@@ -196,17 +196,28 @@
     const menuToggle = document.getElementById("menu-toggle");
     const primaryNav = document.getElementById("primary-nav");
     if (menuToggle && primaryNav) {
+      const closeMenu = () => {
+        primaryNav.classList.remove("is-open");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.textContent = "MENU";
+        document.body.style.overflow = "";
+      };
+
       menuToggle.addEventListener("click", () => {
         const open = primaryNav.classList.toggle("is-open");
         menuToggle.setAttribute("aria-expanded", String(open));
         menuToggle.textContent = open ? "CLOSE" : "MENU";
+        document.body.style.overflow = open ? "hidden" : "";
       });
+
       primaryNav.querySelectorAll("a").forEach((link) => {
-        link.addEventListener("click", () => {
-          primaryNav.classList.remove("is-open");
-          menuToggle.setAttribute("aria-expanded", "false");
-          menuToggle.textContent = "MENU";
-        });
+        link.addEventListener("click", closeMenu);
+      });
+
+      window.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && primaryNav.classList.contains("is-open")) {
+          closeMenu();
+        }
       });
     }
 
