@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Case Study 01: Character Design — MMS102 Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
+  <script src="js/images.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div class="page-curtain" id="page-curtain" aria-hidden="true"></div>
+  <div class="cursor-ring" id="cursor-ring" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand-cluster">
+        <a class="brand-mark" href="index.html" aria-label="MMS102 Portfolio Home">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span>MMS102</span>
+        </a>
+        <div class="portfolio-switcher" role="group" aria-label="Switch portfolio owner">
+          <span class="switcher-label">PORTFOLIO ⇄</span>
+          <button type="button" class="switcher-btn is-active" data-portfolio="all" aria-pressed="true">ALL</button>
+          <button type="button" class="switcher-btn" data-portfolio="rashid" aria-pressed="false">R.S</button>
+          <button type="button" class="switcher-btn" data-portfolio="assyl" aria-pressed="false">A.Z</button>
+        </div>
+      </div>
+      <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
+        <a class="nav-link" href="index.html"><span class="nav-idx">00</span>Home</a>
+        <a class="nav-link" href="images.html" aria-current="page"><span class="nav-idx">01</span>Images</a>
+        <a class="nav-link" href="video.html"><span class="nav-idx">02</span>Video</a>
+        <a class="nav-link" href="audio.html"><span class="nav-idx">03</span>Audio</a>
+        <a class="nav-link" href="3d.html"><span class="nav-idx">04</span>3D Graphics</a>
+        <a class="nav-link" href="team.html"><span class="nav-idx">05</span>Team</a>
+      </nav>
+      <div class="header-controls">
+        <button type="button" class="icon-btn" id="theme-toggle" aria-pressed="false">LIGHT</button>
+        <button type="button" class="icon-btn" id="motion-toggle" aria-pressed="false">MOTION: ON</button>
+        <button type="button" class="icon-btn menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="primary-nav">MENU</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="page-hero">
+      <div class="container">
+        <div class="page-hero-top">
+          <div>
+            <span class="kicker">Case Study 01 / Rashid Srazhadin</span>
+            <h1 class="display-title display-lg">CHARACTER DESIGN<br>LOOK-DEV &amp; LIGHTING<span class="sup-index">06</span></h1>
+            <p class="lead-text">
+              Complete 6-angle lighting, shader roughness, and silhouette verification series rendered in Autodesk Maya &amp; Arnold.
+            </p>
+          </div>
+          <div class="header-controls">
+            <a class="btn" href="images.html">← Back to Images</a>
+            <a class="btn btn-primary" href="video.html">Watch 360° Turntable →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-pad">
+      <div class="container">
+        <div class="work-grid">
+          <article data-author="rashid" class="work-card span-6 reveal">
+            <div class="work-media-wrap">
+              <button type="button" class="work-media-btn" data-lightbox-src="assets/images/char_render_01.jpg" data-lightbox-title="Pass 01 — Primary Studio Light" data-lightbox-desc="Key, fill, and rim lighting baseline. Author: Rashid Srazhadin.">
+                <img class="zoomable" src="assets/images/char_render_01.jpg" alt="Character front studio render" loading="lazy">
+                <span class="zoom-badge">FULLSCREEN ↗</span>
+              </button>
+            </div>
+            <div class="work-body">
+              <div class="work-header"><h2 class="work-title">Pass 01 — Primary Studio</h2><span class="work-tag">Maya · Arnold</span></div>
+              <p class="lead-text" style="font-size: 0.9rem;">Balanced 3-point studio lighting establishing silhouette and tonal range.</p>
+            </div>
+          </article>
+
+          <article data-author="rashid" class="work-card span-6 reveal">
+            <div class="work-media-wrap">
+              <button type="button" class="work-media-btn" data-lightbox-src="assets/images/char_render_02.jpg" data-lightbox-title="Pass 02 — Three-Quarter Profile" data-lightbox-desc="45-degree camera framing for facial &amp; shoulder topology. Author: Rashid Srazhadin.">
+                <img class="zoomable" src="assets/images/char_render_02.jpg" alt="Character three-quarter render" loading="lazy">
+                <span class="zoom-badge">FULLSCREEN ↗</span>
+              </button>
+            </div>
+            <div class="work-body">
+              <div class="work-header"><h2 class="work-title">Pass 02 — Three-Quarter Angle</h2><span class="work-tag">Maya · Arnold</span></div>
+              <p class="lead-text" style="font-size: 0.9rem;">45° framing accentuating garment folds and facial depth separation.</p>
+            </div>
+          </article>
+
+          <article data-author="rashid" class="work-card span-6 reveal">
+            <div class="work-media-wrap">
+              <button type="button" class="work-media-btn" data-lightbox-src="assets/images/char_render_03.jpg" data-lightbox-title="Pass 03 — Rim-Light Study" data-lightbox-desc="High-contrast rim separation against dark backdrop. Author: Rashid Srazhadin.">
+                <img class="zoomable" src="assets/images/char_render_03.jpg" alt="Character rim-light render" loading="lazy">
+                <span class="zoom-badge">FULLSCREEN ↗</span>
+              </button>
+            </div>
+            <div class="work-body">
+              <div class="work-header"><h2 class="work-title">Pass 03 — Rim-Light Study</h2><span class="work-tag">Maya · Arnold</span></div>
+              <p class="lead-text" style="font-size: 0.9rem;">Reduced ambient fill with directional rim light for dramatic edge contrast.</p>
+            </div>
+          </article>
+
+          <article data-author="rashid" class="work-card span-6 reveal">
+            <div class="work-media-wrap">
+              <button type="button" class="work-media-btn" data-lightbox-src="assets/images/char_render_04.jpg" data-lightbox-title="Pass 04 — Shader &amp; Material Detail" data-lightbox-desc="Close-up PBR roughness and normal inspection. Author: Rashid Srazhadin.">
+                <img class="zoomable" src="assets/images/char_render_04.jpg" alt="Character shader detail render" loading="lazy">
+                <span class="zoom-badge">FULLSCREEN ↗</span>
+              </button>
+            </div>
+            <div class="work-body">
+              <div class="work-header"><h2 class="work-title">Pass 04 — Shader &amp; Material Detail</h2><span class="work-tag">Hypershade · PBR</span></div>
+              <p class="lead-text" style="font-size: 0.9rem;">85mm close-up verifying specular roughness and micro-surface shading.</p>
+            </div>
+          </article>
+
+          <article data-author="rashid" class="work-card span-6 reveal">
+            <div class="work-media-wrap">
+              <button type="button" class="work-media-btn" data-lightbox-src="assets/images/char_render_05.jpg" data-lightbox-title="Pass 05 — Rear Topology" data-lightbox-desc="360-degree rear silhouette verification. Author: Rashid Srazhadin.">
+                <img class="zoomable" src="assets/images/char_render_05.jpg" alt="Character rear angle render" loading="lazy">
+                <span class="zoom-badge">FULLSCREEN ↗</span>
+              </button>
+            </div>
+            <div class="work-body">
+              <div class="work-header"><h2 class="work-title">Pass 05 — Rear Topology</h2><span class="work-tag">Turnaround Rig</span></div>
+              <p class="lead-text" style="font-size: 0.9rem;">Back-plate shadow and proportion check matched to primary exposure.</p>
+            </div>
+          </article>
+
+          <article data-author="rashid" class="work-card span-6 reveal">
+            <div class="work-media-wrap">
+              <button type="button" class="work-media-btn" data-lightbox-src="assets/images/char_render_06.jpg" data-lightbox-title="Pass 06 — Final Presentation" data-lightbox-desc="Final graded hero composite. Author: Rashid Srazhadin.">
+                <img class="zoomable" src="assets/images/char_render_06.jpg" alt="Character final presentation render" loading="lazy">
+                <span class="zoom-badge">FULLSCREEN ↗</span>
+              </button>
+            </div>
+            <div class="work-body">
+              <div class="work-header"><h2 class="work-title">Pass 06 — Final Presentation</h2><span class="work-tag">Final Grade</span></div>
+              <p class="lead-text" style="font-size: 0.9rem;">Final contrast curve and neutral backdrop cleanup for portfolio release.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-title" hidden>
+    <div class="lightbox-bar">
+      <strong id="lightbox-title" style="font-family: var(--font-display);">Image Preview</strong>
+      <div class="header-controls">
+        <button type="button" class="icon-btn" id="lb-prev">← PREV</button>
+        <button type="button" class="icon-btn" id="lb-next">NEXT →</button>
+        <button type="button" class="icon-btn" id="lb-close">CLOSE [ESC]</button>
+      </div>
+    </div>
+    <div class="lightbox-stage"><img id="lightbox-img" src="" alt=""></div>
+    <div class="lightbox-caption"><span id="lightbox-desc"></span><span style="font-family: var(--font-mono); font-size: 0.78rem; color: #9e9b93;">Original aspect ratio preserved</span></div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div><strong>MMS102 Multimedia Portfolio</strong> — Case Study 01: Character Design</div>
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="index.html">Home</a><a href="images.html">Images</a><a href="video.html">Video</a><a href="audio.html">Audio</a><a href="3d.html">3D Graphics</a><a href="team.html">Team &amp; Archive</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

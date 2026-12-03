@@ -52,22 +52,22 @@
         <div class="page-hero-top">
           <div>
             <span class="kicker">01 / Image Editing &amp; Digital Art</span>
-            <h1 class="display-title display-lg">STILLS, RENDERS<br>&amp; COMPOSITIONS<span class="sup-index">11</span></h1>
+            <h1 class="display-title display-lg">SELECTED<br>PROJECTS<span class="sup-index">04</span></h1>
             <p class="lead-text">
-              High-resolution 3D character lighting passes, metallic brand renders, technical DFM diagrams, and emblem vector-to-raster finishing. Click any image to inspect it in the aspect-preserving fullscreen lightbox.
+              Four distinct visual projects—each presented once without repetition. Open any project's full case-study page for all passes and technical plates, or inspect images in fullscreen.
             </p>
           </div>
           <div class="pill-bar" role="group" aria-label="Filter images by category">
-            <button type="button" class="filter-pill is-active" data-filter="all" aria-pressed="true">All (11)</button>
-            <button type="button" class="filter-pill" data-filter="character" aria-pressed="false">Character Renders</button>
+            <button type="button" class="filter-pill is-active" data-filter="all" aria-pressed="true">All (4)</button>
+            <button type="button" class="filter-pill" data-filter="character" aria-pressed="false">Character</button>
+            <button type="button" class="filter-pill" data-filter="technical" aria-pressed="false">Engineering</button>
             <button type="button" class="filter-pill" data-filter="brand" aria-pressed="false">Brand &amp; Emblem</button>
-            <button type="button" class="filter-pill" data-filter="technical" aria-pressed="false">DFM Technical</button>
           </div>
         </div>
+        <div class="portfolio-filter-banner" id="portfolio-filter-banner" role="status"></div>
       </div>
     </section>
 
-    <div class="container"><div class="portfolio-filter-banner" id="portfolio-filter-banner" role="status"></div></div>
     <section class="section-pad">
       <div class="container">
         <!-- Interactive Canvas 2D Before/After & Color Grading Lab -->
@@ -89,10 +89,10 @@
               <div class="slider-row">
                 <label class="slider-label" for="lab-source"><span>Artwork Source</span></label>
                 <select id="lab-source" class="icon-btn" style="width: 100%; justify-content: flex-start; height: 42px;">
-                  <option value="assets/images/char_render_01.jpg">01 — Character Studio Render (Front)</option>
-                  <option value="assets/images/char_render_03.jpg">03 — Character Rim-Light Pass</option>
-                  <option value="assets/images/damir_logo_render.jpg">07 — Damir Metallic 3D Logo</option>
-                  <option value="assets/images/dfm_assembly_3d.png">08 — DFM 3D Assembly Showcase</option>
+                  <option value="assets/images/char_render_01.jpg">01 — Character Look-Dev</option>
+                  <option value="assets/images/dfm_assembly_3d.png">02 — DFM Wave Portal</option>
+                  <option value="assets/images/damir_logo_render.jpg">03 — Damir 3D Logo</option>
+                  <option value="assets/images/mvd_emblem.png">04 — USPP Emblem</option>
                 </select>
               </div>
 
@@ -120,243 +120,101 @@
                 <label class="slider-label" for="lab-tint"><span>Studio Lime Accent Tint</span><span id="val-tint">12%</span></label>
                 <input id="lab-tint" type="range" min="0" max="45" value="12">
               </div>
-
-              <p class="lead-text" style="font-size: 0.85rem;">
-                Tip: Drag directly across the canvas or use the Split Wipe slider to compare the raw render against live Canvas 2D color grading.
-              </p>
             </div>
           </div>
         </section>
 
-        <!-- Image Gallery Grid -->
+        <!-- Consolidated Distinct Projects Grid -->
         <div class="work-grid" id="image-gallery">
           <article data-author="rashid" class="work-card span-7 reveal" data-category="character">
             <div class="work-media-wrap">
-              <button type="button" class="work-media-btn" data-lightbox-src="assets/images/char_render_01.jpg" data-lightbox-title="01 — Character Design: Primary Studio Pass" data-lightbox-desc="Full-body 3D character render with key, fill, and rim lighting setup. Author: Rashid Srazhadin.">
-                <img class="zoomable" src="assets/images/char_render_01.jpg" alt="3D character model rendered in neutral studio lighting" loading="lazy">
+              <button type="button" class="work-media-btn" data-lightbox-src="assets/images/char_render_01.jpg" data-lightbox-title="01 — Character Design: Look-Dev &amp; Lighting" data-lightbox-desc="3D character lighting and shading study (6 passes). Author: Rashid Srazhadin.">
+                <img class="zoomable" src="assets/images/char_render_01.jpg" alt="3D character model rendered in studio lighting" loading="lazy">
                 <span class="zoom-badge">FULLSCREEN ↗</span>
               </button>
             </div>
             <div class="work-body">
               <div class="work-header">
-                <h2 class="work-title">Character Design — Primary Studio Pass<span class="sup-index">01</span></h2>
-                <span class="work-tag">Character Render</span>
+                <h2 class="work-title">Character Design — Look-Dev<span class="sup-index">01</span></h2>
+                <span class="work-tag">6 Renders · Case Study</span>
               </div>
               <dl class="work-meta-list">
-                <div><dt>Concept / Purpose</dt><dd>Establish the silhouette, proportions, and material response of an original 3D character under controlled studio lighting.</dd></div>
-                <div><dt>Tools &amp; Techniques</dt><dd>Autodesk Maya, Arnold Renderer, 3-point lighting, color temperature balancing, post-render contrast grading.</dd></div>
-                <div><dt>Work Performed</dt><dd>Positioned key/fill/rim lights, adjusted shader roughness, rendered high-res pass, and balanced shadow detail without clipping highlights.</dd></div>
-                <div><dt>Author</dt><dd>Rashid Srazhadin — Character modeling, lighting, rendering, and color finishing.</dd></div>
+                <div><dt>Concept</dt><dd>360° lighting, silhouette, and PBR shader study for an original 3D character.</dd></div>
+                <div><dt>Tools</dt><dd>Autodesk Maya, Arnold Renderer, 3-point lighting, color grading.</dd></div>
+                <div><dt>Work Done</dt><dd>Set up studio rigs, tuned skin/fabric roughness, and graded 6 camera angles.</dd></div>
+                <div><dt>Author</dt><dd>Rashid Srazhadin</dd></div>
               </dl>
+              <div style="margin-top: auto; padding-top: 0.65rem;">
+                <a class="btn btn-primary magnetic" href="project-character.html">Open Full Project (6 Renders) →</a>
+              </div>
             </div>
           </article>
 
-          <article data-author="rashid" class="work-card span-5 reveal" data-category="character">
+          <article data-author="rashid" class="work-card span-5 reveal" data-category="technical">
             <div class="work-media-wrap">
-              <button type="button" class="work-media-btn" data-lightbox-src="assets/images/char_render_02.jpg" data-lightbox-title="02 — Character Design: Three-Quarter Profile" data-lightbox-desc="Three-quarter camera angle highlighting facial topology and garment folds. Author: Rashid Srazhadin.">
-                <img class="zoomable" src="assets/images/char_render_02.jpg" alt="Three-quarter angle render of 3D character" loading="lazy">
+              <button type="button" class="work-media-btn" data-lightbox-src="assets/images/dfm_assembly_3d.png" data-lightbox-title="02 — DFM Wave Portal: Fabrication Visuals" data-lightbox-desc="3D assembly, step-by-step guide, and 4-sheet CNC nesting map. Author: Rashid Srazhadin.">
+                <img class="zoomable" src="assets/images/dfm_assembly_3d.png" alt="DFM Wave Portal 3D assembly showcase" loading="lazy">
                 <span class="zoom-badge">FULLSCREEN ↗</span>
               </button>
             </div>
             <div class="work-body">
               <div class="work-header">
-                <h2 class="work-title">Character — Three-Quarter Profile<span class="sup-index">02</span></h2>
-                <span class="work-tag">Character Render</span>
+                <h2 class="work-title">DFM Wave Portal<span class="sup-index">02</span></h2>
+                <span class="work-tag">3 Plates · Case Study</span>
               </div>
               <dl class="work-meta-list">
-                <div><dt>Concept / Purpose</dt><dd>Showcase secondary silhouette readability and depth separation from a 45-degree camera angle.</dd></div>
-                <div><dt>Tools &amp; Techniques</dt><dd>Maya, Arnold, depth-of-field tuning, specular highlight refinement.</dd></div>
-                <div><dt>Work Performed</dt><dd>Re-angled key light to accentuate cheekbone and shoulder contours and cleaned up anti-aliasing noise.</dd></div>
-                <div><dt>Author</dt><dd>Rashid Srazhadin — Camera framing, lighting adjustment, and retouching.</dd></div>
+                <div><dt>Concept</dt><dd>Fabrication-ready visual documentation for a parametric sheet-material structure.</dd></div>
+                <div><dt>Tools</dt><dd>CAD/3D visualization, SVG nesting, technical layout.</dd></div>
+                <div><dt>Work Done</dt><dd>Produced 3D exploded assembly, step-by-step guide, and 4-sheet CNC nesting map.</dd></div>
+                <div><dt>Author</dt><dd>Rashid Srazhadin</dd></div>
               </dl>
+              <div style="margin-top: auto; padding-top: 0.65rem;">
+                <a class="btn btn-primary magnetic" href="project-dfm.html">Open Full Project (3 Plates) →</a>
+              </div>
             </div>
           </article>
 
-          <article data-author="rashid" class="work-card span-6 reveal" data-category="character">
+          <article data-author="rashid" class="work-card span-6 reveal" data-category="brand">
             <div class="work-media-wrap">
-              <button type="button" class="work-media-btn" data-lightbox-src="assets/images/char_render_03.jpg" data-lightbox-title="03 — Character Design: Rim-Light Silhouette Study" data-lightbox-desc="High-contrast rim lighting study separating character edges from dark backdrop. Author: Rashid Srazhadin.">
-                <img class="zoomable" src="assets/images/char_render_03.jpg" alt="Character render with rim light separation" loading="lazy">
-                <span class="zoom-badge">FULLSCREEN ↗</span>
-              </button>
-            </div>
-            <div class="work-body">
-              <div class="work-header">
-                <h2 class="work-title">Character — Rim-Light Study<span class="sup-index">03</span></h2>
-                <span class="work-tag">Character Render</span>
-              </div>
-              <dl class="work-meta-list">
-                <div><dt>Concept / Purpose</dt><dd>Demonstrate dramatic edge separation and moody tonal range for portfolio presentation.</dd></div>
-                <div><dt>Tools &amp; Techniques</dt><dd>Maya, Arnold, rim-light intensity curves, vignette and tonal curve adjustment.</dd></div>
-                <div><dt>Work Performed</dt><dd>Lowered ambient fill, boosted directional rim light, and graded midtones for cinematic contrast.</dd></div>
-                <div><dt>Author</dt><dd>Rashid Srazhadin — Lighting design and post-production.</dd></div>
-              </dl>
-            </div>
-          </article>
-
-          <article data-author="rashid" class="work-card span-6 reveal" data-category="character">
-            <div class="work-media-wrap">
-              <button type="button" class="work-media-btn" data-lightbox-src="assets/images/char_render_04.jpg" data-lightbox-title="04 — Character Design: Close-Up Detail Pass" data-lightbox-desc="Close-up render focusing on surface shaders and material roughness. Author: Rashid Srazhadin.">
-                <img class="zoomable" src="assets/images/char_render_04.jpg" alt="Close-up character render showing surface textures" loading="lazy">
-                <span class="zoom-badge">FULLSCREEN ↗</span>
-              </button>
-            </div>
-            <div class="work-body">
-              <div class="work-header">
-                <h2 class="work-title">Character — Material &amp; Shader Pass<span class="sup-index">04</span></h2>
-                <span class="work-tag">Character Render</span>
-              </div>
-              <dl class="work-meta-list">
-                <div><dt>Concept / Purpose</dt><dd>Inspect micro-surface shading, subsurface scattering, and fabric/armor transitions at close range.</dd></div>
-                <div><dt>Tools &amp; Techniques</dt><dd>Maya Hypershade, PBR roughness/normal maps, focal length 85mm framing.</dd></div>
-                <div><dt>Work Performed</dt><dd>Tuned specular roughness values, eliminated texture seams, and sharpened key focal zones.</dd></div>
-                <div><dt>Author</dt><dd>Rashid Srazhadin — Look-dev, shading, and final render.</dd></div>
-              </dl>
-            </div>
-          </article>
-
-          <article data-author="rashid" class="work-card span-4 reveal" data-category="character">
-            <div class="work-media-wrap">
-              <button type="button" class="work-media-btn" data-lightbox-src="assets/images/char_render_05.jpg" data-lightbox-title="05 — Character Design: Rear &amp; Backplate View" data-lightbox-desc="Rear silhouette and prop placement verification render. Author: Rashid Srazhadin.">
-                <img class="zoomable" src="assets/images/char_render_05.jpg" alt="Rear angle render of 3D character" loading="lazy">
-                <span class="zoom-badge">FULLSCREEN ↗</span>
-              </button>
-            </div>
-            <div class="work-body">
-              <div class="work-header">
-                <h2 class="work-title">Character — Rear Topology<span class="sup-index">05</span></h2>
-                <span class="work-tag">Character Render</span>
-              </div>
-              <dl class="work-meta-list">
-                <div><dt>Concept / Purpose</dt><dd>Verify 360-degree visual completeness and balanced proportions from behind.</dd></div>
-                <div><dt>Tools &amp; Techniques</dt><dd>Maya, Arnold, turnaround camera rig, exposure matching.</dd></div>
-                <div><dt>Work Performed</dt><dd>Matched exposure to front pass, refined back-plate shadows, and exported web-optimized frame.</dd></div>
-                <div><dt>Author</dt><dd>Rashid Srazhadin — 3D modeling and lighting.</dd></div>
-              </dl>
-            </div>
-          </article>
-
-          <article data-author="rashid" class="work-card span-4 reveal" data-category="character">
-            <div class="work-media-wrap">
-              <button type="button" class="work-media-btn" data-lightbox-src="assets/images/char_render_06.jpg" data-lightbox-title="06 — Character Design: Final Composite Still" data-lightbox-desc="Final curated still frame from the character look-dev sequence. Author: Rashid Srazhadin.">
-                <img class="zoomable" src="assets/images/char_render_06.jpg" alt="Final composite still of 3D character" loading="lazy">
-                <span class="zoom-badge">FULLSCREEN ↗</span>
-              </button>
-            </div>
-            <div class="work-body">
-              <div class="work-header">
-                <h2 class="work-title">Character — Final Presentation<span class="sup-index">06</span></h2>
-                <span class="work-tag">Character Render</span>
-              </div>
-              <dl class="work-meta-list">
-                <div><dt>Concept / Purpose</dt><dd>Hero presentation still summarizing the finished character design look-dev.</dd></div>
-                <div><dt>Tools &amp; Techniques</dt><dd>Maya, Arnold, color grading, aspect-preserving export.</dd></div>
-                <div><dt>Work Performed</dt><dd>Applied final contrast curve, balanced neutral backdrop, and exported crisp web deliverable.</dd></div>
-                <div><dt>Author</dt><dd>Rashid Srazhadin — Look-dev and final compositing.</dd></div>
-              </dl>
-            </div>
-          </article>
-
-          <article data-author="rashid" class="work-card span-4 reveal" data-category="brand">
-            <div class="work-media-wrap">
-              <button type="button" class="work-media-btn" data-lightbox-src="assets/images/damir_logo_render.jpg" data-lightbox-title="07 — Damir Logo: 3D Metallic Keyframe" data-lightbox-desc="High-resolution frame from the Damir 3D brand identity sequence. Author: Rashid Srazhadin.">
+              <button type="button" class="work-media-btn" data-lightbox-src="assets/images/damir_logo_render.jpg" data-lightbox-title="03 — Damir Logo: 3D Metallic Keyframe" data-lightbox-desc="Sculptural 3D brand emblem with HDRI reflections. Author: Rashid Srazhadin.">
                 <img class="zoomable" src="assets/images/damir_logo_render.jpg" alt="Damir 3D metallic logo render" loading="lazy">
                 <span class="zoom-badge">FULLSCREEN ↗</span>
               </button>
             </div>
             <div class="work-body">
               <div class="work-header">
-                <h2 class="work-title">Damir Logo — 3D Keyframe<span class="sup-index">07</span></h2>
-                <span class="work-tag">Brand &amp; Emblem</span>
+                <h2 class="work-title">Damir 3D Brand Logo<span class="sup-index">03</span></h2>
+                <span class="work-tag">Brand Identity</span>
               </div>
               <dl class="work-meta-list">
-                <div><dt>Concept / Purpose</dt><dd>Translate a flat personal brand mark into a sculptural 3D emblem with studio reflections.</dd></div>
-                <div><dt>Tools &amp; Techniques</dt><dd>3D bevel extrusion, HDRI reflections, Premiere Pro sequence export, JPG optimization.</dd></div>
-                <div><dt>Work Performed</dt><dd>Extruded logo geometry, tuned metallic roughness and studio rim reflections, and graded frame 0024.</dd></div>
-                <div><dt>Author</dt><dd>Rashid Srazhadin — 3D logo modeling, shading, and grading.</dd></div>
+                <div><dt>Concept</dt><dd>Transform a flat brand mark into a reflective 3D metallic emblem.</dd></div>
+                <div><dt>Tools</dt><dd>3D bevel extrusion, HDRI studio reflections, Premiere Pro sequence export.</dd></div>
+                <div><dt>Work Done</dt><dd>Extruded geometry, calibrated metallic roughness, and graded keyframe 0024.</dd></div>
+                <div><dt>Author</dt><dd>Rashid Srazhadin</dd></div>
               </dl>
-            </div>
-          </article>
-
-          <article data-author="rashid" class="work-card span-6 reveal" data-category="technical">
-            <div class="work-media-wrap">
-              <button type="button" class="work-media-btn" data-lightbox-src="assets/images/dfm_assembly_3d.png" data-lightbox-title="08 — DFM Wave Portal: 3D Assembly Showcase" data-lightbox-desc="Exploded-view visual guide for sheet-material wave assembly. Author: Rashid Srazhadin.">
-                <img class="zoomable" src="assets/images/dfm_assembly_3d.png" alt="DFM Wave Portal 3D assembly showcase diagram" loading="lazy">
-                <span class="zoom-badge">FULLSCREEN ↗</span>
-              </button>
-            </div>
-            <div class="work-body">
-              <div class="work-header">
-                <h2 class="work-title">DFM Wave Portal — 3D Assembly<span class="sup-index">08</span></h2>
-                <span class="work-tag">DFM Technical</span>
+              <div style="margin-top: auto; padding-top: 0.65rem;">
+                <a class="btn" href="video.html">Watch Animated Reveal →</a>
               </div>
-              <dl class="work-meta-list">
-                <div><dt>Concept / Purpose</dt><dd>Communicate parametric interlocking geometry clearly for fabrication and client review.</dd></div>
-                <div><dt>Tools &amp; Techniques</dt><dd>CAD/3D visualization, orthographic &amp; perspective composition, clean UI framing.</dd></div>
-                <div><dt>Work Performed</dt><dd>Composed 720×450 showcase plate, color-coded structural ribs, and sharpened edge legibility.</dd></div>
-                <div><dt>Author</dt><dd>Rashid Srazhadin — Visualization, layout, and graphic finishing.</dd></div>
-              </dl>
-            </div>
-          </article>
-
-          <article data-author="rashid" class="work-card span-6 reveal" data-category="technical">
-            <div class="work-media-wrap">
-              <button type="button" class="work-media-btn" data-lightbox-src="assets/images/dfm_step_guide.png" data-lightbox-title="09 — DFM Wave Portal: Step-by-Step Guide" data-lightbox-desc="Instructional visual breakdown for assembling laser-cut components. Author: Rashid Srazhadin.">
-                <img class="zoomable" src="assets/images/dfm_step_guide.png" alt="Step-by-step assembly guide diagram" loading="lazy">
-                <span class="zoom-badge">FULLSCREEN ↗</span>
-              </button>
-            </div>
-            <div class="work-body">
-              <div class="work-header">
-                <h2 class="work-title">DFM — Step-by-Step Guide<span class="sup-index">09</span></h2>
-                <span class="work-tag">DFM Technical</span>
-              </div>
-              <dl class="work-meta-list">
-                <div><dt>Concept / Purpose</dt><dd>Turn complex manufacturing assembly order into an intuitive visual sequence.</dd></div>
-                <div><dt>Tools &amp; Techniques</dt><dd>Technical illustration, callout hierarchy, grid alignment, color coding.</dd></div>
-                <div><dt>Work Performed</dt><dd>Structured multi-step visual panels, added directional cues, and balanced contrast for web clarity.</dd></div>
-                <div><dt>Author</dt><dd>Rashid Srazhadin — Information design and graphic composition.</dd></div>
-              </dl>
-            </div>
-          </article>
-
-          <article data-author="rashid" class="work-card span-6 reveal" data-category="technical">
-            <div class="work-media-wrap">
-              <button type="button" class="work-media-btn" data-lightbox-src="assets/images/dfm_nesting_map.png" data-lightbox-title="10 — DFM Wave Portal: 4-Sheet Nesting Map" data-lightbox-desc="Material optimization nesting layout across 4 fabrication sheets. Author: Rashid Srazhadin.">
-                <img class="zoomable" src="assets/images/dfm_nesting_map.png" alt="4-sheet CNC nesting layout map" loading="lazy">
-                <span class="zoom-badge">FULLSCREEN ↗</span>
-              </button>
-            </div>
-            <div class="work-body">
-              <div class="work-header">
-                <h2 class="work-title">DFM — 4-Sheet Nesting Map<span class="sup-index">10</span></h2>
-                <span class="work-tag">DFM Technical</span>
-              </div>
-              <dl class="work-meta-list">
-                <div><dt>Concept / Purpose</dt><dd>Visualize CNC/laser sheet utilization and part indexing across four production sheets.</dd></div>
-                <div><dt>Tools &amp; Techniques</dt><dd>SVG-to-PNG rasterization, typographic part labeling, grid-based visual hierarchy.</dd></div>
-                <div><dt>Work Performed</dt><dd>Arranged 4-sheet overview, highlighted kerf/margin boundaries, and exported crisp raster preview.</dd></div>
-                <div><dt>Author</dt><dd>Rashid Srazhadin — Nesting layout and visual presentation.</dd></div>
-              </dl>
             </div>
           </article>
 
           <article data-author="rashid" class="work-card span-6 reveal" data-category="brand">
             <div class="work-media-wrap">
-              <button type="button" class="work-media-btn" data-lightbox-src="assets/images/mvd_emblem.png" data-lightbox-title="11 — USPP / MVD Emblem Restoration" data-lightbox-desc="Clean transparent-background emblem prepared for desktop and simulation UI. Author: Rashid Srazhadin.">
+              <button type="button" class="work-media-btn" data-lightbox-src="assets/images/mvd_emblem.png" data-lightbox-title="04 — USPP / MVD Emblem Restoration" data-lightbox-desc="Transparent-background emblem asset prepared for simulation UI. Author: Rashid Srazhadin.">
                 <img class="zoomable" src="assets/images/mvd_emblem.png" alt="Restored transparent PNG emblem" loading="lazy">
                 <span class="zoom-badge">FULLSCREEN ↗</span>
               </button>
             </div>
             <div class="work-body">
               <div class="work-header">
-                <h2 class="work-title">USPP — Emblem Cleanup &amp; Prep<span class="sup-index">11</span></h2>
-                <span class="work-tag">Brand &amp; Emblem</span>
+                <h2 class="work-title">USPP — Emblem Prep<span class="sup-index">04</span></h2>
+                <span class="work-tag">UI Asset</span>
               </div>
               <dl class="work-meta-list">
-                <div><dt>Concept / Purpose</dt><dd>Prepare a clean, artifact-free emblem asset with alpha transparency for application interfaces.</dd></div>
-                <div><dt>Tools &amp; Techniques</dt><dd>Alpha masking, edge decontamination, color-balance cleanup, PNG optimization.</dd></div>
-                <div><dt>Work Performed</dt><dd>Removed background artifacts, refined outer edge alpha, and scaled asset cleanly to 1024px.</dd></div>
-                <div><dt>Author</dt><dd>Rashid Srazhadin — Image cleanup, masking, and optimization.</dd></div>
+                <div><dt>Concept</dt><dd>Artifact-free transparent emblem asset for desktop testing software UI.</dd></div>
+                <div><dt>Tools</dt><dd>Alpha masking, edge decontamination, PNG optimization.</dd></div>
+                <div><dt>Work Done</dt><dd>Removed background noise, refined alpha edges, and scaled to 1024px.</dd></div>
+                <div><dt>Author</dt><dd>Rashid Srazhadin</dd></div>
               </dl>
             </div>
           </article>
@@ -365,14 +223,13 @@
           <article data-author="assyl" class="work-card span-12 reserved-card reveal" data-category="all">
             <div class="work-body">
               <div class="work-header">
-                <h2 class="work-title">Teammate Showcase Slot — Zhaksybaiuly Assyl</h2>
+                <h2 class="work-title">Zhaksybaiuly Assyl — Image Editing Portfolio</h2>
                 <span class="work-tag">Group Member Slot</span>
               </div>
               <dl class="work-meta-list">
-                <div><dt>Concept / Purpose</dt><dd>Dedicated gallery slot reserved for Zhaksybaiuly Assyl's image editing, photography, or graphic compositions.</dd></div>
-                <div><dt>Tools &amp; Techniques</dt><dd>Pending teammate asset upload (Photoshop / Lightroom / Illustrator).</dd></div>
-                <div><dt>Work Performed</dt><dd>Gallery card template, lightbox integration, and category filtering pre-configured for immediate insertion.</dd></div>
-                <div><dt>Author</dt><dd>Zhaksybaiuly Assyl — Contributor (pending media upload).</dd></div>
+                <div><dt>Concept</dt><dd>Dedicated slot for Zhaksybaiuly Assyl's photography, retouching, or graphic design projects.</dd></div>
+                <div><dt>Tools</dt><dd>Pending teammate asset upload.</dd></div>
+                <div><dt>Author</dt><dd>Zhaksybaiuly Assyl</dd></div>
               </dl>
             </div>
           </article>

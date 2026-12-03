@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Case Study 02: DFM Wave Portal — MMS102 Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
+  <script src="js/images.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div class="page-curtain" id="page-curtain" aria-hidden="true"></div>
+  <div class="cursor-ring" id="cursor-ring" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand-cluster">
+        <a class="brand-mark" href="index.html" aria-label="MMS102 Portfolio Home">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span>MMS102</span>
+        </a>
+        <div class="portfolio-switcher" role="group" aria-label="Switch portfolio owner">
+          <span class="switcher-label">PORTFOLIO ⇄</span>
+          <button type="button" class="switcher-btn is-active" data-portfolio="all" aria-pressed="true">ALL</button>
+          <button type="button" class="switcher-btn" data-portfolio="rashid" aria-pressed="false">R.S</button>
+          <button type="button" class="switcher-btn" data-portfolio="assyl" aria-pressed="false">A.Z</button>
+        </div>
+      </div>
+      <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
+        <a class="nav-link" href="index.html"><span class="nav-idx">00</span>Home</a>
+        <a class="nav-link" href="images.html" aria-current="page"><span class="nav-idx">01</span>Images</a>
+        <a class="nav-link" href="video.html"><span class="nav-idx">02</span>Video</a>
+        <a class="nav-link" href="audio.html"><span class="nav-idx">03</span>Audio</a>
+        <a class="nav-link" href="3d.html"><span class="nav-idx">04</span>3D Graphics</a>
+        <a class="nav-link" href="team.html"><span class="nav-idx">05</span>Team</a>
+      </nav>
+      <div class="header-controls">
+        <button type="button" class="icon-btn" id="theme-toggle" aria-pressed="false">LIGHT</button>
+        <button type="button" class="icon-btn" id="motion-toggle" aria-pressed="false">MOTION: ON</button>
+        <button type="button" class="icon-btn menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="primary-nav">MENU</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="page-hero">
+      <div class="container">
+        <div class="page-hero-top">
+          <div>
+            <span class="kicker">Case Study 02 / Rashid Srazhadin</span>
+            <h1 class="display-title display-lg">DFM WAVE PORTAL<br>FABRICATION VISUALS<span class="sup-index">03</span></h1>
+            <p class="lead-text">
+              Unified visual documentation for a parametric sheet-material wave portal: 3D assembly showcase, step-by-step build sequence, and 4-sheet CNC nesting map.
+            </p>
+          </div>
+          <a class="btn" href="images.html">← Back to Images</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-pad">
+      <div class="container">
+        <div class="work-grid">
+          <article data-author="rashid" class="work-card span-12 reveal">
+            <div class="work-media-wrap">
+              <button type="button" class="work-media-btn" data-lightbox-src="assets/images/dfm_assembly_3d.png" data-lightbox-title="Plate 01 — 3D Assembly Showcase" data-lightbox-desc="Parametric interlocking geometry overview. Author: Rashid Srazhadin.">
+                <img class="zoomable" src="assets/images/dfm_assembly_3d.png" alt="DFM 3D assembly showcase" loading="lazy">
+                <span class="zoom-badge">FULLSCREEN ↗</span>
+              </button>
+            </div>
+            <div class="work-body">
+              <div class="work-header"><h2 class="work-title">Plate 01 — 3D Assembly Showcase</h2><span class="work-tag">CAD / 3D Visual</span></div>
+              <p class="lead-text" style="font-size: 0.92rem;">Perspective &amp; orthographic breakdown showing interlocking ribs and structural alignment.</p>
+            </div>
+          </article>
+
+          <article data-author="rashid" class="work-card span-6 reveal">
+            <div class="work-media-wrap">
+              <button type="button" class="work-media-btn" data-lightbox-src="assets/images/dfm_step_guide.png" data-lightbox-title="Plate 02 — Step-by-Step Guide" data-lightbox-desc="Sequential assembly instructions for laser-cut parts. Author: Rashid Srazhadin.">
+                <img class="zoomable" src="assets/images/dfm_step_guide.png" alt="DFM step-by-step assembly guide" loading="lazy">
+                <span class="zoom-badge">FULLSCREEN ↗</span>
+              </button>
+            </div>
+            <div class="work-body">
+              <div class="work-header"><h2 class="work-title">Plate 02 — Step-by-Step Assembly Guide</h2><span class="work-tag">Instructional Design</span></div>
+              <p class="lead-text" style="font-size: 0.9rem;">Color-coded build order and directional callouts for workshop assembly.</p>
+            </div>
+          </article>
+
+          <article data-author="rashid" class="work-card span-6 reveal">
+            <div class="work-media-wrap">
+              <button type="button" class="work-media-btn" data-lightbox-src="assets/images/dfm_nesting_map.png" data-lightbox-title="Plate 03 — 4-Sheet CNC Nesting Map" data-lightbox-desc="Material optimization layout across 4 sheets. Author: Rashid Srazhadin.">
+                <img class="zoomable" src="assets/images/dfm_nesting_map.png" alt="DFM 4-sheet nesting layout" loading="lazy">
+                <span class="zoom-badge">FULLSCREEN ↗</span>
+              </button>
+            </div>
+            <div class="work-body">
+              <div class="work-header"><h2 class="work-title">Plate 03 — 4-Sheet CNC Nesting Map</h2><span class="work-tag">SVG → PNG</span></div>
+              <p class="lead-text" style="font-size: 0.9rem;">Indexed part placement across four fabrication sheets minimizing material waste.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-title" hidden>
+    <div class="lightbox-bar">
+      <strong id="lightbox-title" style="font-family: var(--font-display);">Image Preview</strong>
+      <div class="header-controls">
+        <button type="button" class="icon-btn" id="lb-prev">← PREV</button>
+        <button type="button" class="icon-btn" id="lb-next">NEXT →</button>
+        <button type="button" class="icon-btn" id="lb-close">CLOSE [ESC]</button>
+      </div>
+    </div>
+    <div class="lightbox-stage"><img id="lightbox-img" src="" alt=""></div>
+    <div class="lightbox-caption"><span id="lightbox-desc"></span><span style="font-family: var(--font-mono); font-size: 0.78rem; color: #9e9b93;">Original aspect ratio preserved</span></div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div><strong>MMS102 Multimedia Portfolio</strong> — Case Study 02: DFM Wave Portal</div>
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="index.html">Home</a><a href="images.html">Images</a><a href="video.html">Video</a><a href="audio.html">Audio</a><a href="3d.html">3D Graphics</a><a href="team.html">Team &amp; Archive</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
