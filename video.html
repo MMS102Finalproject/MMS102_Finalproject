@@ -18,11 +18,18 @@
 
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand-mark" href="index.html" aria-label="MMS102 Portfolio Home">
-        <span class="brand-dot" aria-hidden="true"></span>
-        <span>R.S / A.Z</span>
-        <span class="brand-sub">MMS102</span>
-      </a>
+      <div class="brand-cluster">
+        <a class="brand-mark" href="index.html" aria-label="MMS102 Portfolio Home">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span>MMS102</span>
+        </a>
+        <div class="portfolio-switcher" role="group" aria-label="Switch portfolio owner">
+          <span class="switcher-label">PORTFOLIO ⇄</span>
+          <button type="button" class="switcher-btn is-active" data-portfolio="all" aria-pressed="true" title="Show full team portfolio">ALL</button>
+          <button type="button" class="switcher-btn" data-portfolio="rashid" aria-pressed="false" title="Rashid Srazhadin portfolio">R.S</button>
+          <button type="button" class="switcher-btn" data-portfolio="assyl" aria-pressed="false" title="Zhaksybaiuly Assyl portfolio">A.Z</button>
+        </div>
+      </div>
       <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
         <a class="nav-link" href="index.html"><span class="nav-idx">00</span>Home</a>
         <a class="nav-link" href="images.html"><span class="nav-idx">01</span>Images</a>
@@ -59,11 +66,12 @@
       </div>
     </section>
 
+    <div class="container"><div class="portfolio-filter-banner" id="portfolio-filter-banner" role="status"></div></div>
     <section class="section-pad">
       <div class="container">
         <div class="work-grid" id="video-gallery">
           <!-- Featured Showreel -->
-          <article class="work-card span-12 reveal" data-category="vfx">
+          <article data-author="rashid" class="work-card span-12 reveal" data-category="vfx">
             <div class="work-media-wrap">
               <video class="video-frame" controls playsinline preload="metadata" poster="assets/posters/vfx_showreel.jpg">
                 <source src="assets/video/vfx_showreel.mp4" type="video/mp4">
@@ -84,7 +92,7 @@
             </div>
           </article>
 
-          <article class="work-card span-6 reveal" data-category="vfx">
+          <article data-author="rashid" class="work-card span-6 reveal" data-category="vfx">
             <div class="work-media-wrap">
               <video class="video-frame" controls playsinline preload="metadata" poster="assets/posters/porsche_assembling.jpg">
                 <source src="assets/video/porsche_assembling.mp4" type="video/mp4">
@@ -105,7 +113,7 @@
             </div>
           </article>
 
-          <article class="work-card span-6 reveal" data-category="vfx">
+          <article data-author="rashid" class="work-card span-6 reveal" data-category="vfx">
             <div class="work-media-wrap">
               <video class="video-frame" controls playsinline preload="metadata" poster="assets/posters/destruction_sim.jpg">
                 <source src="assets/video/destruction_sim.mp4" type="video/mp4">
@@ -126,7 +134,7 @@
             </div>
           </article>
 
-          <article class="work-card span-6 reveal" data-category="vfx">
+          <article data-author="rashid" class="work-card span-6 reveal" data-category="vfx">
             <div class="work-media-wrap">
               <video class="video-frame" controls playsinline preload="metadata" poster="assets/posters/toy_cars_splashing.jpg">
                 <source src="assets/video/toy_cars_splashing.mp4" type="video/mp4">
@@ -147,7 +155,7 @@
             </div>
           </article>
 
-          <article class="work-card span-6 reveal" data-category="vfx">
+          <article data-author="rashid" class="work-card span-6 reveal" data-category="vfx">
             <div class="work-media-wrap">
               <video class="video-frame" controls playsinline preload="metadata" poster="assets/posters/gtav_irl.jpg">
                 <source src="assets/video/gtav_irl.mp4" type="video/mp4">
@@ -168,7 +176,7 @@
             </div>
           </article>
 
-          <article class="work-card span-6 reveal" data-category="motion">
+          <article data-author="rashid" class="work-card span-6 reveal" data-category="motion">
             <div class="work-media-wrap">
               <video class="video-frame" controls playsinline preload="metadata" poster="assets/posters/damir_logo_motion.jpg">
                 <source src="assets/video/damir_logo_motion.mp4" type="video/mp4">
@@ -189,7 +197,7 @@
             </div>
           </article>
 
-          <article class="work-card span-6 reveal" data-category="motion">
+          <article data-author="rashid" class="work-card span-6 reveal" data-category="motion">
             <div class="work-media-wrap">
               <video class="video-frame" controls playsinline preload="metadata" poster="assets/posters/character_turntable.jpg">
                 <source src="assets/video/character_turntable.mp4" type="video/mp4">
@@ -211,7 +219,7 @@
           </article>
 
           <!-- Reserved Group Slot for Zhaksybaiuly Assyl -->
-          <article class="work-card span-12 reserved-card reveal" data-category="all">
+          <article data-author="assyl" class="work-card span-12 reserved-card reveal" data-category="all">
             <div class="work-body">
               <div class="work-header">
                 <h2 class="work-title">Teammate Showcase Slot — Zhaksybaiuly Assyl</h2>

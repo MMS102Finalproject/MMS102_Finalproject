@@ -1,10 +1,23 @@
 /**
- * MMS102 Multimedia Portfolio — Shared UI, Navigation, Theme, Reduced Motion & Micro-interactions
+ * MMS102 Multimedia Portfolio — Shared UI, Portfolio Switcher,
+ * Dramatic Theme Iris Transition, Kinetic Page Shutter, Motion Toast & Micro-interactions
  */
 (() => {
   const html = document.documentElement;
   const THEME_KEY = "mms102_theme";
   const MOTION_KEY = "mms102_motion";
+  const AUTHOR_KEY = "mms102_author_filter";
+
+  const PAGE_LABELS = {
+    "index.html": { idx: "00 / HOME", title: "KINETIC EXHIBITION" },
+    "images.html": { idx: "01 / IMAGES", title: "STILLS & RENDERS" },
+    "video.html": { idx: "02 / VIDEO", title: "VFX & MOTION" },
+    "audio.html": { idx: "03 / AUDIO", title: "SOUND & SYNTH" },
+    "3d.html": { idx: "04 / 3D GRAPHICS", title: "WEBGL PBR VIEWER" },
+    "team.html": { idx: "05 / TEAM", title: "CONTRIBUTIONS" },
+    "project-character.html": { idx: "CASE STUDY 01", title: "CHARACTER LOOK-DEV" },
+    "project-dfm.html": { idx: "CASE STUDY 02", title: "DFM WAVE PORTAL" }
+  };
 
   // 1. Restore saved theme & motion preference
   const savedTheme = localStorage.getItem(THEME_KEY);
@@ -25,46 +38,161 @@
     );
   }
 
+  function showStudioToast(title, message) {
+    let toast = document.getElementById("studio-toast");
+    if (!toast) {
+      toast = document.createElement("div");
+      toast.id = "studio-toast";
+      toast.className = "studio-toast";
+      toast.setAttribute("role", "status");
+      toast.setAttribute("aria-live", "polite");
+      document.body.appendChild(toast);
+    }
+    toast.innerHTML = `<strong>${title}</strong><span>${message}</span>`;
+    toast.classList.add("is-shown");
+    clearTimeout(toast._timer);
+    toast._timer = setTimeout(() => {
+      toast.classList.remove("is-shown");
+    }, 2800);
+  }
+
   document.addEventListener("DOMContentLoaded", () => {
-    // Theme Toggle
+    // 2. Dramatic Radial Iris Theme Toggle
     const themeBtn = document.getElementById("theme-toggle");
     const syncThemeBtn = () => {
       if (!themeBtn) return;
       const isLight = html.getAttribute("data-theme") === "light";
       themeBtn.setAttribute("aria-pressed", String(isLight));
       themeBtn.textContent = isLight ? "DARK" : "LIGHT";
-      themeBtn.title = isLight ? "Switch to dark studio theme" : "Switch to light paper theme";
+      themeBtn.title = isLight ? "Switch to Obsidian Dark theme" : "Switch to Swiss Paper Light theme";
     };
     syncThemeBtn();
-    themeBtn?.addEventListener("click", () => {
+
+    themeBtn?.addEventListener("click", (e) => {
       const next = html.getAttribute("data-theme") === "light" ? "dark" : "light";
-      html.setAttribute("data-theme", next);
-      localStorage.setItem(THEME_KEY, next);
-      syncThemeBtn();
+      const rect = themeBtn.getBoundingClientRect();
+      const tx = e.clientX || rect.left + rect.width / 2;
+      const ty = e.clientY || rect.top + rect.height / 2;
+      html.style.setProperty("--tx", `${tx}px`);
+      html.style.setProperty("--ty", `${ty}px`);
+
+      const applyTheme = () => {
+        html.setAttribute("data-theme", next);
+        localStorage.setItem(THEME_KEY, next);
+        syncThemeBtn();
+      };
+
+      if (!isMotionReduced() && typeof document.startViewTransition === "function") {
+        document.startViewTransition(applyTheme);
+      } else {
+        if (!isMotionReduced()) {
+          let fb = document.getElementById("theme-iris-fallback");
+          if (!fb) {
+            fb = document.createElement("div");
+            fb.id = "theme-iris-fallback";
+            fb.className = "theme-iris-fallback";
+            document.body.appendChild(fb);
+          }
+          fb.classList.remove("is-animating");
+          void fb.offsetWidth;
+          fb.classList.add("is-animating");
+        }
+        applyTheme();
+      }
+      showStudioToast(
+        `Theme: ${next.toUpperCase()}`,
+        next === "light" ? "Swiss Paper editorial mode active." : "Obsidian Studio dark mode active."
+      );
     });
 
-    // Motion Toggle
+    // 3. Motion Toggle with Visual Equalizer + Clear Feedback Toast
     const motionBtn = document.getElementById("motion-toggle");
     const syncMotionBtn = () => {
       if (!motionBtn) return;
       const reduced = html.getAttribute("data-motion") === "reduced";
       motionBtn.setAttribute("aria-pressed", String(reduced));
-      motionBtn.textContent = reduced ? "MOTION: OFF" : "MOTION: ON";
+      motionBtn.innerHTML = `<span class="motion-bars" aria-hidden="true"><span></span><span></span><span></span></span><span>${
+        reduced ? "FX: OFF" : "FX: ON"
+      }</span>`;
+      motionBtn.title = reduced
+        ? "Animations paused (Click to enable Canvas 2D, cursor ring & transitions)"
+        : "Animations active (Click to pause motion effects)";
     };
     syncMotionBtn();
+
     motionBtn?.addEventListener("click", () => {
       const reduced = html.getAttribute("data-motion") === "reduced";
       if (reduced) {
         html.removeAttribute("data-motion");
         localStorage.setItem(MOTION_KEY, "full");
+        showStudioToast(
+          "Studio FX: Enabled",
+          "Canvas 2D vector field, cursor ring, magnetic buttons & shutter transitions active."
+        );
       } else {
         html.setAttribute("data-motion", "reduced");
         localStorage.setItem(MOTION_KEY, "reduced");
+        showStudioToast(
+          "Studio FX: Paused",
+          "Reduced-motion mode: Canvas animations, marquee, cursor ring & transitions paused."
+        );
       }
       syncMotionBtn();
     });
 
-    // Mobile Drawer Toggle
+    // 4. Top-Left Portfolio Switcher (ALL | R.S | A.Z)
+    const switcherBtns = document.querySelectorAll(".switcher-btn[data-portfolio]");
+    const filterBanner = document.getElementById("portfolio-filter-banner");
+
+    function applyAuthorFilter(author, announce = false) {
+      localStorage.setItem(AUTHOR_KEY, author);
+      switcherBtns.forEach((b) => {
+        const active = b.dataset.portfolio === author;
+        b.classList.toggle("is-active", active);
+        b.setAttribute("aria-pressed", String(active));
+      });
+
+      const authoredCards = document.querySelectorAll("[data-author]");
+      authoredCards.forEach((card) => {
+        const cardAuthor = card.dataset.author;
+        const visible = author === "all" || cardAuthor === author;
+        card.style.display = visible ? "" : "none";
+      });
+
+      if (filterBanner) {
+        if (author === "all") {
+          filterBanner.classList.remove("is-shown");
+        } else {
+          const name = author === "rashid" ? "Rashid Srazhadin (R.S)" : "Zhaksybaiuly Assyl (A.Z)";
+          filterBanner.innerHTML = `<span>Viewing portfolio: <strong>${name}</strong></span><button type="button" class="switcher-btn is-active" id="reset-author-filter">Show All</button>`;
+          filterBanner.classList.add("is-shown");
+          document.getElementById("reset-author-filter")?.addEventListener("click", () => {
+            applyAuthorFilter("all", true);
+          });
+        }
+      }
+
+      if (announce) {
+        const label =
+          author === "all"
+            ? "Showing full team portfolio (R.S + A.Z)"
+            : author === "rashid"
+            ? "Filtered to Rashid Srazhadin's works"
+            : "Filtered to Zhaksybaiuly Assyl's portfolio";
+        showStudioToast("Portfolio View", label);
+      }
+    }
+
+    const savedAuthor = localStorage.getItem(AUTHOR_KEY) || "all";
+    applyAuthorFilter(savedAuthor, false);
+
+    switcherBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        applyAuthorFilter(btn.dataset.portfolio || "all", true);
+      });
+    });
+
+    // 5. Mobile Drawer Toggle
     const menuToggle = document.getElementById("menu-toggle");
     const primaryNav = document.getElementById("primary-nav");
     if (menuToggle && primaryNav) {
@@ -82,7 +210,7 @@
       });
     }
 
-    // Scroll Reveal Observer
+    // 6. Scroll Reveal Observer
     const reveals = document.querySelectorAll(".reveal");
     if (reveals.length > 0) {
       if (isMotionReduced() || !("IntersectionObserver" in window)) {
@@ -103,11 +231,9 @@
       }
     }
 
-    // Custom Cursor Ring (Desktop fine pointer)
+    // 7. Custom Cursor Ring (Desktop fine pointer)
     const cursorRing = document.getElementById("cursor-ring");
     if (cursorRing && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
-      let cx = -100;
-      let cy = -100;
       window.addEventListener(
         "mousemove",
         (e) => {
@@ -115,10 +241,8 @@
             cursorRing.classList.remove("is-visible");
             return;
           }
-          cx = e.clientX;
-          cy = e.clientY;
-          cursorRing.style.left = `${cx}px`;
-          cursorRing.style.top = `${cy}px`;
+          cursorRing.style.left = `${e.clientX}px`;
+          cursorRing.style.top = `${e.clientY}px`;
           cursorRing.classList.add("is-visible");
         },
         { passive: true }
@@ -131,7 +255,7 @@
       });
     }
 
-    // Subtle Magnetic Buttons
+    // 8. Subtle Magnetic Buttons
     document.querySelectorAll(".magnetic").forEach((btn) => {
       btn.addEventListener("mousemove", (e) => {
         if (isMotionReduced()) return;
@@ -145,9 +269,23 @@
       });
     });
 
-    // Multi-page Curtain Transition
+    // 9. Multi-page Studio Shutter Transition with Target Section & Progress Loader
     const curtain = document.getElementById("page-curtain");
     if (curtain) {
+      curtain.innerHTML = `
+        <span class="curtain-kicker" id="curtain-kicker">LOADING</span>
+        <div class="curtain-title" id="curtain-title">MMS102 STUDIO</div>
+        <div class="curtain-progress-wrap">
+          <div class="curtain-bar-track"><div class="curtain-bar-fill" id="curtain-fill"></div></div>
+          <div class="curtain-pct" id="curtain-pct">00%</div>
+        </div>
+      `;
+
+      const kickerEl = document.getElementById("curtain-kicker");
+      const titleEl = document.getElementById("curtain-title");
+      const fillEl = document.getElementById("curtain-fill");
+      const pctEl = document.getElementById("curtain-pct");
+
       document.querySelectorAll("a[href]").forEach((link) => {
         const href = link.getAttribute("href");
         if (
@@ -162,15 +300,21 @@
         link.addEventListener("click", (e) => {
           if (e.metaKey || e.ctrlKey || e.shiftKey || isMotionReduced()) return;
           e.preventDefault();
+          const cleanName = href.split("/").pop().split("?")[0];
+          const info = PAGE_LABELS[cleanName] || { idx: "NAVIGATING", title: cleanName.toUpperCase() };
+          if (kickerEl) kickerEl.textContent = info.idx;
+          if (titleEl) titleEl.textContent = info.title;
+          if (fillEl) fillEl.style.width = "100%";
+          if (pctEl) pctEl.textContent = "100%";
           curtain.classList.add("is-active");
           setTimeout(() => {
             window.location.href = href;
-          }, 260);
+          }, 340);
         });
       });
     }
 
-    // Protocol check for file://
+    // 10. Protocol check for file://
     if (window.location.protocol === "file:") {
       document.querySelectorAll(".protocol-warning").forEach((el) => el.classList.add("is-shown"));
     }

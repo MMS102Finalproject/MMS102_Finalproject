@@ -17,11 +17,18 @@
 
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand-mark" href="index.html" aria-label="MMS102 Portfolio Home">
-        <span class="brand-dot" aria-hidden="true"></span>
-        <span>R.S / A.Z</span>
-        <span class="brand-sub">MMS102</span>
-      </a>
+      <div class="brand-cluster">
+        <a class="brand-mark" href="index.html" aria-label="MMS102 Portfolio Home">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span>MMS102</span>
+        </a>
+        <div class="portfolio-switcher" role="group" aria-label="Switch portfolio owner">
+          <span class="switcher-label">PORTFOLIO ⇄</span>
+          <button type="button" class="switcher-btn is-active" data-portfolio="all" aria-pressed="true" title="Show full team portfolio">ALL</button>
+          <button type="button" class="switcher-btn" data-portfolio="rashid" aria-pressed="false" title="Rashid Srazhadin portfolio">R.S</button>
+          <button type="button" class="switcher-btn" data-portfolio="assyl" aria-pressed="false" title="Zhaksybaiuly Assyl portfolio">A.Z</button>
+        </div>
+      </div>
       <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
         <a class="nav-link" href="index.html"><span class="nav-idx">00</span>Home</a>
         <a class="nav-link" href="images.html"><span class="nav-idx">01</span>Images</a>
@@ -49,6 +56,7 @@
       </div>
     </section>
 
+    <div class="container"><div class="portfolio-filter-banner" id="portfolio-filter-banner" role="status"></div></div>
     <section class="section-pad">
       <div class="container">
         <div style="margin-bottom: 1.5rem;">

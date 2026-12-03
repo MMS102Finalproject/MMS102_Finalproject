@@ -18,11 +18,18 @@
 
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand-mark" href="index.html" aria-label="MMS102 Portfolio Home">
-        <span class="brand-dot" aria-hidden="true"></span>
-        <span>R.S / A.Z</span>
-        <span class="brand-sub">MMS102</span>
-      </a>
+      <div class="brand-cluster">
+        <a class="brand-mark" href="index.html" aria-label="MMS102 Portfolio Home">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span>MMS102</span>
+        </a>
+        <div class="portfolio-switcher" role="group" aria-label="Switch portfolio owner">
+          <span class="switcher-label">PORTFOLIO ⇄</span>
+          <button type="button" class="switcher-btn is-active" data-portfolio="all" aria-pressed="true" title="Show full team portfolio">ALL</button>
+          <button type="button" class="switcher-btn" data-portfolio="rashid" aria-pressed="false" title="Rashid Srazhadin portfolio">R.S</button>
+          <button type="button" class="switcher-btn" data-portfolio="assyl" aria-pressed="false" title="Zhaksybaiuly Assyl portfolio">A.Z</button>
+        </div>
+      </div>
       <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
         <a class="nav-link" href="index.html"><span class="nav-idx">00</span>Home</a>
         <a class="nav-link" href="images.html" aria-current="page"><span class="nav-idx">01</span>Images</a>
@@ -60,6 +67,7 @@
       </div>
     </section>
 
+    <div class="container"><div class="portfolio-filter-banner" id="portfolio-filter-banner" role="status"></div></div>
     <section class="section-pad">
       <div class="container">
         <!-- Interactive Canvas 2D Before/After & Color Grading Lab -->
@@ -122,7 +130,7 @@
 
         <!-- Image Gallery Grid -->
         <div class="work-grid" id="image-gallery">
-          <article class="work-card span-7 reveal" data-category="character">
+          <article data-author="rashid" class="work-card span-7 reveal" data-category="character">
             <div class="work-media-wrap">
               <button type="button" class="work-media-btn" data-lightbox-src="assets/images/char_render_01.jpg" data-lightbox-title="01 — Character Design: Primary Studio Pass" data-lightbox-desc="Full-body 3D character render with key, fill, and rim lighting setup. Author: Rashid Srazhadin.">
                 <img class="zoomable" src="assets/images/char_render_01.jpg" alt="3D character model rendered in neutral studio lighting" loading="lazy">
@@ -143,7 +151,7 @@
             </div>
           </article>
 
-          <article class="work-card span-5 reveal" data-category="character">
+          <article data-author="rashid" class="work-card span-5 reveal" data-category="character">
             <div class="work-media-wrap">
               <button type="button" class="work-media-btn" data-lightbox-src="assets/images/char_render_02.jpg" data-lightbox-title="02 — Character Design: Three-Quarter Profile" data-lightbox-desc="Three-quarter camera angle highlighting facial topology and garment folds. Author: Rashid Srazhadin.">
                 <img class="zoomable" src="assets/images/char_render_02.jpg" alt="Three-quarter angle render of 3D character" loading="lazy">
@@ -164,7 +172,7 @@
             </div>
           </article>
 
-          <article class="work-card span-6 reveal" data-category="character">
+          <article data-author="rashid" class="work-card span-6 reveal" data-category="character">
             <div class="work-media-wrap">
               <button type="button" class="work-media-btn" data-lightbox-src="assets/images/char_render_03.jpg" data-lightbox-title="03 — Character Design: Rim-Light Silhouette Study" data-lightbox-desc="High-contrast rim lighting study separating character edges from dark backdrop. Author: Rashid Srazhadin.">
                 <img class="zoomable" src="assets/images/char_render_03.jpg" alt="Character render with rim light separation" loading="lazy">
@@ -185,7 +193,7 @@
             </div>
           </article>
 
-          <article class="work-card span-6 reveal" data-category="character">
+          <article data-author="rashid" class="work-card span-6 reveal" data-category="character">
             <div class="work-media-wrap">
               <button type="button" class="work-media-btn" data-lightbox-src="assets/images/char_render_04.jpg" data-lightbox-title="04 — Character Design: Close-Up Detail Pass" data-lightbox-desc="Close-up render focusing on surface shaders and material roughness. Author: Rashid Srazhadin.">
                 <img class="zoomable" src="assets/images/char_render_04.jpg" alt="Close-up character render showing surface textures" loading="lazy">
@@ -206,7 +214,7 @@
             </div>
           </article>
 
-          <article class="work-card span-4 reveal" data-category="character">
+          <article data-author="rashid" class="work-card span-4 reveal" data-category="character">
             <div class="work-media-wrap">
               <button type="button" class="work-media-btn" data-lightbox-src="assets/images/char_render_05.jpg" data-lightbox-title="05 — Character Design: Rear &amp; Backplate View" data-lightbox-desc="Rear silhouette and prop placement verification render. Author: Rashid Srazhadin.">
                 <img class="zoomable" src="assets/images/char_render_05.jpg" alt="Rear angle render of 3D character" loading="lazy">
@@ -227,7 +235,7 @@
             </div>
           </article>
 
-          <article class="work-card span-4 reveal" data-category="character">
+          <article data-author="rashid" class="work-card span-4 reveal" data-category="character">
             <div class="work-media-wrap">
               <button type="button" class="work-media-btn" data-lightbox-src="assets/images/char_render_06.jpg" data-lightbox-title="06 — Character Design: Final Composite Still" data-lightbox-desc="Final curated still frame from the character look-dev sequence. Author: Rashid Srazhadin.">
                 <img class="zoomable" src="assets/images/char_render_06.jpg" alt="Final composite still of 3D character" loading="lazy">
@@ -248,7 +256,7 @@
             </div>
           </article>
 
-          <article class="work-card span-4 reveal" data-category="brand">
+          <article data-author="rashid" class="work-card span-4 reveal" data-category="brand">
             <div class="work-media-wrap">
               <button type="button" class="work-media-btn" data-lightbox-src="assets/images/damir_logo_render.jpg" data-lightbox-title="07 — Damir Logo: 3D Metallic Keyframe" data-lightbox-desc="High-resolution frame from the Damir 3D brand identity sequence. Author: Rashid Srazhadin.">
                 <img class="zoomable" src="assets/images/damir_logo_render.jpg" alt="Damir 3D metallic logo render" loading="lazy">
@@ -269,7 +277,7 @@
             </div>
           </article>
 
-          <article class="work-card span-6 reveal" data-category="technical">
+          <article data-author="rashid" class="work-card span-6 reveal" data-category="technical">
             <div class="work-media-wrap">
               <button type="button" class="work-media-btn" data-lightbox-src="assets/images/dfm_assembly_3d.png" data-lightbox-title="08 — DFM Wave Portal: 3D Assembly Showcase" data-lightbox-desc="Exploded-view visual guide for sheet-material wave assembly. Author: Rashid Srazhadin.">
                 <img class="zoomable" src="assets/images/dfm_assembly_3d.png" alt="DFM Wave Portal 3D assembly showcase diagram" loading="lazy">
@@ -290,7 +298,7 @@
             </div>
           </article>
 
-          <article class="work-card span-6 reveal" data-category="technical">
+          <article data-author="rashid" class="work-card span-6 reveal" data-category="technical">
             <div class="work-media-wrap">
               <button type="button" class="work-media-btn" data-lightbox-src="assets/images/dfm_step_guide.png" data-lightbox-title="09 — DFM Wave Portal: Step-by-Step Guide" data-lightbox-desc="Instructional visual breakdown for assembling laser-cut components. Author: Rashid Srazhadin.">
                 <img class="zoomable" src="assets/images/dfm_step_guide.png" alt="Step-by-step assembly guide diagram" loading="lazy">
@@ -311,7 +319,7 @@
             </div>
           </article>
 
-          <article class="work-card span-6 reveal" data-category="technical">
+          <article data-author="rashid" class="work-card span-6 reveal" data-category="technical">
             <div class="work-media-wrap">
               <button type="button" class="work-media-btn" data-lightbox-src="assets/images/dfm_nesting_map.png" data-lightbox-title="10 — DFM Wave Portal: 4-Sheet Nesting Map" data-lightbox-desc="Material optimization nesting layout across 4 fabrication sheets. Author: Rashid Srazhadin.">
                 <img class="zoomable" src="assets/images/dfm_nesting_map.png" alt="4-sheet CNC nesting layout map" loading="lazy">
@@ -332,7 +340,7 @@
             </div>
           </article>
 
-          <article class="work-card span-6 reveal" data-category="brand">
+          <article data-author="rashid" class="work-card span-6 reveal" data-category="brand">
             <div class="work-media-wrap">
               <button type="button" class="work-media-btn" data-lightbox-src="assets/images/mvd_emblem.png" data-lightbox-title="11 — USPP / MVD Emblem Restoration" data-lightbox-desc="Clean transparent-background emblem prepared for desktop and simulation UI. Author: Rashid Srazhadin.">
                 <img class="zoomable" src="assets/images/mvd_emblem.png" alt="Restored transparent PNG emblem" loading="lazy">
@@ -354,7 +362,7 @@
           </article>
 
           <!-- Reserved Group Slot for Zhaksybaiuly Assyl -->
-          <article class="work-card span-12 reserved-card reveal" data-category="all">
+          <article data-author="assyl" class="work-card span-12 reserved-card reveal" data-category="all">
             <div class="work-body">
               <div class="work-header">
                 <h2 class="work-title">Teammate Showcase Slot — Zhaksybaiuly Assyl</h2>

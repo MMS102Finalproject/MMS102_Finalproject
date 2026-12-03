@@ -18,11 +18,18 @@
 
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand-mark" href="index.html" aria-label="MMS102 Portfolio Home">
-        <span class="brand-dot" aria-hidden="true"></span>
-        <span>R.S / A.Z</span>
-        <span class="brand-sub">MMS102</span>
-      </a>
+      <div class="brand-cluster">
+        <a class="brand-mark" href="index.html" aria-label="MMS102 Portfolio Home">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span>MMS102</span>
+        </a>
+        <div class="portfolio-switcher" role="group" aria-label="Switch portfolio owner">
+          <span class="switcher-label">PORTFOLIO ⇄</span>
+          <button type="button" class="switcher-btn is-active" data-portfolio="all" aria-pressed="true" title="Show full team portfolio">ALL</button>
+          <button type="button" class="switcher-btn" data-portfolio="rashid" aria-pressed="false" title="Rashid Srazhadin portfolio">R.S</button>
+          <button type="button" class="switcher-btn" data-portfolio="assyl" aria-pressed="false" title="Zhaksybaiuly Assyl portfolio">A.Z</button>
+        </div>
+      </div>
       <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
         <a class="nav-link" href="index.html"><span class="nav-idx">00</span>Home</a>
         <a class="nav-link" href="images.html"><span class="nav-idx">01</span>Images</a>
@@ -62,6 +69,7 @@
       </div>
     </section>
 
+    <div class="container"><div class="portfolio-filter-banner" id="portfolio-filter-banner" role="status"></div></div>
     <section class="section-pad">
       <div class="container">
         <!-- Real-Time Canvas 2D Audio Visualizer -->
@@ -85,7 +93,7 @@
 
         <!-- Track List -->
         <div class="work-grid" id="audio-list">
-          <article class="track-card work-card span-6 reveal" data-category="vfx-mix">
+          <article data-author="rashid" class="track-card work-card span-6 reveal" data-category="vfx-mix">
             <div class="work-header">
               <h2 class="work-title">VFX Master Reel — Stereo Mix<span class="sup-index">01</span></h2>
               <span class="work-tag">VFX Mix · 2m 19s</span>
@@ -105,7 +113,7 @@
             </dl>
           </article>
 
-          <article class="track-card work-card span-6 reveal" data-category="vfx-mix">
+          <article data-author="rashid" class="track-card work-card span-6 reveal" data-category="vfx-mix">
             <div class="work-header">
               <h2 class="work-title">Rigid-Body Destruction — Impact SFX<span class="sup-index">02</span></h2>
               <span class="work-tag">VFX Mix · 14s</span>
@@ -125,7 +133,7 @@
             </dl>
           </article>
 
-          <article class="track-card work-card span-6 reveal" data-category="vfx-mix">
+          <article data-author="rashid" class="track-card work-card span-6 reveal" data-category="vfx-mix">
             <div class="work-header">
               <h2 class="work-title">Porsche Assembly — Mechanical Whooshes<span class="sup-index">03</span></h2>
               <span class="work-tag">VFX Mix · 17s</span>
@@ -145,7 +153,7 @@
             </dl>
           </article>
 
-          <article class="track-card work-card span-6 reveal" data-category="engine-sim">
+          <article data-author="rashid" class="track-card work-card span-6 reveal" data-category="engine-sim">
             <div class="work-header">
               <h2 class="work-title">OBD Engine Sim — Smooth Idle Synthesis<span class="sup-index">04</span></h2>
               <span class="work-tag">Engine Sim · 10s</span>
@@ -165,7 +173,7 @@
             </dl>
           </article>
 
-          <article class="track-card work-card span-6 reveal" data-category="engine-sim">
+          <article data-author="rashid" class="track-card work-card span-6 reveal" data-category="engine-sim">
             <div class="work-header">
               <h2 class="work-title">OBD Engine Sim — Mid-Range Harmonics<span class="sup-index">05</span></h2>
               <span class="work-tag">Engine Sim · 10s</span>
@@ -185,7 +193,7 @@
             </dl>
           </article>
 
-          <article class="track-card work-card span-6 reveal" data-category="engine-sim">
+          <article data-author="rashid" class="track-card work-card span-6 reveal" data-category="engine-sim">
             <div class="work-header">
               <h2 class="work-title">OBD Engine Sim — EQ-Adjusted Exhaust<span class="sup-index">06</span></h2>
               <span class="work-tag">Engine Sim · 10s</span>
@@ -206,7 +214,7 @@
           </article>
 
           <!-- Reserved Group Slot for Zhaksybaiuly Assyl -->
-          <article class="track-card work-card span-12 reserved-card reveal" data-category="all">
+          <article data-author="assyl" class="track-card work-card span-12 reserved-card reveal" data-category="all">
             <div class="work-header">
               <h2 class="work-title">Teammate Showcase Slot — Zhaksybaiuly Assyl</h2>
               <span class="work-tag">Group Member Slot</span>
