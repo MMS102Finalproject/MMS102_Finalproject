@@ -7,9 +7,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=2">
-  <script src="js/main.js?v=2" defer></script>
-  <script src="js/audio.js?v=2" defer></script>
+  <link rel="stylesheet" href="css/style.css?v=5">
+  <script src="js/main.js?v=5" defer></script>
+  <script src="js/audio.js?v=5" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -52,14 +52,14 @@
         <div class="page-hero-top">
           <div>
             <span class="kicker">03 / Audio Editing &amp; Sound Design</span>
-            <h1 class="display-title display-lg">ACOUSTIC MIXES<br>&amp; ENGINE SYNTH<span class="sup-index">06</span></h1>
+            <h1 class="display-title display-lg">ACOUSTIC MIXES<br>&amp; ENGINE SYNTH<span class="sup-index">07</span></h1>
             <p class="lead-text">
-              Normalized VFX sound mixes and OBD Engine Simulator acoustic synthesis samples. Press Play on any track to drive the real-time Web Audio + Canvas 2D spectrum visualizer below.
+              Custom sound design mix, normalized VFX stems, and OBD Engine Simulator acoustic synthesis samples. Press Play on any track to drive the real-time Web Audio + Canvas 2D spectrum visualizer.
             </p>
           </div>
           <div class="pill-bar" role="group" aria-label="Filter audio tracks">
-            <button type="button" class="filter-pill is-active" data-filter="all" aria-pressed="true">All (6)</button>
-            <button type="button" class="filter-pill" data-filter="vfx-mix" aria-pressed="false">VFX Sound Mixes</button>
+            <button type="button" class="filter-pill is-active" data-filter="all" aria-pressed="true">All (7)</button>
+            <button type="button" class="filter-pill" data-filter="vfx-mix" aria-pressed="false">Sound Design &amp; VFX</button>
             <button type="button" class="filter-pill" data-filter="engine-sim" aria-pressed="false">Engine Acoustics</button>
           </div>
         </div>
@@ -96,6 +96,25 @@
 
         <!-- Track List -->
         <div class="work-grid" id="audio-list">
+          <article data-author="rashid" class="track-card work-card span-12 reveal" data-category="vfx-mix">
+            <div class="work-header">
+              <h2 class="work-title">Sound Design Project — Full Multi-Layer Mix<span class="sup-index">00</span></h2>
+              <span class="work-tag">Sound Design · 38s</span>
+            </div>
+            <div class="track-controls">
+              <button type="button" class="btn btn-primary track-play" aria-label="Play Sound Design Project Full Mix">PLAY</button>
+              <input type="range" class="track-seek" min="0" max="100" value="0" aria-label="Seek track position">
+              <span class="track-time">0:00 / 0:00</span>
+              <button type="button" class="icon-btn track-mute" aria-label="Mute or unmute track">MUTE</button>
+            </div>
+            <audio preload="metadata" src="assets/audio/sound_design_project.mp3"></audio>
+            <dl class="work-meta-list">
+              <div><dt>Concept / Purpose</dt><dd>Standalone sound design showcase built with layered Foley, environmental ambience, and transient impacts (also viewable synced to video in <a href="video.html" style="text-decoration: underline;">02 / Video</a>).</dd></div>
+              <div><dt>Tools &amp; Techniques</dt><dd>Multi-track audio editing, EQ &amp; compression, spatial panning, FFmpeg EBU R128 loudness normalization.</dd></div>
+              <div><dt>Work Performed</dt><dd>Designed and synchronized layered soundscape, cleaned background noise, and normalized stereo mix.</dd></div>
+              <div><dt>Author</dt><dd>Rashid Srazhadin — Sound design, Foley layering, and mastering.</dd></div>
+            </dl>
+          </article>
           <article data-author="rashid" class="track-card work-card span-6 reveal" data-category="vfx-mix">
             <div class="work-header">
               <h2 class="work-title">VFX Master Reel — Stereo Mix<span class="sup-index">01</span></h2>
