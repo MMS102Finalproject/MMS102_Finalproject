@@ -1721,3 +1721,22 @@ html[data-motion="reduced"] .cursor-ring {
 .video-info-sheet .work-meta-list div:last-child {
   border-bottom: none;
 }
+
+/* Fullscreen 360° & 3D Viewer Stretch */
+.viewer-shell:fullscreen,
+.viewer-shell:-webkit-full-screen {
+  display: flex;
+  flex-direction: column;
+  width: 100vw;
+  height: 100vh;
+  margin: 0;
+  border: none;
+  border-radius: 0;
+}
+
+.viewer-shell:fullscreen .viewer-canvas-wrap,
+.viewer-shell:-webkit-full-screen .viewer-canvas-wrap {
+  flex: 1;
+  height: auto;
+  min-height: 0;
+}

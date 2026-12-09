@@ -76,6 +76,14 @@ if (container) {
     controls.update();
   });
 
+  function resizeViewer() {
+    const w = Math.max(1, container.clientWidth);
+    const h = Math.max(1, container.clientHeight);
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+    renderer.setSize(w, h);
+  }
+
   fsBtn?.addEventListener("click", () => {
     const shell = container.closest(".viewer-shell") || container;
     if (document.fullscreenElement) {
@@ -85,13 +93,17 @@ if (container) {
     }
   });
 
-  window.addEventListener("resize", () => {
-    const w = container.clientWidth;
-    const h = container.clientHeight;
-    camera.aspect = w / h;
-    camera.updateProjectionMatrix();
-    renderer.setSize(w, h);
+  document.addEventListener("fullscreenchange", () => {
+    if (fsBtn) {
+      fsBtn.textContent = document.fullscreenElement ? "✕ EXIT" : "⛶ FULLSCREEN";
+    }
+    requestAnimationFrame(resizeViewer);
   });
+
+  if (typeof ResizeObserver !== "undefined") {
+    new ResizeObserver(resizeViewer).observe(container);
+  }
+  window.addEventListener("resize", resizeViewer);
 
   function animate() {
     requestAnimationFrame(animate);
