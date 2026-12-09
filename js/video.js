@@ -1,5 +1,6 @@
 /**
- * MMS102 — Custom Studio Video Controls, Hover/Toggle Info Drawer & Category Filtering
+ * MMS102 — Custom Studio Video Controls, Self-Contained Info Overlay,
+ * Top-Stage Swap + Smooth Auto-Scroll & Category Filtering
  */
 (() => {
   const formatTime = (sec) => {
@@ -9,15 +10,67 @@
     return `${m}:${s < 10 ? "0" : ""}${s}`;
   };
 
+  const isReduced = () =>
+    document.documentElement.getAttribute("data-motion") === "reduced" ||
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  const gallery = document.getElementById("video-gallery");
   const allVideos = Array.from(document.querySelectorAll("video"));
+
+  function triggerFlash(el) {
+    if (!el || isReduced()) return;
+    el.classList.remove("stage-flash");
+    void el.offsetWidth;
+    el.classList.add("stage-flash");
+  }
+
+  function promoteVideoCard(card) {
+    if (!gallery || !card || !card.classList.contains("span-6")) return;
+    const currentHero = gallery.querySelector(".work-card.span-12:not(.reserved-card)");
+    if (!currentHero || currentHero === card) return;
+
+    // Preserve playback state across DOM move
+    const vid = card.querySelector("video");
+    const wasPlaying = vid && !vid.paused;
+    const savedTime = vid ? vid.currentTime : 0;
+
+    // Swap DOM positions using a temporary marker
+    const placeholder = document.createElement("div");
+    gallery.insertBefore(placeholder, currentHero);
+    gallery.insertBefore(currentHero, card);
+    gallery.insertBefore(card, placeholder);
+    placeholder.remove();
+
+    // Swap grid span classes so played card becomes the large featured player
+    currentHero.classList.remove("span-12");
+    currentHero.classList.add("span-6");
+    card.classList.remove("span-6");
+    card.classList.add("span-12");
+
+    // Restore playback if DOM move paused it in some browsers
+    if (vid && wasPlaying && vid.paused) {
+      vid.currentTime = savedTime;
+      vid.play().catch(() => {});
+    }
+
+    card.scrollIntoView({ behavior: isReduced() ? "auto" : "smooth", block: "start" });
+    triggerFlash(card);
+  }
 
   allVideos.forEach((vid) => {
     const mediaWrap = vid.closest(".work-media-wrap");
+    const card = vid.closest(".work-card");
     if (!mediaWrap) return;
 
     // Replace native controls with custom studio controls
     vid.removeAttribute("controls");
     mediaWrap.classList.add("studio-video-wrap");
+
+    // Create .sv-stage container for video + play overlay + inside-frame info drawer
+    const stage = document.createElement("div");
+    stage.className = "sv-stage";
+    mediaWrap.insertBefore(stage, vid);
+    stage.appendChild(vid);
 
     // Center Play Overlay
     const overlay = document.createElement("button");
@@ -25,7 +78,13 @@
     overlay.className = "studio-play-overlay";
     overlay.setAttribute("aria-label", "Play video");
     overlay.innerHTML = `<span class="studio-play-pill">▶ PLAY</span>`;
-    mediaWrap.appendChild(overlay);
+    stage.appendChild(overlay);
+
+    // Move .video-drawer inside .sv-stage so it stays strictly inside this card's video frame
+    const drawer = card ? card.querySelector(".video-drawer") : null;
+    if (drawer) {
+      stage.appendChild(drawer);
+    }
 
     // Custom Control Bar
     const bar = document.createElement("div");
@@ -49,6 +108,7 @@
       const playing = !vid.paused && !vid.ended;
       playBtn.textContent = playing ? "PAUSE" : "PLAY";
       overlay.classList.toggle("is-hidden", playing);
+      if (card) card.classList.toggle("is-playing", playing);
       const cur = vid.currentTime || 0;
       const dur = vid.duration || 0;
       timeEl.textContent = `${formatTime(cur)} / ${formatTime(dur)}`;
@@ -62,7 +122,9 @@
         allVideos.forEach((other) => {
           if (other !== vid && !other.paused) other.pause();
         });
-        vid.play().catch(() => {});
+        vid.play().then(() => {
+          if (card) promoteVideoCard(card);
+        }).catch(() => {});
       } else {
         vid.pause();
       }
@@ -103,7 +165,7 @@
     syncUI();
   });
 
-  // Info Drawer Pin/Toggle Buttons (for mobile & keyboard users)
+  // Info Drawer Toggle Buttons
   document.querySelectorAll(".info-toggle-btn").forEach((btn) => {
     btn.addEventListener("click", () => {
       const card = btn.closest(".video-card-compact");
