@@ -205,7 +205,13 @@
         const metaEl = card.querySelector(".video-drawer .work-meta-list");
 
         activeInfoCard = card;
-        visTitle.textContent = titleEl ? titleEl.textContent : "Project Info";
+        if (titleEl) {
+          const clone = titleEl.cloneNode(true);
+          clone.querySelectorAll(".sup-index").forEach((s) => s.remove());
+          visTitle.textContent = clone.textContent.trim();
+        } else {
+          visTitle.textContent = "Project Info";
+        }
         visTag.textContent = tagEl ? tagEl.textContent : "Production Credits";
         visBody.innerHTML = metaEl ? metaEl.outerHTML : "";
 
