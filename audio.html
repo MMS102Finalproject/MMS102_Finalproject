@@ -73,17 +73,20 @@
     <section class="section-pad">
       <div class="container">
         <!-- Real-Time Canvas 2D Audio Visualizer -->
-        <section class="lab-panel reveal" aria-labelledby="viz-title">
+        <section class="lab-panel stage-target reveal" id="audio-stage" aria-labelledby="viz-title">
           <div class="page-hero-top" style="margin-bottom: 1.25rem;">
             <div>
               <span class="kicker">Canvas 2D + Web Audio API</span>
               <h2 class="display-title display-md" id="viz-title" style="margin-bottom: 0.2rem;">REAL-TIME SPECTRUM ANALYZER</h2>
               <p class="lead-text" id="now-playing-label" style="font-size: 0.92rem;">Ready — select any track below to visualize frequencies.</p>
             </div>
-            <div class="pill-bar" role="group" aria-label="Visualizer mode">
-              <button type="button" class="filter-pill is-active" data-viz-mode="bars" aria-pressed="true">Spectrum Bars</button>
-              <button type="button" class="filter-pill" data-viz-mode="wave" aria-pressed="false">Oscilloscope</button>
-              <button type="button" class="filter-pill" data-viz-mode="radial" aria-pressed="false">Radial Pulse</button>
+            <div class="header-controls">
+              <button type="button" class="btn btn-primary" id="stage-audio-toggle" style="display: none;">PAUSE</button>
+              <div class="pill-bar" role="group" aria-label="Visualizer mode">
+                <button type="button" class="filter-pill is-active" data-viz-mode="bars" aria-pressed="true">Spectrum Bars</button>
+                <button type="button" class="filter-pill" data-viz-mode="wave" aria-pressed="false">Oscilloscope</button>
+                <button type="button" class="filter-pill" data-viz-mode="radial" aria-pressed="false">Radial Pulse</button>
+              </div>
             </div>
           </div>
           <div class="canvas-stage">

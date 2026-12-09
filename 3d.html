@@ -76,7 +76,7 @@
     <section class="section-pad">
       <div class="container">
         <!-- Interactive Three.js 3D Viewer -->
-        <section class="viewer-shell reveal" aria-labelledby="viewer-heading">
+        <section class="viewer-shell stage-target reveal" id="viewer-stage" aria-labelledby="viewer-heading">
           <div class="viewer-toolbar">
             <div class="pill-bar" role="group" aria-label="Select 3D model">
               <button type="button" class="filter-pill is-active" data-model="arrow" aria-pressed="true">01 / Arrow (OBJ + PBR)</button>
@@ -115,6 +115,9 @@
                 <div><dt>Work Performed</dt><dd>Optimized OBJ geometry, linked BaseColor, Metallic, and Roughness maps, and calibrated specular response in WebGL.</dd></div>
                 <div><dt>Author</dt><dd>Rashid Srazhadin — Asset integration, texture optimization, and Three.js PBR setup.</dd></div>
               </dl>
+              <div style="margin-top: auto; padding-top: 0.65rem;">
+                <button type="button" class="btn btn-primary" data-select-model="arrow">Load in 3D Viewer ↑</button>
+              </div>
             </div>
           </article>
 
@@ -130,6 +133,9 @@
                 <div><dt>Work Performed</dt><dd>Downscaled 4K textures to web-ready 1024px PBR maps, bound normal/roughness shaders, and normalized pivot scale.</dd></div>
                 <div><dt>Author</dt><dd>Rashid Srazhadin — Scene integration, PBR shader setup, and web optimization.</dd></div>
               </dl>
+              <div style="margin-top: auto; padding-top: 0.65rem;">
+                <button type="button" class="btn btn-primary" data-select-model="bow">Load in 3D Viewer ↑</button>
+              </div>
             </div>
           </article>
 
@@ -145,6 +151,9 @@
                 <div><dt>Work Performed</dt><dd>Converted 40MB+ raw textures into fast-loading 1024px maps while preserving stitch normal detail.</dd></div>
                 <div><dt>Author</dt><dd>Rashid Srazhadin — Texture pipeline optimization and WebGL material tuning.</dd></div>
               </dl>
+              <div style="margin-top: auto; padding-top: 0.65rem;">
+                <button type="button" class="btn btn-primary" data-select-model="saddle">Load in 3D Viewer ↑</button>
+              </div>
             </div>
           </article>
 
@@ -160,6 +169,9 @@
                 <div><dt>Work Performed</dt><dd>Built clean joint hierarchy and control curves in <code>rigged.mb</code> (see turntable in <a href="video.html" style="text-decoration: underline;">Video</a>) and integrated interactive bird FBX preview.</dd></div>
                 <div><dt>Author</dt><dd>Rashid Srazhadin — Character rigging in Maya and WebGL viewer integration.</dd></div>
               </dl>
+              <div style="margin-top: auto; padding-top: 0.65rem;">
+                <button type="button" class="btn btn-primary" data-select-model="bird">Load Bird in 3D Viewer ↑</button>
+              </div>
             </div>
           </article>
 

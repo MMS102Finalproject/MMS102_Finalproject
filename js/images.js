@@ -222,3 +222,26 @@
 
   loadSource(sourceSelect.value);
 })();
+
+// Promote selected artwork into Canvas 2D Lab + smooth scroll
+(() => {
+  const stage = document.getElementById("image-stage");
+  const sourceSelect = document.getElementById("lab-source");
+  if (!stage || !sourceSelect) return;
+
+  document.querySelectorAll("[data-lab-src]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      sourceSelect.value = btn.dataset.labSrc;
+      sourceSelect.dispatchEvent(new Event("change"));
+      const reduced =
+        document.documentElement.getAttribute("data-motion") === "reduced" ||
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      stage.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
+      if (!reduced) {
+        stage.classList.remove("stage-flash");
+        void stage.offsetWidth;
+        stage.classList.add("stage-flash");
+      }
+    });
+  });
+})();

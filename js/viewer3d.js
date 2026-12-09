@@ -290,3 +290,25 @@ if (container) {
   loadModel("arrow");
   animate();
 }
+
+// Load selected model from breakdown cards + smooth scroll to 3D Viewer stage
+(() => {
+  const viewerStage = document.getElementById("viewer-stage");
+  if (!viewerStage) return;
+
+  document.querySelectorAll("[data-select-model]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const targetTab = document.querySelector(`.filter-pill[data-model="${btn.dataset.selectModel}"]`);
+      if (targetTab) targetTab.click();
+      const reduced =
+        document.documentElement.getAttribute("data-motion") === "reduced" ||
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      viewerStage.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
+      if (!reduced) {
+        viewerStage.classList.remove("stage-flash");
+        void viewerStage.offsetWidth;
+        viewerStage.classList.add("stage-flash");
+      }
+    });
+  });
+})();

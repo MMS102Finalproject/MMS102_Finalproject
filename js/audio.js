@@ -161,6 +161,21 @@
     });
   });
 
+  const audioStage = document.getElementById("audio-stage");
+  const stageToggleBtn = document.getElementById("stage-audio-toggle");
+
+  function syncStageBtn() {
+    if (!stageToggleBtn || !activeAudio) return;
+    stageToggleBtn.style.display = "inline-flex";
+    stageToggleBtn.textContent = activeAudio.paused ? "PLAY" : "PAUSE";
+  }
+
+  stageToggleBtn?.addEventListener("click", () => {
+    if (!activeCard) return;
+    const cardBtn = activeCard.querySelector(".track-play");
+    cardBtn?.click();
+  });
+
   // Track controls
   cards.forEach((card) => {
     const audio = card.querySelector("audio");
@@ -186,6 +201,7 @@
     audio.addEventListener("ended", () => {
       playBtn.textContent = "PLAY";
       card.classList.remove("is-playing");
+      syncStageBtn();
       drawIdleCanvas();
     });
 
@@ -208,8 +224,17 @@
           activeCard = card;
           playBtn.textContent = "PAUSE";
           card.classList.add("is-playing");
+          syncStageBtn();
           if (nowPlayingLabel && titleEl) {
             nowPlayingLabel.textContent = `Now Playing: ${titleEl.textContent}`;
+          }
+          if (audioStage) {
+            audioStage.scrollIntoView({ behavior: isReduced() ? "auto" : "smooth", block: "start" });
+            if (!isReduced()) {
+              audioStage.classList.remove("stage-flash");
+              void audioStage.offsetWidth;
+              audioStage.classList.add("stage-flash");
+            }
           }
           if (!rafId) rafId = requestAnimationFrame(drawVisualizer);
         }).catch(() => {
@@ -221,6 +246,7 @@
         audio.pause();
         playBtn.textContent = "PLAY";
         card.classList.remove("is-playing");
+        syncStageBtn();
       }
     });
 
