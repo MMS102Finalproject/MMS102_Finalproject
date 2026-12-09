@@ -16,7 +16,10 @@
     "3d.html": { idx: "04 / 3D GRAPHICS", title: "WEBGL PBR VIEWER" },
     "team.html": { idx: "05 / TEAM", title: "CONTRIBUTIONS" },
     "project-character.html": { idx: "CASE STUDY 01", title: "CHARACTER LOOK-DEV" },
-    "project-dfm.html": { idx: "CASE STUDY 02", title: "DFM WAVE PORTAL" }
+    "project-dfm.html": { idx: "CASE STUDY 02", title: "DFM WAVE PORTAL" },
+    "project-jewelry.html": { idx: "CASE STUDY 03", title: "ISHTAR ROSETTE RING" },
+    "project-sketch.html": { idx: "CASE STUDY 04", title: "PHOTOSHOP SKETCH" },
+    "project-brandbook.html": { idx: "CASE STUDY 05", title: "IDENTITY BRANDBOOK" }
   };
 
   // 1. Restore saved theme & motion preference
