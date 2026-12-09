@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Case Study 06: Maya Studio Renders &amp; 360° Panorama — MMS102 Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=6">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+  <script src="js/main.js?v=6" defer></script>
+  <script src="js/images.js?v=6" defer></script>
+  <script type="module" src="js/pano360.js?v=6"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div class="page-curtain" id="page-curtain" aria-hidden="true"></div>
+  <div class="cursor-ring" id="cursor-ring" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand-cluster">
+        <a class="brand-mark" href="index.html" aria-label="MMS102 Portfolio Home"><span class="brand-dot" aria-hidden="true"></span><span>MMS102</span></a>
+        <div class="portfolio-switcher" role="group" aria-label="Switch portfolio owner">
+          <span class="switcher-label">PORTFOLIO ⇄</span>
+          <button type="button" class="switcher-btn is-active" data-portfolio="all" aria-pressed="true">ALL</button>
+          <button type="button" class="switcher-btn" data-portfolio="rashid" aria-pressed="false">R.S</button>
+          <button type="button" class="switcher-btn" data-portfolio="assyl" aria-pressed="false">A.Z</button>
+        </div>
+      </div>
+      <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
+        <a class="nav-link" href="index.html"><span class="nav-idx">00</span>Home</a>
+        <a class="nav-link" href="images.html" aria-current="page"><span class="nav-idx">01</span>Images</a>
+        <a class="nav-link" href="video.html"><span class="nav-idx">02</span>Video</a>
+        <a class="nav-link" href="audio.html"><span class="nav-idx">03</span>Audio</a>
+        <a class="nav-link" href="3d.html"><span class="nav-idx">04</span>3D Graphics</a>
+        <a class="nav-link" href="team.html"><span class="nav-idx">05</span>Team</a>
+      </nav>
+      <div class="header-controls">
+        <button type="button" class="icon-btn" id="theme-toggle" aria-pressed="false">LIGHT</button>
+        <button type="button" class="icon-btn" id="motion-toggle" aria-pressed="false">FX: ON</button>
+        <button type="button" class="icon-btn menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="primary-nav">MENU</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="page-hero">
+      <div class="container">
+        <div class="page-hero-top">
+          <div>
+            <span class="kicker">Case Study 06 / Rashid Srazhadin</span>
+            <h1 class="display-title display-lg">MAYA RENDERS<br>&amp; 360° CAMERA<span class="sup-index">09</span></h1>
+            <p class="lead-text">
+              Interactive 360° spherical camera render inside the Autodesk Maya scene plus 8 high-resolution perspective and studio lighting plates.
+            </p>
+          </div>
+          <div class="header-controls">
+            <a class="btn" href="images.html">← Back to Images</a>
+            <a class="btn btn-primary" href="3d.html">Open 3D Model Viewer →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-pad">
+      <div class="container">
+        <!-- Interactive 360° Panorama Viewer -->
+        <section class="viewer-shell stage-target reveal" id="pano-stage" aria-labelledby="pano-heading">
+          <div class="viewer-toolbar">
+            <div>
+              <span class="kicker" style="font-size: 0.72rem;">Three.js Spherical Viewer</span>
+              <strong id="pano-heading" style="display: block; font-family: var(--font-display); font-size: 1.15rem;">Interactive 360° Maya Camera Render</strong>
+            </div>
+            <div class="header-controls">
+              <button type="button" class="icon-btn" id="pano-rotate" aria-pressed="true">AUTO-PAN: ON</button>
+              <button type="button" class="icon-btn" id="pano-reset">RESET VIEW</button>
+              <button type="button" class="icon-btn" id="pano-fs">⛶ FULLSCREEN</button>
+            </div>
+          </div>
+          <div class="viewer-canvas-wrap" id="pano360-container" tabindex="0" aria-label="Interactive 360-degree Maya camera render. Drag to look around, scroll to zoom.">
+            <div class="viewer-loader" id="pano360-loader">Loading 360° Maya camera render...</div>
+            <div class="viewer-overlay">
+              <span class="viewer-hint">Drag: Look 360° · Scroll: Zoom FOV</span>
+              <span class="viewer-hint">Equirectangular 4096×4096 Source</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- 8 Maya Renders + Flat 360 Plate -->
+        <div class="work-grid">
+          <article data-author="rashid" class="work-card span-6 reveal"><div class="work-media-wrap"><button type="button" class="work-media-btn" data-lightbox-src="assets/images/maya_01.jpg" data-lightbox-title="Maya Render 01 — ASDASDASD.0004A_1" data-lightbox-desc="Maya Arnold studio render pass. Author: Rashid Srazhadin."><img class="zoomable" src="assets/images/maya_01.jpg" alt="Maya render 01" loading="lazy"><span class="zoom-badge">FULLSCREEN ↗</span></button></div><div class="work-body"><div class="work-header"><h2 class="work-title">Render 01 — Studio Pass A</h2><span class="work-tag">Maya · Arnold</span></div></div></article>
+          <article data-author="rashid" class="work-card span-6 reveal"><div class="work-media-wrap"><button type="button" class="work-media-btn" data-lightbox-src="assets/images/maya_02.jpg" data-lightbox-title="Maya Render 02 — High-Res 4K" data-lightbox-desc="4096×4096 master render pass. Author: Rashid Srazhadin."><img class="zoomable" src="assets/images/maya_02.jpg" alt="Maya render 02" loading="lazy"><span class="zoom-badge">FULLSCREEN ↗</span></button></div><div class="work-body"><div class="work-header"><h2 class="work-title">Render 02 — High-Res 4K Pass</h2><span class="work-tag">Maya · Arnold</span></div></div></article>
+          <article data-author="rashid" class="work-card span-6 reveal"><div class="work-media-wrap"><button type="button" class="work-media-btn" data-lightbox-src="assets/images/maya_04.jpg" data-lightbox-title="Maya Render 03 — Frame 006" data-lightbox-desc="Widescreen 3402×2048 scene render. Author: Rashid Srazhadin."><img class="zoomable" src="assets/images/maya_04.jpg" alt="Maya render 006" loading="lazy"><span class="zoom-badge">FULLSCREEN ↗</span></button></div><div class="work-body"><div class="work-header"><h2 class="work-title">Render 03 — Wide Frame 006</h2><span class="work-tag">Maya · Arnold</span></div></div></article>
+          <article data-author="rashid" class="work-card span-6 reveal"><div class="work-media-wrap"><button type="button" class="work-media-btn" data-lightbox-src="assets/images/maya_05.jpg" data-lightbox-title="Maya Render 04 — Frame 009" data-lightbox-desc="Widescreen 3402×2048 scene render. Author: Rashid Srazhadin."><img class="zoomable" src="assets/images/maya_05.jpg" alt="Maya render 009" loading="lazy"><span class="zoom-badge">FULLSCREEN ↗</span></button></div><div class="work-body"><div class="work-header"><h2 class="work-title">Render 04 — Wide Frame 009</h2><span class="work-tag">Maya · Arnold</span></div></div></article>
+          <article data-author="rashid" class="work-card span-6 reveal"><div class="work-media-wrap"><button type="button" class="work-media-btn" data-lightbox-src="assets/images/maya_06.jpg" data-lightbox-title="Maya Render 05 — Frame 011" data-lightbox-desc="Widescreen 3402×2048 scene render. Author: Rashid Srazhadin."><img class="zoomable" src="assets/images/maya_06.jpg" alt="Maya render 011" loading="lazy"><span class="zoom-badge">FULLSCREEN ↗</span></button></div><div class="work-body"><div class="work-header"><h2 class="work-title">Render 05 — Wide Frame 011</h2><span class="work-tag">Maya · Arnold</span></div></div></article>
+          <article data-author="rashid" class="work-card span-6 reveal"><div class="work-media-wrap"><button type="button" class="work-media-btn" data-lightbox-src="assets/images/maya_07.jpg" data-lightbox-title="Maya Render 06 — Frame 017" data-lightbox-desc="Square 3402×3402 detail render. Author: Rashid Srazhadin."><img class="zoomable" src="assets/images/maya_07.jpg" alt="Maya render 017" loading="lazy"><span class="zoom-badge">FULLSCREEN ↗</span></button></div><div class="work-body"><div class="work-header"><h2 class="work-title">Render 06 — Square Frame 017</h2><span class="work-tag">Maya · Arnold</span></div></div></article>
+          <article data-author="rashid" class="work-card span-6 reveal"><div class="work-media-wrap"><button type="button" class="work-media-btn" data-lightbox-src="assets/images/maya_08.jpg" data-lightbox-title="Maya Render 07 — Frame 015" data-lightbox-desc="Square 3402×3402 detail render. Author: Rashid Srazhadin."><img class="zoomable" src="assets/images/maya_08.jpg" alt="Maya render 015" loading="lazy"><span class="zoom-badge">FULLSCREEN ↗</span></button></div><div class="work-body"><div class="work-header"><h2 class="work-title">Render 07 — Square Frame 015</h2><span class="work-tag">Maya · Arnold</span></div></div></article>
+          <article data-author="rashid" class="work-card span-6 reveal"><div class="work-media-wrap"><button type="button" class="work-media-btn" data-lightbox-src="assets/images/maya_03.jpg" data-lightbox-title="Maya Render 08 — Perspective 021" data-lightbox-desc="Perspective camera pass 021. Author: Rashid Srazhadin."><img class="zoomable" src="assets/images/maya_03.jpg" alt="Maya perspective render 021" loading="lazy"><span class="zoom-badge">FULLSCREEN ↗</span></button></div><div class="work-body"><div class="work-header"><h2 class="work-title">Render 08 — Perspective 021</h2><span class="work-tag">Maya · Arnold</span></div></div></article>
+          <article data-author="rashid" class="work-card span-12 reveal"><div class="work-media-wrap"><button type="button" class="work-media-btn" data-lightbox-src="assets/images/maya_360.jpg" data-lightbox-title="360° Equirectangular Camera Plate" data-lightbox-desc="Raw 360° spherical camera render used in the interactive viewer above. Author: Rashid Srazhadin."><img class="zoomable" src="assets/images/maya_360.jpg" alt="360 degree equirectangular Maya render" loading="lazy"><span class="zoom-badge">FULLSCREEN ↗</span></button></div><div class="work-body"><div class="work-header"><h2 class="work-title">Render 09 — 360° Equirectangular Source Plate</h2><span class="work-tag">360° Spherical Camera</span></div></div></article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-title" hidden>
+    <div class="lightbox-bar"><strong id="lightbox-title" style="font-family: var(--font-display);">Image Preview</strong><div class="header-controls"><button type="button" class="icon-btn" id="lb-prev">← PREV</button><button type="button" class="icon-btn" id="lb-next">NEXT →</button><button type="button" class="icon-btn" id="lb-close">CLOSE [ESC]</button></div></div>
+    <div class="lightbox-stage"><img id="lightbox-img" src="" alt=""></div>
+    <div class="lightbox-caption"><span id="lightbox-desc"></span><span style="font-family: var(--font-mono); font-size: 0.78rem; color: #9e9b93;">Original aspect ratio preserved</span></div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div><strong>MMS102 Multimedia Portfolio</strong> — Case Study 06: Maya Renders &amp; 360°</div>
+      <nav class="footer-links" aria-label="Footer navigation"><a href="index.html">Home</a><a href="images.html">Images</a><a href="video.html">Video</a><a href="audio.html">Audio</a><a href="3d.html">3D Graphics</a><a href="team.html">Team &amp; Archive</a></nav>
+    </div>
+  </footer>
+</body>
+</html>

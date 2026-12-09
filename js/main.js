@@ -19,7 +19,8 @@
     "project-dfm.html": { idx: "CASE STUDY 02", title: "DFM WAVE PORTAL" },
     "project-jewelry.html": { idx: "CASE STUDY 03", title: "ISHTAR ROSETTE RING" },
     "project-sketch.html": { idx: "CASE STUDY 04", title: "PHOTOSHOP SKETCH" },
-    "project-brandbook.html": { idx: "CASE STUDY 05", title: "IDENTITY BRANDBOOK" }
+    "project-brandbook.html": { idx: "CASE STUDY 05", title: "IDENTITY BRANDBOOK" },
+    "project-maya-renders.html": { idx: "CASE STUDY 06", title: "MAYA RENDERS & 360°" }
   };
 
   // 1. Restore saved theme & motion preference
