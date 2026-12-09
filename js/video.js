@@ -1,5 +1,5 @@
 /**
- * MMS102 — Custom Studio Video Controls, Self-Contained Info Overlay,
+ * MMS102 — Custom Studio Video Controls, Right-Side Slide-Over Info Panel,
  * Top-Stage Swap + Smooth Auto-Scroll & Category Filtering
  */
 (() => {
@@ -29,25 +29,21 @@
     const currentHero = gallery.querySelector(".work-card.span-12:not(.reserved-card)");
     if (!currentHero || currentHero === card) return;
 
-    // Preserve playback state across DOM move
     const vid = card.querySelector("video");
     const wasPlaying = vid && !vid.paused;
     const savedTime = vid ? vid.currentTime : 0;
 
-    // Swap DOM positions using a temporary marker
     const placeholder = document.createElement("div");
     gallery.insertBefore(placeholder, currentHero);
     gallery.insertBefore(currentHero, card);
     gallery.insertBefore(card, placeholder);
     placeholder.remove();
 
-    // Swap grid span classes so played card becomes the large featured player
     currentHero.classList.remove("span-12");
     currentHero.classList.add("span-6");
     card.classList.remove("span-6");
     card.classList.add("span-12");
 
-    // Restore playback if DOM move paused it in some browsers
     if (vid && wasPlaying && vid.paused) {
       vid.currentTime = savedTime;
       vid.play().catch(() => {});
@@ -62,17 +58,14 @@
     const card = vid.closest(".work-card");
     if (!mediaWrap) return;
 
-    // Replace native controls with custom studio controls
     vid.removeAttribute("controls");
     mediaWrap.classList.add("studio-video-wrap");
 
-    // Create .sv-stage container for video + play overlay + inside-frame info drawer
     const stage = document.createElement("div");
     stage.className = "sv-stage";
     mediaWrap.insertBefore(stage, vid);
     stage.appendChild(vid);
 
-    // Center Play Overlay
     const overlay = document.createElement("button");
     overlay.type = "button";
     overlay.className = "studio-play-overlay";
@@ -80,13 +73,6 @@
     overlay.innerHTML = `<span class="studio-play-pill">▶ PLAY</span>`;
     stage.appendChild(overlay);
 
-    // Move .video-drawer inside .sv-stage so it stays strictly inside this card's video frame
-    const drawer = card ? card.querySelector(".video-drawer") : null;
-    if (drawer) {
-      stage.appendChild(drawer);
-    }
-
-    // Custom Control Bar
     const bar = document.createElement("div");
     bar.className = "studio-video-bar";
     bar.innerHTML = `
@@ -165,16 +151,92 @@
     syncUI();
   });
 
-  // Info Drawer Toggle Buttons
-  document.querySelectorAll(".info-toggle-btn").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const card = btn.closest(".video-card-compact");
-      if (!card) return;
-      const open = card.classList.toggle("is-info-open");
-      btn.setAttribute("aria-expanded", String(open));
-      btn.textContent = open ? "INFO −" : "INFO +";
+  // Right-Side Slide-Over Info Panel (triggered by INFO + click, never blocks video on hover)
+  const infoBtns = document.querySelectorAll(".info-toggle-btn");
+  if (infoBtns.length > 0) {
+    const backdrop = document.createElement("div");
+    backdrop.className = "video-info-backdrop";
+    backdrop.id = "video-info-backdrop";
+    document.body.appendChild(backdrop);
+
+    const sheet = document.createElement("aside");
+    sheet.className = "video-info-sheet";
+    sheet.id = "video-info-sheet";
+    sheet.setAttribute("role", "dialog");
+    sheet.setAttribute("aria-modal", "true");
+    sheet.setAttribute("aria-labelledby", "vis-title");
+    sheet.innerHTML = `
+      <div class="video-info-sheet-head">
+        <div>
+          <span class="kicker" id="vis-tag" style="margin-bottom: 0.35rem;">Production Credits</span>
+          <h2 class="work-title" id="vis-title">Video Details</h2>
+        </div>
+        <button type="button" class="icon-btn" id="vis-close" aria-label="Close info panel">CLOSE [ESC]</button>
+      </div>
+      <div id="vis-body"></div>
+      <div style="margin-top: auto; padding-top: 1rem;">
+        <button type="button" class="btn btn-primary" id="vis-watch" style="width: 100%;">WATCH ON STAGE ▶</button>
+      </div>
+    `;
+    document.body.appendChild(sheet);
+
+    const visTag = document.getElementById("vis-tag");
+    const visTitle = document.getElementById("vis-title");
+    const visBody = document.getElementById("vis-body");
+    const visClose = document.getElementById("vis-close");
+    const visWatch = document.getElementById("vis-watch");
+    let activeInfoCard = null;
+
+    const closeSheet = () => {
+      sheet.classList.remove("is-open");
+      backdrop.classList.remove("is-open");
+      infoBtns.forEach((b) => {
+        b.setAttribute("aria-expanded", "false");
+        b.textContent = "INFO +";
+      });
+    };
+
+    infoBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const card = btn.closest(".video-card-compact");
+        if (!card) return;
+        const titleEl = card.querySelector(".work-title");
+        const tagEl = card.querySelector(".work-tag");
+        const metaEl = card.querySelector(".video-drawer .work-meta-list");
+
+        activeInfoCard = card;
+        visTitle.textContent = titleEl ? titleEl.textContent : "Project Info";
+        visTag.textContent = tagEl ? tagEl.textContent : "Production Credits";
+        visBody.innerHTML = metaEl ? metaEl.outerHTML : "";
+
+        infoBtns.forEach((b) => {
+          b.setAttribute("aria-expanded", String(b === btn));
+          b.textContent = b === btn ? "OPEN" : "INFO +";
+        });
+
+        backdrop.classList.add("is-open");
+        sheet.classList.add("is-open");
+        visClose?.focus();
+      });
     });
-  });
+
+    visClose?.addEventListener("click", closeSheet);
+    backdrop.addEventListener("click", closeSheet);
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && sheet.classList.contains("is-open")) {
+        closeSheet();
+      }
+    });
+
+    visWatch?.addEventListener("click", () => {
+      const targetCard = activeInfoCard;
+      closeSheet();
+      if (targetCard) {
+        const playTrigger = targetCard.querySelector(".sv-play");
+        playTrigger?.click();
+      }
+    });
+  }
 
   // Category Filter
   const filterBtns = document.querySelectorAll(".filter-pill[data-filter]");

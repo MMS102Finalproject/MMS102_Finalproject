@@ -1644,43 +1644,75 @@ html[data-motion="reduced"] .cursor-ring {
 }
 
 .video-drawer {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  max-height: 100%;
-  overflow-y: auto;
-  z-index: 5;
-  background: rgba(11, 11, 13, 0.92);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  color: #f3f1ec;
-  border-top: 1px solid var(--accent);
-  padding: 1rem 1.25rem 1.1rem;
+  display: none;
+}
+
+/* Right-Side Studio Slide-Over Info Panel (Zero Layout Shift, Never Blocks Video) */
+.video-info-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1190;
+  background: rgba(8, 8, 10, 0.56);
+  backdrop-filter: blur(4px);
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
-  transform: translateY(100%);
-  transition: opacity 0.28s var(--ease-expo), transform 0.36s var(--ease-expo), visibility 0.28s ease;
+  transition: opacity 0.28s ease, visibility 0.28s ease;
 }
 
-.video-card-compact:not(.is-playing):hover .video-drawer,
-.video-card-compact.is-info-open .video-drawer {
+.video-info-backdrop.is-open {
   opacity: 1;
   visibility: visible;
   pointer-events: auto;
-  transform: translateY(0);
 }
 
-.video-drawer .work-meta-list {
-  padding-top: 0;
+.video-info-sheet {
+  position: fixed;
+  top: 74px;
+  right: 0;
+  bottom: 0;
+  width: min(440px, 100vw);
+  z-index: 1200;
+  background: var(--surface);
+  border-left: 2px solid var(--accent);
+  box-shadow: -20px 0 60px rgba(0, 0, 0, 0.5);
+  padding: 1.75rem 1.6rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  overflow-y: auto;
+  transform: translateX(102%);
+  visibility: hidden;
+  transition: transform 0.38s var(--ease-expo), visibility 0.38s ease;
+}
+
+.video-info-sheet.is-open {
+  transform: translateX(0);
+  visibility: visible;
+}
+
+.video-info-sheet-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.video-info-sheet .work-meta-list {
   border-top: none;
+  padding-top: 0;
+  gap: 0.9rem;
 }
 
-.video-drawer .work-meta-list dt {
-  color: #d4ff2a;
+.video-info-sheet .work-meta-list div {
+  grid-template-columns: 1fr;
+  gap: 0.25rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--border);
 }
 
-.video-drawer .work-meta-list dd {
-  color: #f3f1ec;
+.video-info-sheet .work-meta-list div:last-child {
+  border-bottom: none;
 }
