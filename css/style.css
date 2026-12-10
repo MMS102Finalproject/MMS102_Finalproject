@@ -1870,3 +1870,70 @@ html[data-motion="reduced"] .cursor-ring {
     align-items: flex-start;
   }
 }
+
+/* ==========================================================================
+   Studio Freight / Snellenberg Scroll Progress Hairline & Top Pill
+   ========================================================================== */
+.scroll-progress-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background: var(--accent);
+  transform-origin: left center;
+  transform: scaleX(0);
+  will-change: transform;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.scroll-top-pill {
+  position: fixed;
+  left: clamp(1rem, 3vw, 2rem);
+  bottom: clamp(1rem, 3vw, 2rem);
+  z-index: 1100;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  height: 38px;
+  padding: 0 0.95rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-strong);
+  background: color-mix(in srgb, var(--surface) 90%, transparent);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: var(--shadow);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(12px);
+  transition: opacity 0.28s var(--ease-expo), transform 0.28s var(--ease-expo), border-color 0.2s ease, visibility 0.28s ease;
+}
+
+.scroll-top-pill.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.scroll-top-pill:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.scroll-top-pill .stp-pct {
+  color: var(--accent);
+}
+
+html[data-theme="light"] .scroll-top-pill .stp-pct {
+  color: #5c7800;
+}
+
+.work-card:hover {
+  transform: translateY(-2px);
+}

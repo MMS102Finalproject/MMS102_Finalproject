@@ -335,3 +335,56 @@
     }
   });
 })();
+
+  // 11. Studio Freight / Snellenberg GPU Scroll Progress Hairline & Top Pill
+  document.addEventListener("DOMContentLoaded", () => {
+    const header = document.querySelector(".site-header");
+    if (!header) return;
+
+    const progressLine = document.createElement("div");
+    progressLine.className = "scroll-progress-line";
+    progressLine.setAttribute("aria-hidden", "true");
+    header.appendChild(progressLine);
+
+    const topBtn = document.createElement("button");
+    topBtn.type = "button";
+    topBtn.className = "scroll-top-pill";
+    topBtn.setAttribute("aria-label", "Scroll back to top");
+    topBtn.innerHTML = `<span>↑ TOP</span><span class="stp-pct">00%</span>`;
+    document.body.appendChild(topBtn);
+
+    const pctSpan = topBtn.querySelector(".stp-pct");
+    let ticking = false;
+
+    const updateScrollUI = () => {
+      ticking = false;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const ratio = docHeight > 0 ? Math.min(1, Math.max(0, window.scrollY / docHeight)) : 0;
+      progressLine.style.transform = `scaleX(${ratio.toFixed(4)})`;
+      if (pctSpan) {
+        const pct = Math.round(ratio * 100);
+        pctSpan.textContent = `${pct < 10 ? "0" : ""}${pct}%`;
+      }
+      topBtn.classList.toggle("is-visible", window.scrollY > 260);
+    };
+
+    window.addEventListener(
+      "scroll",
+      () => {
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(updateScrollUI);
+        }
+      },
+      { passive: true }
+    );
+
+    topBtn.addEventListener("click", () => {
+      const reduced =
+        document.documentElement.getAttribute("data-motion") === "reduced" ||
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
+    });
+
+    updateScrollUI();
+  });
