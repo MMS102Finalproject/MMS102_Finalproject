@@ -2,6 +2,9 @@
 
 An interactive, multi-page editorial studio portfolio presenting multimedia works across **Image Editing**, **Video Editing**, **Audio Editing**, and **3D Graphics**.
 
+## Live Website
+- **GitHub Pages:** https://mms102finalproject.github.io/MMS102_Finalproject/
+
 ## Team Members
 - **Rashid Srazhadin** — Website Architecture, Design System, Canvas 2D, Three.js 3D Viewer, 3D/VFX/Audio Production
 - **Zhaksybaiuly Assyl** — Group Co-Creator (reserved showcase slots across all four media sections)
