@@ -196,33 +196,105 @@
       });
     });
 
-    // 5. Mobile Drawer Toggle
+    // 5. Mobile Drawer Toggle with Focus Trap, Inert Sync & Breakpoint Cleanup
+    const siteHeader = document.querySelector(".site-header");
     const menuToggle = document.getElementById("menu-toggle");
     const primaryNav = document.getElementById("primary-nav");
+
+    const syncHeaderHeight = () => {
+      if (siteHeader) {
+        html.style.setProperty("--header-h", `${Math.round(siteHeader.getBoundingClientRect().height)}px`);
+      }
+    };
+    syncHeaderHeight();
+    window.addEventListener("resize", syncHeaderHeight, { passive: true });
+
     if (menuToggle && primaryNav) {
-      const closeMenu = () => {
+      const mobileMq = window.matchMedia("(max-width: 1024px)");
+      const navLinks = Array.from(primaryNav.querySelectorAll("a[href]"));
+      let lastDrawerTrigger = null;
+
+      const syncNavInertState = () => {
+        const isMobile = mobileMq.matches;
+        const isOpen = primaryNav.classList.contains("is-open");
+        if (!isMobile) {
+          primaryNav.classList.remove("is-open");
+          primaryNav.removeAttribute("aria-hidden");
+          primaryNav.inert = false;
+          menuToggle.setAttribute("aria-expanded", "false");
+          menuToggle.textContent = "MENU";
+          document.body.style.overflow = "";
+        } else {
+          primaryNav.setAttribute("aria-hidden", String(!isOpen));
+          primaryNav.inert = !isOpen;
+        }
+      };
+
+      const closeMenu = (restoreFocus = false) => {
         primaryNav.classList.remove("is-open");
         menuToggle.setAttribute("aria-expanded", "false");
         menuToggle.textContent = "MENU";
         document.body.style.overflow = "";
+        syncNavInertState();
+        if (restoreFocus && lastDrawerTrigger && typeof lastDrawerTrigger.focus === "function") {
+          lastDrawerTrigger.focus();
+        }
+        lastDrawerTrigger = null;
+      };
+
+      const openMenu = () => {
+        syncHeaderHeight();
+        lastDrawerTrigger = document.activeElement;
+        primaryNav.classList.add("is-open");
+        primaryNav.setAttribute("aria-hidden", "false");
+        primaryNav.inert = false;
+        menuToggle.setAttribute("aria-expanded", "true");
+        menuToggle.textContent = "CLOSE";
+        document.body.style.overflow = "hidden";
+        if (navLinks[0]) {
+          requestAnimationFrame(() => navLinks[0].focus());
+        }
       };
 
       menuToggle.addEventListener("click", () => {
-        const open = primaryNav.classList.toggle("is-open");
-        menuToggle.setAttribute("aria-expanded", String(open));
-        menuToggle.textContent = open ? "CLOSE" : "MENU";
-        document.body.style.overflow = open ? "hidden" : "";
+        const isOpen = primaryNav.classList.contains("is-open");
+        if (isOpen) {
+          closeMenu(false);
+        } else {
+          openMenu();
+        }
       });
 
-      primaryNav.querySelectorAll("a").forEach((link) => {
-        link.addEventListener("click", closeMenu);
+      navLinks.forEach((link) => {
+        link.addEventListener("click", () => closeMenu(false));
       });
 
       window.addEventListener("keydown", (e) => {
-        if (e.key === "Escape" && primaryNav.classList.contains("is-open")) {
-          closeMenu();
+        if (!primaryNav.classList.contains("is-open")) return;
+        if (e.key === "Escape") {
+          e.preventDefault();
+          closeMenu(true);
+          return;
+        }
+        if (e.key === "Tab" && navLinks.length > 0) {
+          const focusRing = [menuToggle, ...navLinks];
+          const idx = focusRing.indexOf(document.activeElement);
+          if (e.shiftKey) {
+            if (idx <= 0) {
+              e.preventDefault();
+              focusRing[focusRing.length - 1].focus();
+            }
+          } else if (idx === -1 || idx === focusRing.length - 1) {
+            e.preventDefault();
+            focusRing[0].focus();
+          }
         }
       });
+
+      if (typeof mobileMq.addEventListener === "function") {
+        mobileMq.addEventListener("change", syncNavInertState);
+      }
+      syncNavInertState();
     }
 
     // 6. Scroll Reveal Observer

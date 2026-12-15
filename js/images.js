@@ -32,23 +32,47 @@
   const lbNext = document.getElementById("lb-next");
   const triggers = Array.from(document.querySelectorAll("[data-lightbox-src]"));
 
-  let currentIndex = 0;
+  let currentTrigger = null;
   let lastFocused = null;
 
-  function openLightbox(index) {
+  function getVisibleTriggers() {
+    const visible = triggers.filter((el) => el.offsetParent !== null);
+    return visible.length > 0 ? visible : triggers;
+  }
+
+  function openLightbox(triggerOrIndex) {
     if (!lightbox || triggers.length === 0) return;
-    currentIndex = (index + triggers.length) % triggers.length;
-    const item = triggers[currentIndex];
+    const pool = getVisibleTriggers();
+    let item = null;
+    if (typeof triggerOrIndex === "number") {
+      const safeIdx = ((triggerOrIndex % pool.length) + pool.length) % pool.length;
+      item = pool[safeIdx];
+    } else {
+      item = triggerOrIndex;
+    }
+    if (!item) return;
+
+    currentTrigger = item;
     const imgEl = item.querySelector("img");
     lbImg.src = item.dataset.lightboxSrc;
     lbImg.alt = imgEl ? imgEl.alt : item.dataset.lightboxTitle || "Artwork preview";
     lbTitle.textContent = item.dataset.lightboxTitle || "Preview";
     lbDesc.textContent = item.dataset.lightboxDesc || "";
-    lastFocused = document.activeElement;
+    if (lightbox.hidden) {
+      lastFocused = document.activeElement;
+    }
     lightbox.hidden = false;
     lightbox.classList.add("is-open");
     document.body.style.overflow = "hidden";
     lbClose?.focus();
+  }
+
+  function stepLightbox(delta) {
+    const pool = getVisibleTriggers();
+    if (pool.length === 0) return;
+    const idx = pool.indexOf(currentTrigger);
+    const nextIdx = idx === -1 ? 0 : (idx + delta + pool.length) % pool.length;
+    openLightbox(pool[nextIdx]);
   }
 
   function closeLightbox() {
@@ -59,15 +83,17 @@
     if (lastFocused && typeof lastFocused.focus === "function") {
       lastFocused.focus();
     }
+    lastFocused = null;
+    currentTrigger = null;
   }
 
-  triggers.forEach((btn, idx) => {
-    btn.addEventListener("click", () => openLightbox(idx));
+  triggers.forEach((btn) => {
+    btn.addEventListener("click", () => openLightbox(btn));
   });
 
   lbClose?.addEventListener("click", closeLightbox);
-  lbPrev?.addEventListener("click", () => openLightbox(currentIndex - 1));
-  lbNext?.addEventListener("click", () => openLightbox(currentIndex + 1));
+  lbPrev?.addEventListener("click", () => stepLightbox(-1));
+  lbNext?.addEventListener("click", () => stepLightbox(1));
 
   lightbox?.addEventListener("click", (e) => {
     if (e.target === lightbox || e.target.classList.contains("lightbox-stage")) {
@@ -77,9 +103,29 @@
 
   window.addEventListener("keydown", (e) => {
     if (!lightbox || lightbox.hidden) return;
-    if (e.key === "Escape") closeLightbox();
-    if (e.key === "ArrowLeft") openLightbox(currentIndex - 1);
-    if (e.key === "ArrowRight") openLightbox(currentIndex + 1);
+    if (e.key === "Escape") {
+      e.preventDefault();
+      closeLightbox();
+    } else if (e.key === "ArrowLeft") {
+      e.preventDefault();
+      stepLightbox(-1);
+    } else if (e.key === "ArrowRight") {
+      e.preventDefault();
+      stepLightbox(1);
+    } else if (e.key === "Tab") {
+      const focusables = [lbPrev, lbNext, lbClose].filter((el) => el && !el.disabled);
+      if (focusables.length === 0) return;
+      const idx = focusables.indexOf(document.activeElement);
+      if (e.shiftKey) {
+        if (idx <= 0) {
+          e.preventDefault();
+          focusables[focusables.length - 1].focus();
+        }
+      } else if (idx === -1 || idx === focusables.length - 1) {
+        e.preventDefault();
+        focusables[0].focus();
+      }
+    }
   });
 
   // 3. Interactive Canvas 2D Before/After & Color Grading Lab
