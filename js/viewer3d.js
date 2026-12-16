@@ -60,11 +60,21 @@ if (container) {
   grid.position.y = -0.9;
   scene.add(grid);
 
-  const texLoader = new THREE.TextureLoader();
-  const objLoader = new OBJLoader();
-  const fbxLoader = new FBXLoader();
+  const loadingManager = new THREE.LoadingManager();
+  loadingManager.setURLModifier((url) => {
+    if (/wood_solid_14-l\.png/i.test(url)) {
+      return "assets/models/ball/wood_solid_14-l.png";
+    }
+    return url;
+  });
+
+  const texLoader = new THREE.TextureLoader(loadingManager);
+  const objLoader = new OBJLoader(loadingManager);
+  const fbxLoader = new FBXLoader(loadingManager);
 
   let currentRoot = null;
+  let currentMixer = null;
+  const clock = new THREE.Clock();
   let wireframeEnabled = false;
   let lightPresetIdx = 0;
 
@@ -105,6 +115,54 @@ if (container) {
       type: "fbx",
       path: "assets/models/bird/bird.fbx",
       textures: null
+    },
+    ball: {
+      label: "Ball Scene (FBX + Texture & Anim)",
+      type: "fbx",
+      path: "assets/models/ball/ball.fbx",
+      textures: null,
+      playAnimation: true,
+      focusObjectName: "Sphere",
+      materialHandler: (child, wireframe) => {
+        const name = (child.name || "").toLowerCase();
+        if (name.includes("plane")) {
+          return new THREE.MeshStandardMaterial({
+            color: 0x1e5c1a,
+            metalness: 0.05,
+            roughness: 0.85,
+            side: THREE.DoubleSide,
+            wireframe
+          });
+        }
+        return new THREE.MeshStandardMaterial({
+          map: loadTex("assets/models/ball/wood_solid_14-l.png", true),
+          metalness: 0.12,
+          roughness: 0.42,
+          wireframe
+        });
+      }
+    },
+    "modular-wall": {
+      label: "Modular wall (FBX · Bamboo)",
+      type: "fbx",
+      path: "assets/models/modular-wall/Modular%20wall.fbx",
+      textures: null,
+      materialPreset: {
+        color: 0xcfa76e,
+        metalness: 0.08,
+        roughness: 0.42
+      }
+    },
+    modular_wall: {
+      label: "Modular_Wall (FBX · Satin Steel)",
+      type: "fbx",
+      path: "assets/models/modular-wall/Modular_Wall.fbx",
+      textures: null,
+      materialPreset: {
+        color: 0xbac2cc,
+        metalness: 0.65,
+        roughness: 0.34
+      }
     }
   };
 
@@ -114,15 +172,30 @@ if (container) {
     return t;
   }
 
-  function fitCameraToObject(obj) {
-    const box = new THREE.Box3().setFromObject(obj);
+  function stripEmbeddedLightsAndCameras(obj) {
+    const toRemove = [];
+    obj.traverse((child) => {
+      if (child.isLight || child.isCamera) {
+        toRemove.push(child);
+      }
+    });
+    toRemove.forEach((node) => {
+      node.parent?.remove(node);
+    });
+  }
+
+  function fitCameraToObject(obj, cfg) {
+    obj.updateMatrixWorld(true);
+    const focusTarget = cfg?.focusObjectName ? obj.getObjectByName(cfg.focusObjectName) || obj : obj;
+    const box = new THREE.Box3().setFromObject(focusTarget);
     const size = box.getSize(new THREE.Vector3());
     const center = box.getCenter(new THREE.Vector3());
     const maxDim = Math.max(size.x, size.y, size.z) || 1;
     const scale = 2.1 / maxDim;
 
     obj.scale.multiplyScalar(scale);
-    box.setFromObject(obj);
+    obj.updateMatrixWorld(true);
+    box.setFromObject(focusTarget);
     box.getCenter(center);
 
     obj.position.sub(center);
@@ -134,29 +207,40 @@ if (container) {
   }
 
   function applyMaterial(obj, cfg) {
-    let mat;
-    if (cfg.textures) {
-      mat = new THREE.MeshStandardMaterial({
-        map: cfg.textures.map ? loadTex(cfg.textures.map, true) : null,
-        normalMap: cfg.textures.normalMap ? loadTex(cfg.textures.normalMap) : null,
-        roughnessMap: cfg.textures.roughnessMap ? loadTex(cfg.textures.roughnessMap) : null,
-        metalnessMap: cfg.textures.metalnessMap ? loadTex(cfg.textures.metalnessMap) : null,
-        metalness: cfg.textures.metalnessMap ? 0.85 : 0.15,
-        roughness: 0.75,
-        wireframe: wireframeEnabled
-      });
-    } else {
-      mat = new THREE.MeshStandardMaterial({
-        color: 0xd9d6ce,
-        metalness: 0.2,
-        roughness: 0.45,
-        wireframe: wireframeEnabled
-      });
+    let sharedMat = null;
+    if (!cfg.materialHandler) {
+      if (cfg.textures) {
+        sharedMat = new THREE.MeshStandardMaterial({
+          map: cfg.textures.map ? loadTex(cfg.textures.map, true) : null,
+          normalMap: cfg.textures.normalMap ? loadTex(cfg.textures.normalMap) : null,
+          roughnessMap: cfg.textures.roughnessMap ? loadTex(cfg.textures.roughnessMap) : null,
+          metalnessMap: cfg.textures.metalnessMap ? loadTex(cfg.textures.metalnessMap) : null,
+          metalness: cfg.textures.metalnessMap ? 0.85 : 0.15,
+          roughness: 0.75,
+          wireframe: wireframeEnabled
+        });
+      } else if (cfg.materialPreset) {
+        sharedMat = new THREE.MeshStandardMaterial({
+          color: cfg.materialPreset.color ?? 0xd9d6ce,
+          metalness: cfg.materialPreset.metalness ?? 0.2,
+          roughness: cfg.materialPreset.roughness ?? 0.45,
+          wireframe: wireframeEnabled
+        });
+      } else {
+        sharedMat = new THREE.MeshStandardMaterial({
+          color: 0xd9d6ce,
+          metalness: 0.2,
+          roughness: 0.45,
+          wireframe: wireframeEnabled
+        });
+      }
     }
 
     obj.traverse((child) => {
       if (child.isMesh) {
-        child.material = mat;
+        child.material = cfg.materialHandler
+          ? cfg.materialHandler(child, wireframeEnabled)
+          : sharedMat;
         child.castShadow = true;
         child.receiveShadow = true;
       }
@@ -169,16 +253,28 @@ if (container) {
     loaderEl.classList.remove("is-hidden");
     loaderEl.textContent = `Loading ${cfg.label}...`;
 
+    if (currentMixer) {
+      currentMixer.stopAllAction();
+      currentMixer = null;
+    }
+
     if (currentRoot) {
       scene.remove(currentRoot);
       currentRoot = null;
     }
 
     const onLoaded = (obj) => {
+      stripEmbeddedLightsAndCameras(obj);
       applyMaterial(obj, cfg);
-      fitCameraToObject(obj);
+      fitCameraToObject(obj, cfg);
       scene.add(obj);
       currentRoot = obj;
+
+      if (cfg.playAnimation && obj.animations && obj.animations.length > 0) {
+        currentMixer = new THREE.AnimationMixer(obj);
+        currentMixer.clipAction(obj.animations[0]).play();
+      }
+
       loaderEl.classList.add("is-hidden");
       if (statsEl) statsEl.textContent = `Model: ${cfg.label}`;
     };
@@ -217,7 +313,12 @@ if (container) {
     wireBtn.setAttribute("aria-pressed", String(wireframeEnabled));
     if (currentRoot) {
       currentRoot.traverse((c) => {
-        if (c.isMesh && c.material) c.material.wireframe = wireframeEnabled;
+        if (c.isMesh && c.material) {
+          const mats = Array.isArray(c.material) ? c.material : [c.material];
+          mats.forEach((m) => {
+            m.wireframe = wireframeEnabled;
+          });
+        }
       });
     }
   });
@@ -277,11 +378,14 @@ if (container) {
 
   function animate() {
     requestAnimationFrame(animate);
+    const delta = clock.getDelta();
     const reduced =
       document.documentElement.getAttribute("data-motion") === "reduced" ||
       window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduced) {
       controls.autoRotate = false;
+    } else if (currentMixer) {
+      currentMixer.update(delta);
     }
     controls.update();
     renderer.render(scene, camera);

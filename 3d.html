@@ -17,7 +17,7 @@
     }
   </script>
   <script src="js/main.js?v=10" defer></script>
-  <script type="module" src="js/viewer3d.js?v=9"></script>
+  <script type="module" src="js/viewer3d.js?v=10"></script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -60,7 +60,7 @@
         <div class="page-hero-top">
           <div>
             <span class="kicker">04 / 3D Graphics &amp; Interactive WebGL</span>
-            <h1 class="display-title display-lg">INTERACTIVE<br>3D VIEWER<span class="sup-index">06</span></h1>
+            <h1 class="display-title display-lg">INTERACTIVE<br>3D VIEWER<span class="sup-index">09</span></h1>
             <p class="lead-text">
               Explore 3D models directly in the browser with Three.js. Rotate, orbit, and zoom using mouse, touch, or keyboard controls, toggle wireframe topology, and switch studio lighting rigs.
             </p>
@@ -83,6 +83,9 @@
               <button type="button" class="filter-pill" data-model="bow" aria-pressed="false">02 / Wooden Bow (FBX + PBR)</button>
               <button type="button" class="filter-pill" data-model="saddle" aria-pressed="false">03 / Leather Saddle (FBX + PBR)</button>
               <button type="button" class="filter-pill" data-model="bird" aria-pressed="false">04 / Stylized Bird (FBX)</button>
+              <button type="button" class="filter-pill" data-model="ball" aria-pressed="false">05 / Ball (FBX + Anim)</button>
+              <button type="button" class="filter-pill" data-model="modular-wall" aria-pressed="false">06 / Modular wall (FBX)</button>
+              <button type="button" class="filter-pill" data-model="modular_wall" aria-pressed="false">07 / Modular_Wall (FBX)</button>
             </div>
             <div class="header-controls">
               <button type="button" class="icon-btn" id="v3d-rotate" aria-pressed="true">AUTO-ROTATE: ON</button>
@@ -214,19 +217,58 @@
             </div>
           </article>
 
-          <!-- Reserved Group Slot for Zhaksybaiuly Assyl -->
-          <article data-author="assyl" class="work-card span-12 reserved-card reveal">
+          <!-- Zhaksybaiuly Assyl 3D Models -->
+          <article data-author="assyl" class="work-card span-4 reveal">
             <div class="work-body">
               <div class="work-header">
-                <h2 class="work-title">Teammate Showcase Slot — Zhaksybaiuly Assyl</h2>
-                <span class="work-tag">Group Member Slot</span>
+                <h2 class="work-title">07 — Wood Ball Animation (FBX)<span class="sup-index">07</span></h2>
+                <span class="work-tag">Blender FBX · Anim</span>
               </div>
               <dl class="work-meta-list">
-                <div><dt>Concept / Purpose</dt><dd>Dedicated 3D graphics slot reserved for Zhaksybaiuly Assyl's 3D model, environment prop, or sculpt.</dd></div>
-                <div><dt>Tools &amp; Techniques</dt><dd>Pending teammate glTF/GLB/OBJ/FBX upload.</dd></div>
-                <div><dt>Work Performed</dt><dd>Three.js loader registry and automatic bounding-box camera framing ready for additional models.</dd></div>
-                <div><dt>Author</dt><dd>Zhaksybaiuly Assyl — Contributor (pending media upload).</dd></div>
+                <div><dt>Concept / Purpose</dt><dd>Animated wooden sphere and ground stage (<code>ball.fbx</code>) created for MMS102 3D motion &amp; material study.</dd></div>
+                <div><dt>Tools &amp; Techniques</dt><dd>Blender 5.3, keyframe animation (<code>SphereAction</code>), wood grain texture mapping, Three.js AnimationMixer.</dd></div>
+                <div><dt>Work Performed</dt><dd>Modeled sphere &amp; stage plane, animated bounce/rotation curves, linked <code>wood_solid_14-l.png</code> texture, and integrated into WebGL.</dd></div>
+                <div><dt>Author</dt><dd>Zhaksybaiuly Assyl — 3D modeling, keyframe animation, and texturing.</dd></div>
               </dl>
+              <div style="margin-top: auto; padding-top: 0.65rem;">
+                <button type="button" class="btn btn-primary" data-select-model="ball">Load Ball in 3D Viewer ↑</button>
+              </div>
+            </div>
+          </article>
+
+          <article data-author="assyl" class="work-card span-4 reveal">
+            <div class="work-body">
+              <div class="work-header">
+                <h2 class="work-title">08 — Modular wall (FBX · Bamboo)<span class="sup-index">08</span></h2>
+                <span class="work-tag">Fusion 360 · 25 Parts</span>
+              </div>
+              <dl class="work-meta-list">
+                <div><dt>Concept / Purpose</dt><dd>Interlocking modular partition wall (<code>Modular wall.fbx</code>) composed of 25 geometric <code>star_piece</code> units for MMS 404 Capstone.</dd></div>
+                <div><dt>Tools &amp; Techniques</dt><dd>Autodesk Fusion 360 parametric assembly, multi-body FBX export, Bamboo Light semigloss shading.</dd></div>
+                <div><dt>Work Performed</dt><dd>Designed repeatable star-lattice joinery modules, assembled 25-unit wall array, and tuned warm bamboo WebGL finish.</dd></div>
+                <div><dt>Author</dt><dd>Zhaksybaiuly Assyl — Parametric CAD modeling and modular assembly.</dd></div>
+              </dl>
+              <div style="margin-top: auto; padding-top: 0.65rem;">
+                <button type="button" class="btn btn-primary" data-select-model="modular-wall">Load Modular wall in 3D Viewer ↑</button>
+              </div>
+            </div>
+          </article>
+
+          <article data-author="assyl" class="work-card span-4 reveal">
+            <div class="work-body">
+              <div class="work-header">
+                <h2 class="work-title">09 — Modular_Wall (FBX · Steel)<span class="sup-index">09</span></h2>
+                <span class="work-tag">Fusion 360 · Alternate</span>
+              </div>
+              <dl class="work-meta-list">
+                <div><dt>Concept / Purpose</dt><dd>Alternate FBX assembly export (<code>Modular_Wall.fbx</code>) showcasing the 25-piece interlocking star wall in satin metallic finish.</dd></div>
+                <div><dt>Tools &amp; Techniques</dt><dd>Autodesk Fusion 360, FBX Translation Framework, Steel Satin PBR specular calibration in Three.js.</dd></div>
+                <div><dt>Work Performed</dt><dd>Exported clean underscore-named production mesh variant and configured metallic satin shading for studio lighting inspection.</dd></div>
+                <div><dt>Author</dt><dd>Zhaksybaiuly Assyl — CAD export and material variant presentation.</dd></div>
+              </dl>
+              <div style="margin-top: auto; padding-top: 0.65rem;">
+                <button type="button" class="btn btn-primary" data-select-model="modular_wall">Load Modular_Wall in 3D Viewer ↑</button>
+              </div>
             </div>
           </article>
         </div>
