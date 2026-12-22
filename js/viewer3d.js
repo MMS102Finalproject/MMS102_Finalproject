@@ -408,21 +408,21 @@ if (container) {
           metalnessMap: cfg.textures.metalnessMap ? loadTex(cfg.textures.metalnessMap) : null,
           metalness: cfg.textures.metalnessMap ? 0.85 : 0.15,
           roughness: 0.75,
-          wireframe: wireframeEnabled
+          wireframe: false
         });
       } else if (cfg.materialPreset) {
         sharedMat = new THREE.MeshStandardMaterial({
           color: cfg.materialPreset.color ?? 0xd9d6ce,
           metalness: cfg.materialPreset.metalness ?? 0.2,
           roughness: cfg.materialPreset.roughness ?? 0.45,
-          wireframe: wireframeEnabled
+          wireframe: false
         });
       } else {
         sharedMat = new THREE.MeshStandardMaterial({
           color: 0xd9d6ce,
           metalness: 0.2,
           roughness: 0.45,
-          wireframe: wireframeEnabled
+          wireframe: false
         });
       }
     }
@@ -538,7 +538,10 @@ if (container) {
 
     const onError = (err) => {
       console.error(err);
-      loaderEl.textContent = "Could not load 3D model. Run via local HTTP server (python -m http.server 8000).";
+      const isFile = window.location.protocol === "file:";
+      loaderEl.textContent = isFile
+        ? "Could not load 3D model. Run via local HTTP server (python -m http.server 8000)."
+        : `Could not load ${cfg.label}${err?.message ? ` (${err.message})` : ""}.`;
     };
 
     if (cfg.type === "obj") {
