@@ -2163,3 +2163,105 @@ html[data-theme="light"] .scroll-top-pill .stp-pct {
   font-size: 0.7rem;
   color: var(--ink-muted);
 }
+
+/* ==========================================================================
+   Feature 2: Snellenberg Editorial Index + Floating Cursor Preview
+   ========================================================================== */
+.editorial-index {
+  border-top: 1px solid var(--border);
+}
+
+.editorial-row {
+  display: grid;
+  grid-template-columns: 70px 1fr auto auto;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 1.25rem 0.75rem;
+  border-bottom: 1px solid var(--border);
+  transition: background-color 0.25s ease, padding-inline 0.32s var(--ease-expo), border-color 0.25s ease;
+}
+
+.editorial-row:hover {
+  background: var(--surface);
+  padding-inline: 1.35rem;
+  border-bottom-color: var(--accent);
+}
+
+.ed-idx {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+}
+
+.ed-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.15rem, 2.2vw, 1.75rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.ed-meta {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--ink-muted);
+  text-transform: uppercase;
+}
+
+.ed-arrow {
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  color: var(--accent);
+  transition: transform 0.25s var(--ease-expo);
+}
+
+html[data-theme="light"] .ed-arrow {
+  color: #5c7800;
+}
+
+.editorial-row:hover .ed-arrow {
+  transform: translate(3px, -3px);
+}
+
+@media (max-width: 720px) {
+  .editorial-row {
+    grid-template-columns: 44px 1fr auto;
+  }
+  .ed-meta {
+    display: none;
+  }
+}
+
+.cursor-preview-float {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 280px;
+  aspect-ratio: 16 / 10;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 2px solid var(--accent);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+  pointer-events: none;
+  z-index: 8400;
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.85);
+  transition: opacity 0.24s ease, transform 0.3s var(--ease-expo);
+  background: #0b0b0d;
+}
+
+.cursor-preview-float.is-visible {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.cursor-preview-float img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (hover: none), (pointer: coarse) {
+  .cursor-preview-float {
+    display: none !important;
+  }
+}

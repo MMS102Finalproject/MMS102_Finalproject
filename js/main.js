@@ -617,3 +617,57 @@
       }
     });
   });
+
+  // 13. Snellenberg Floating Cursor Preview for Editorial Index
+  document.addEventListener("DOMContentLoaded", () => {
+    const rows = document.querySelectorAll(".editorial-row[data-preview]");
+    if (!rows.length || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+
+    const preview = document.createElement("div");
+    preview.className = "cursor-preview-float";
+    preview.setAttribute("aria-hidden", "true");
+    const img = document.createElement("img");
+    img.alt = "";
+    preview.appendChild(img);
+    document.body.appendChild(preview);
+
+    let tx = 0;
+    let ty = 0;
+    let cx = 0;
+    let cy = 0;
+    let active = false;
+    let raf = null;
+
+    const tick = () => {
+      cx += (tx - cx) * 0.16;
+      cy += (ty - cy) * 0.16;
+      preview.style.left = `${cx}px`;
+      preview.style.top = `${cy}px`;
+      if (active) raf = requestAnimationFrame(tick);
+      else raf = null;
+    };
+
+    rows.forEach((row) => {
+      row.addEventListener("mouseenter", (e) => {
+        if (isMotionReduced()) return;
+        const src = row.dataset.preview;
+        if (src) img.src = src;
+        tx = e.clientX + 24;
+        ty = e.clientY - 24;
+        cx = tx;
+        cy = ty;
+        active = true;
+        preview.classList.add("is-visible");
+        if (!raf) raf = requestAnimationFrame(tick);
+      });
+      row.addEventListener("mousemove", (e) => {
+        if (isMotionReduced()) return;
+        tx = Math.min(window.innerWidth - 160, e.clientX + 165);
+        ty = Math.max(110, Math.min(window.innerHeight - 110, e.clientY));
+      });
+      row.addEventListener("mouseleave", () => {
+        active = false;
+        preview.classList.remove("is-visible");
+      });
+    });
+  });
