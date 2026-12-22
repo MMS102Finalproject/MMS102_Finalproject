@@ -16,6 +16,7 @@ const statsEl = document.getElementById("viewer-stats");
 const modelButtons = document.querySelectorAll("[data-model]");
 const rotateBtn = document.getElementById("v3d-rotate");
 const animBtn = document.getElementById("v3d-anim");
+const camBtn = document.getElementById("v3d-cam");
 const shadeBtn = document.getElementById("v3d-shade");
 const lightBtn = document.getElementById("v3d-light");
 const resetBtn = document.getElementById("v3d-reset");
@@ -82,6 +83,8 @@ if (container) {
   let currentRoot = null;
   let currentMixer = null;
   let animPaused = false;
+  let sceneCameras = [];
+  let useSceneCam = false;
   const clock = new THREE.Clock();
   const SHADE_MODES = ["PBR", "CLAY", "WIRE", "NORMALS"];
   let shadeIdx = 0;
@@ -289,6 +292,52 @@ if (container) {
       path: "assets/models/maya/plane.glb",
       preserveMaterials: true,
       preserveLights: true
+    },
+    gameboy3: {
+      label: "GameBoy3 Handheld (Maya GLB)",
+      type: "glb",
+      path: "assets/models/maya/gameboy3.glb",
+      preserveMaterials: true,
+      preserveLights: true
+    },
+    project1: {
+      label: "Project 1 Scene (Maya GLB)",
+      type: "glb",
+      path: "assets/models/maya/project1.glb",
+      preserveMaterials: true,
+      preserveLights: true
+    },
+    damir_logo_3d: {
+      label: "Damir Logo 3D (Maya GLB)",
+      type: "glb",
+      path: "assets/models/maya/damir_logo_3d.glb",
+      preserveMaterials: true,
+      preserveLights: true,
+      playAnimation: true
+    },
+    rashid_reference: {
+      label: "Rashid Reference (GLB + Anim)",
+      type: "glb",
+      path: "assets/models/maya/rashid_reference.glb",
+      preserveMaterials: true,
+      preserveLights: true,
+      playAnimation: true
+    },
+    character_design_26: {
+      label: "Character Design 2026 (Maya GLB)",
+      type: "glb",
+      path: "assets/models/maya/character_design_26.glb",
+      preserveMaterials: true,
+      preserveLights: true
+    },
+    dialog_anim: {
+      label: "Dialog Camera Sequence (GLB + Anim)",
+      type: "glb",
+      path: "assets/models/maya/dialog_anim.glb",
+      preserveMaterials: true,
+      preserveLights: true,
+      preserveCameras: true,
+      playAnimation: true
     }
   };
 
@@ -302,7 +351,7 @@ if (container) {
     const toRemove = [];
     obj.traverse((child) => {
       if (child.isCamera) {
-        toRemove.push(child);
+        if (!cfg?.preserveCameras) toRemove.push(child);
       } else if (child.isLight) {
         if (!cfg?.preserveLights) {
           toRemove.push(child);
@@ -441,8 +490,11 @@ if (container) {
       scene.remove(currentRoot);
       currentRoot = null;
     }
+    sceneCameras = [];
+    useSceneCam = false;
+    if (camBtn) camBtn.style.display = "none";
 
-    const onLoaded = (obj) => {
+    const onLoaded = (obj, embeddedCameras = []) => {
       stripEmbeddedLightsAndCameras(obj, cfg);
       applyMaterial(obj, cfg);
       applyShadeMode(obj);
@@ -450,6 +502,21 @@ if (container) {
       scene.add(obj);
       currentRoot = obj;
       animPaused = false;
+
+      sceneCameras = cfg.preserveCameras ? embeddedCameras.filter((c) => c.isCamera) : [];
+      if (sceneCameras.length > 0) {
+        const aspect = container.clientWidth / container.clientHeight;
+        sceneCameras.forEach((c) => {
+          c.aspect = aspect;
+          c.updateProjectionMatrix();
+        });
+        useSceneCam = true;
+      }
+      if (camBtn) {
+        camBtn.style.display = sceneCameras.length > 0 ? "inline-flex" : "none";
+        camBtn.textContent = useSceneCam ? "CAM: SCENE" : "CAM: ORBIT";
+        camBtn.setAttribute("aria-pressed", String(useSceneCam));
+      }
 
       const hasAnim = Boolean(cfg.playAnimation && obj.animations && obj.animations.length > 0);
       if (hasAnim) {
@@ -475,20 +542,20 @@ if (container) {
     };
 
     if (cfg.type === "obj") {
-      objLoader.load(cfg.path, onLoaded, undefined, onError);
+      objLoader.load(cfg.path, (obj) => onLoaded(obj), undefined, onError);
     } else if (cfg.type === "glb") {
       gltfLoader.load(
         cfg.path,
         (gltf) => {
           const root = gltf.scene;
           root.animations = gltf.animations || [];
-          onLoaded(root);
+          onLoaded(root, gltf.cameras || []);
         },
         undefined,
         onError
       );
     } else {
-      fbxLoader.load(cfg.path, onLoaded, undefined, onError);
+      fbxLoader.load(cfg.path, (obj) => onLoaded(obj), undefined, onError);
     }
   }
 
@@ -513,6 +580,13 @@ if (container) {
     animPaused = !animPaused;
     animBtn.textContent = animPaused ? "ANIM: PAUSED" : "ANIM: ON";
     animBtn.setAttribute("aria-pressed", String(!animPaused));
+  });
+
+  camBtn?.addEventListener("click", () => {
+    if (sceneCameras.length === 0) return;
+    useSceneCam = !useSceneCam;
+    camBtn.textContent = useSceneCam ? "CAM: SCENE" : "CAM: ORBIT";
+    camBtn.setAttribute("aria-pressed", String(useSceneCam));
   });
 
   shadeBtn?.addEventListener("click", () => {
@@ -572,6 +646,10 @@ if (container) {
     const h = container.clientHeight;
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
+    sceneCameras.forEach((c) => {
+      c.aspect = w / h;
+      c.updateProjectionMatrix();
+    });
     renderer.setSize(w, h);
   });
 
@@ -587,7 +665,8 @@ if (container) {
       currentMixer.update(delta);
     }
     controls.update();
-    renderer.render(scene, camera);
+    const activeCam = useSceneCam && sceneCameras.length > 0 ? sceneCameras[0] : camera;
+    renderer.render(scene, activeCam);
   }
 
   const paramModel = new URLSearchParams(window.location.search).get("model");

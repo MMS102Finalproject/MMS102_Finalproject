@@ -17,7 +17,7 @@
     }
   </script>
   <script src="js/main.js?v=12" defer></script>
-  <script type="module" src="js/viewer3d.js?v=13"></script>
+  <script type="module" src="js/viewer3d.js?v=14"></script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -60,7 +60,7 @@
         <div class="page-hero-top">
           <div>
             <span class="kicker">04 / 3D Graphics &amp; Interactive WebGL</span>
-            <h1 class="display-title display-lg">INTERACTIVE<br>3D VIEWER<span class="sup-index">21</span></h1>
+            <h1 class="display-title display-lg">INTERACTIVE<br>3D VIEWER<span class="sup-index">27</span></h1>
             <p class="lead-text">
               Explore 3D models directly in the browser with Three.js. Rotate, orbit, and zoom using mouse, touch, or keyboard controls, toggle wireframe topology, and switch studio lighting rigs.
             </p>
@@ -98,10 +98,17 @@
               <button type="button" class="filter-pill" data-model="dance_anim" aria-pressed="false">17 / Dance (GLB + Anim)</button>
               <button type="button" class="filter-pill" data-model="plane" aria-pressed="false">18 / Plane (GLB)</button>
               <button type="button" class="filter-pill" data-model="modular_wall_" aria-pressed="false">19 / Modular_Wall_ (FBX)</button>
+              <button type="button" class="filter-pill" data-model="gameboy3" aria-pressed="false">20 / GameBoy3 (GLB)</button>
+              <button type="button" class="filter-pill" data-model="project1" aria-pressed="false">21 / Project 1 (GLB)</button>
+              <button type="button" class="filter-pill" data-model="damir_logo_3d" aria-pressed="false">22 / Damir Logo 3D (GLB + Anim)</button>
+              <button type="button" class="filter-pill" data-model="rashid_reference" aria-pressed="false">23 / Rashid Ref (GLB + Anim)</button>
+              <button type="button" class="filter-pill" data-model="character_design_26" aria-pressed="false">24 / Character 2026 (GLB)</button>
+              <button type="button" class="filter-pill" data-model="dialog_anim" aria-pressed="false">25 / Dialog (Cam Seq)</button>
             </div>
             <div class="header-controls">
               <button type="button" class="icon-btn" id="v3d-rotate" aria-pressed="true">AUTO-ROTATE: ON</button>
               <button type="button" class="icon-btn" id="v3d-anim" aria-pressed="true" style="display: none;">ANIM: ON</button>
+              <button type="button" class="icon-btn" id="v3d-cam" aria-pressed="false" style="display: none;">CAM: SCENE</button>
               <button type="button" class="icon-btn" id="v3d-shade">SHADE: PBR</button>
               <button type="button" class="icon-btn" id="v3d-light">LIGHT: STUDIO</button>
               <button type="button" class="icon-btn" id="v3d-reset">RESET CAMERA</button>
@@ -414,6 +421,108 @@
               </dl>
               <div style="margin-top: auto; padding-top: 0.65rem;">
                 <button type="button" class="btn btn-primary" data-select-model="plane">Load Plane in 3D ↑</button>
+              </div>
+            </div>
+          </article>
+
+          <article data-author="rashid" class="work-card span-4 reveal">
+            <div class="work-body">
+              <div class="work-header">
+                <h2 class="work-title">19 — GameBoy3 Handheld (GLB)<span class="sup-index">22</span></h2>
+                <span class="work-tag">Maya 2026 → GLB</span>
+              </div>
+              <dl class="work-meta-list">
+                <div><dt>Concept</dt><dd>Retro handheld console hard-surface model exported from <code>GameBoy3.mb</code>.</dd></div>
+                <div><dt>Tools</dt><dd>Autodesk Maya 2026, hard-surface bevels, Draco GLB.</dd></div>
+                <div><dt>Author</dt><dd>Rashid Srazhadin</dd></div>
+              </dl>
+              <div style="margin-top: auto; padding-top: 0.65rem;">
+                <button type="button" class="btn btn-primary" data-select-model="gameboy3">Load GameBoy3 in 3D ↑</button>
+              </div>
+            </div>
+          </article>
+
+          <article data-author="rashid" class="work-card span-4 reveal">
+            <div class="work-body">
+              <div class="work-header">
+                <h2 class="work-title">20 — Project 1 Scene (GLB)<span class="sup-index">23</span></h2>
+                <span class="work-tag">Maya 2026 → GLB</span>
+              </div>
+              <dl class="work-meta-list">
+                <div><dt>Concept</dt><dd>Early 3D modeling &amp; composition study converted from <code>project1.mb</code>.</dd></div>
+                <div><dt>Tools</dt><dd>Autodesk Maya 2026, Draco glTF pipeline, Three.js.</dd></div>
+                <div><dt>Author</dt><dd>Rashid Srazhadin</dd></div>
+              </dl>
+              <div style="margin-top: auto; padding-top: 0.65rem;">
+                <button type="button" class="btn btn-primary" data-select-model="project1">Load Project 1 in 3D ↑</button>
+              </div>
+            </div>
+          </article>
+
+          <article data-author="rashid" class="work-card span-4 reveal">
+            <div class="work-body">
+              <div class="work-header">
+                <h2 class="work-title">21 — Damir Logo 3D (GLB)<span class="sup-index">24</span></h2>
+                <span class="work-tag">Brand 3D · GLB</span>
+              </div>
+              <dl class="work-meta-list">
+                <div><dt>Concept</dt><dd>Interactive 3D emblem source exported from <code>Damir_Logo.mb</code>.</dd></div>
+                <div><dt>Tools</dt><dd>Autodesk Maya 2026, metallic extrusion, Draco GLB.</dd></div>
+                <div><dt>Author</dt><dd>Rashid Srazhadin</dd></div>
+              </dl>
+              <div style="margin-top: auto; padding-top: 0.65rem;">
+                <button type="button" class="btn btn-primary" data-select-model="damir_logo_3d">Load Damir Logo in 3D ↑</button>
+              </div>
+            </div>
+          </article>
+
+          <article data-author="rashid" class="work-card span-4 reveal">
+            <div class="work-body">
+              <div class="work-header">
+                <h2 class="work-title">22 — Rashid Reference (GLB + Anim)<span class="sup-index">25</span></h2>
+                <span class="work-tag">Baked Anim · GLB</span>
+              </div>
+              <dl class="work-meta-list">
+                <div><dt>Concept</dt><dd>3D character animation reference study exported from <code>Rashid_Reference.mb</code>.</dd></div>
+                <div><dt>Tools</dt><dd>Autodesk Maya 2026, animation bake, Three.js AnimationMixer.</dd></div>
+                <div><dt>Author</dt><dd>Rashid Srazhadin</dd></div>
+              </dl>
+              <div style="margin-top: auto; padding-top: 0.65rem;">
+                <button type="button" class="btn btn-primary" data-select-model="rashid_reference">Play Reference in 3D ↑</button>
+              </div>
+            </div>
+          </article>
+
+          <article data-author="rashid" class="work-card span-4 reveal">
+            <div class="work-body">
+              <div class="work-header">
+                <h2 class="work-title">23 — Character Design 2026 (GLB)<span class="sup-index">26</span></h2>
+                <span class="work-tag">Maya 2026 → GLB</span>
+              </div>
+              <dl class="work-meta-list">
+                <div><dt>Concept</dt><dd>Full character model &amp; textures from <code>Character_Design170326.mb</code>.</dd></div>
+                <div><dt>Tools</dt><dd>Autodesk Maya 2026, PBR shading, Draco GLB.</dd></div>
+                <div><dt>Author</dt><dd>Rashid Srazhadin</dd></div>
+              </dl>
+              <div style="margin-top: auto; padding-top: 0.65rem;">
+                <button type="button" class="btn btn-primary" data-select-model="character_design_26">Load Character 2026 ↑</button>
+              </div>
+            </div>
+          </article>
+
+          <article data-author="rashid" class="work-card span-4 reveal">
+            <div class="work-body">
+              <div class="work-header">
+                <h2 class="work-title">24 — Dialog Camera Sequence (GLB)<span class="sup-index">27</span></h2>
+                <span class="work-tag">9 Cameras · Baked Anim</span>
+              </div>
+              <dl class="work-meta-list">
+                <div><dt>Concept</dt><dd>Dialogue character animation with embedded Maya camera sequence (toggle <code>CAM: SCENE</code> / <code>ORBIT</code>).</dd></div>
+                <div><dt>Tools</dt><dd>Autodesk Maya 2026, 9-camera sequence, Blender 5.0 SCENE glTF export.</dd></div>
+                <div><dt>Author</dt><dd>Rashid Srazhadin</dd></div>
+              </dl>
+              <div style="margin-top: auto; padding-top: 0.65rem;">
+                <button type="button" class="btn btn-primary" data-select-model="dialog_anim">Play Dialog Scene in 3D ↑</button>
               </div>
             </div>
           </article>
