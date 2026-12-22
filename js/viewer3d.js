@@ -13,7 +13,7 @@ const loaderEl = document.getElementById("viewer-loader");
 const statsEl = document.getElementById("viewer-stats");
 const modelButtons = document.querySelectorAll("[data-model]");
 const rotateBtn = document.getElementById("v3d-rotate");
-const wireBtn = document.getElementById("v3d-wire");
+const shadeBtn = document.getElementById("v3d-shade");
 const lightBtn = document.getElementById("v3d-light");
 const resetBtn = document.getElementById("v3d-reset");
 
@@ -75,8 +75,16 @@ if (container) {
   let currentRoot = null;
   let currentMixer = null;
   const clock = new THREE.Clock();
-  let wireframeEnabled = false;
+  const SHADE_MODES = ["PBR", "CLAY", "WIRE", "NORMALS"];
+  let shadeIdx = 0;
   let lightPresetIdx = 0;
+
+  const clayMaterial = new THREE.MeshStandardMaterial({
+    color: 0xd8d4cb,
+    roughness: 0.72,
+    metalness: 0.05
+  });
+  const normalsMaterial = new THREE.MeshNormalMaterial();
 
   const MODELS = {
     arrow: {
@@ -238,13 +246,50 @@ if (container) {
 
     obj.traverse((child) => {
       if (child.isMesh) {
-        child.material = cfg.materialHandler
-          ? cfg.materialHandler(child, wireframeEnabled)
+        const orig = cfg.materialHandler
+          ? cfg.materialHandler(child, false)
           : sharedMat;
+        child.userData.originalMaterial = orig;
+        child.material = orig;
         child.castShadow = true;
         child.receiveShadow = true;
       }
     });
+  }
+
+  function applyShadeMode(obj) {
+    if (!obj) return;
+    const mode = SHADE_MODES[shadeIdx];
+    obj.traverse((child) => {
+      if (!child.isMesh) return;
+      const orig = child.userData.originalMaterial;
+      if (mode === "CLAY") {
+        child.material = clayMaterial;
+      } else if (mode === "NORMALS") {
+        child.material = normalsMaterial;
+      } else {
+        child.material = orig || child.material;
+        const mats = Array.isArray(child.material) ? child.material : [child.material];
+        mats.forEach((m) => {
+          if (m) m.wireframe = mode === "WIRE";
+        });
+      }
+    });
+  }
+
+  function computePolyStats(obj) {
+    let tris = 0;
+    let verts = 0;
+    obj.traverse((child) => {
+      if (child.isMesh && child.geometry) {
+        const g = child.geometry;
+        const pos = g.attributes.position;
+        if (pos) verts += pos.count;
+        if (g.index) tris += Math.round(g.index.count / 3);
+        else if (pos) tris += Math.round(pos.count / 3);
+      }
+    });
+    return { tris, verts };
   }
 
   function loadModel(key) {
@@ -266,6 +311,7 @@ if (container) {
     const onLoaded = (obj) => {
       stripEmbeddedLightsAndCameras(obj);
       applyMaterial(obj, cfg);
+      applyShadeMode(obj);
       fitCameraToObject(obj, cfg);
       scene.add(obj);
       currentRoot = obj;
@@ -275,8 +321,11 @@ if (container) {
         currentMixer.clipAction(obj.animations[0]).play();
       }
 
+      const { tris, verts } = computePolyStats(obj);
       loaderEl.classList.add("is-hidden");
-      if (statsEl) statsEl.textContent = `Model: ${cfg.label}`;
+      if (statsEl) {
+        statsEl.textContent = `Model: ${cfg.label} · ${tris.toLocaleString()} tris · ${verts.toLocaleString()} verts`;
+      }
     };
 
     const onError = (err) => {
@@ -308,19 +357,11 @@ if (container) {
     rotateBtn.textContent = controls.autoRotate ? "AUTO-ROTATE: ON" : "AUTO-ROTATE: OFF";
   });
 
-  wireBtn?.addEventListener("click", () => {
-    wireframeEnabled = !wireframeEnabled;
-    wireBtn.setAttribute("aria-pressed", String(wireframeEnabled));
-    if (currentRoot) {
-      currentRoot.traverse((c) => {
-        if (c.isMesh && c.material) {
-          const mats = Array.isArray(c.material) ? c.material : [c.material];
-          mats.forEach((m) => {
-            m.wireframe = wireframeEnabled;
-          });
-        }
-      });
-    }
+  shadeBtn?.addEventListener("click", () => {
+    shadeIdx = (shadeIdx + 1) % SHADE_MODES.length;
+    shadeBtn.textContent = `SHADE: ${SHADE_MODES[shadeIdx]}`;
+    shadeBtn.setAttribute("aria-pressed", String(shadeIdx !== 0));
+    applyShadeMode(currentRoot);
   });
 
   const LIGHT_PRESETS = [
