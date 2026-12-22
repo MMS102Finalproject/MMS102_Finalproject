@@ -282,3 +282,88 @@
 
   drawIdleCanvas();
 })();
+
+// Floating NOW PLAYING Mini-Dock on audio.html
+(() => {
+  const audioList = document.getElementById("audio-list");
+  const audioStage = document.getElementById("audio-stage");
+  if (!audioList) return;
+
+  const dock = document.createElement("aside");
+  dock.className = "audio-mini-dock";
+  dock.id = "audio-mini-dock";
+  dock.setAttribute("aria-label", "Now playing mini player");
+  dock.innerHTML = `
+    <button type="button" class="sv-btn sv-play" id="amd-toggle">PAUSE</button>
+    <span class="amd-title" id="amd-title">No track</span>
+    <input type="range" class="amd-seek" id="amd-seek" min="0" max="100" value="0" aria-label="Mini player seek">
+    <span class="amd-time" id="amd-time">0:00 / 0:00</span>
+    <button type="button" class="sv-btn" id="amd-up" title="Scroll to Spectrum Analyzer">↑ VIZ</button>
+  `;
+  document.body.appendChild(dock);
+
+  const amdToggle = document.getElementById("amd-toggle");
+  const amdTitle = document.getElementById("amd-title");
+  const amdSeek = document.getElementById("amd-seek");
+  const amdTime = document.getElementById("amd-time");
+  const amdUp = document.getElementById("amd-up");
+
+  const fmt = (sec) => {
+    if (!Number.isFinite(sec) || sec < 0) return "0:00";
+    const m = Math.floor(sec / 60);
+    const s = Math.floor(sec % 60);
+    return `${m}:${s < 10 ? "0" : ""}${s}`;
+  };
+
+  let currentAudio = null;
+  let currentCard = null;
+
+  audioList.querySelectorAll("audio").forEach((aud) => {
+    const card = aud.closest(".track-card");
+    const titleEl = card?.querySelector(".work-title");
+    const syncDock = () => {
+      if (currentAudio !== aud) return;
+      const cur = aud.currentTime || 0;
+      const dur = aud.duration || 0;
+      amdTime.textContent = `${fmt(cur)} / ${fmt(dur)}`;
+      if (dur > 0) amdSeek.value = String(Math.round((cur / dur) * 100));
+      amdToggle.textContent = aud.paused ? "PLAY" : "PAUSE";
+    };
+
+    aud.addEventListener("play", () => {
+      currentAudio = aud;
+      currentCard = card;
+      if (titleEl) {
+        const clone = titleEl.cloneNode(true);
+        clone.querySelectorAll(".sup-index").forEach((s) => s.remove());
+        amdTitle.textContent = clone.textContent.trim();
+      }
+      dock.classList.add("is-shown");
+      syncDock();
+    });
+    aud.addEventListener("pause", syncDock);
+    aud.addEventListener("timeupdate", syncDock);
+    aud.addEventListener("ended", () => {
+      syncDock();
+      dock.classList.remove("is-shown");
+    });
+  });
+
+  amdToggle?.addEventListener("click", () => {
+    currentCard?.querySelector(".track-play")?.click();
+  });
+
+  amdSeek?.addEventListener("input", () => {
+    if (currentAudio && currentAudio.duration) {
+      currentAudio.currentTime = (Number(amdSeek.value) / 100) * currentAudio.duration;
+    }
+  });
+
+  amdUp?.addEventListener("click", () => {
+    if (!audioStage) return;
+    const reduced =
+      document.documentElement.getAttribute("data-motion") === "reduced" ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    audioStage.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
+  });
+})();

@@ -2265,3 +2265,62 @@ html[data-theme="light"] .ed-arrow {
     display: none !important;
   }
 }
+
+/* ==========================================================================
+   Feature 5: Floating NOW PLAYING Audio Mini-Dock
+   ========================================================================== */
+.audio-mini-dock {
+  position: fixed;
+  left: 50%;
+  bottom: clamp(1rem, 3vw, 1.75rem);
+  z-index: 1120;
+  width: min(640px, calc(100vw - 2rem));
+  padding: 0.65rem 1rem;
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--surface-elevated) 92%, transparent);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--accent);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.48);
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  transform: translate(-50%, 130%);
+  opacity: 0;
+  visibility: hidden;
+  transition: transform 0.34s var(--ease-expo), opacity 0.28s ease, visibility 0.28s ease;
+}
+
+.audio-mini-dock.is-shown {
+  transform: translate(-50%, 0);
+  opacity: 1;
+  visibility: visible;
+}
+
+.amd-title {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 190px;
+}
+
+.amd-seek {
+  flex: 1;
+  min-width: 70px;
+}
+
+.amd-time {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+
+@media (max-width: 680px) {
+  .amd-time {
+    display: none;
+  }
+}
