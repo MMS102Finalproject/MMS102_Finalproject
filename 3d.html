@@ -17,7 +17,7 @@
     }
   </script>
   <script src="js/main.js?v=12" defer></script>
-  <script type="module" src="js/viewer3d.js?v=17"></script>
+  <script type="module" src="js/viewer3d.js?v=18"></script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -60,7 +60,7 @@
         <div class="page-hero-top">
           <div>
             <span class="kicker">04 / 3D Graphics &amp; Interactive WebGL</span>
-            <h1 class="display-title display-lg">INTERACTIVE<br>3D VIEWER<span class="sup-index">27</span></h1>
+            <h1 class="display-title display-lg">INTERACTIVE<br>3D VIEWER<span class="sup-index">24</span></h1>
             <p class="lead-text">
               Explore 3D models directly in the browser with Three.js. Rotate, orbit, and zoom using mouse, touch, or keyboard controls, toggle wireframe topology, and switch studio lighting rigs.
             </p>
@@ -92,18 +92,15 @@
               <button type="button" class="filter-pill" data-model="max_anim" aria-pressed="false">11 / Max (GLB + Anim)</button>
               <button type="button" class="filter-pill" data-model="final_project_anim" aria-pressed="false">12 / Final Project (GLB + Anim)</button>
               <button type="button" class="filter-pill" data-model="caller" aria-pressed="false">13 / Caller (GLB)</button>
-              <button type="button" class="filter-pill" data-model="sun" aria-pressed="false">14 / Sun (GLB)</button>
-              <button type="button" class="filter-pill" data-model="gun" aria-pressed="false">15 / Gun (GLB)</button>
-              <button type="button" class="filter-pill" data-model="beach_buggy" aria-pressed="false">16 / Beach Buggy (GLB)</button>
-              <button type="button" class="filter-pill" data-model="dance_anim" aria-pressed="false">17 / Dance (GLB + Anim)</button>
-              <button type="button" class="filter-pill" data-model="plane" aria-pressed="false">18 / Plane (GLB)</button>
-              <button type="button" class="filter-pill" data-model="modular_wall_" aria-pressed="false">19 / Modular_Wall_ (FBX)</button>
-              <button type="button" class="filter-pill" data-model="gameboy3" aria-pressed="false">20 / GameBoy3 (GLB)</button>
-              <button type="button" class="filter-pill" data-model="project1" aria-pressed="false">21 / Project 1 (GLB)</button>
-              <button type="button" class="filter-pill" data-model="damir_logo_3d" aria-pressed="false">22 / Damir Logo 3D (GLB + Anim)</button>
-              <button type="button" class="filter-pill" data-model="rashid_reference" aria-pressed="false">23 / Rashid Ref (GLB)</button>
-              <button type="button" class="filter-pill" data-model="character_design_26" aria-pressed="false">24 / Character 2026 (GLB)</button>
-              <button type="button" class="filter-pill" data-model="dialog_anim" aria-pressed="false">25 / Dialog (Cam Seq)</button>
+              <button type="button" class="filter-pill" data-model="gun" aria-pressed="false">14 / Gun (GLB)</button>
+              <button type="button" class="filter-pill" data-model="beach_buggy" aria-pressed="false">15 / Beach Buggy (GLB)</button>
+              <button type="button" class="filter-pill" data-model="plane" aria-pressed="false">16 / Plane (GLB)</button>
+              <button type="button" class="filter-pill" data-model="modular_wall_" aria-pressed="false">17 / Modular_Wall_ (FBX)</button>
+              <button type="button" class="filter-pill" data-model="gameboy3" aria-pressed="false">18 / GameBoy3 (GLB)</button>
+              <button type="button" class="filter-pill" data-model="project1" aria-pressed="false">19 / Project 1 (GLB)</button>
+              <button type="button" class="filter-pill" data-model="damir_logo_3d" aria-pressed="false">20 / Damir Logo 3D (GLB + Anim)</button>
+              <button type="button" class="filter-pill" data-model="rashid_reference" aria-pressed="false">21 / Rashid Ref (GLB)</button>
+              <button type="button" class="filter-pill" data-model="character_design_26" aria-pressed="false">22 / Character 2026 (GLB)</button>
             </div>
             <div class="header-controls">
               <button type="button" class="icon-btn" id="v3d-rotate" aria-pressed="true">AUTO-ROTATE: ON</button>
@@ -343,23 +340,6 @@
           <article data-author="rashid" class="work-card span-4 reveal">
             <div class="work-body">
               <div class="work-header">
-                <h2 class="work-title">14 — Sun System Scene (Maya GLB)<span class="sup-index">16</span></h2>
-                <span class="work-tag">Maya 2026 → GLB</span>
-              </div>
-              <dl class="work-meta-list">
-                <div><dt>Concept</dt><dd>Solar / orbital 3D composition exported from <code>sun.mb</code> with textures and animation.</dd></div>
-                <div><dt>Tools</dt><dd>Autodesk Maya 2026, Blender Draco glTF pipeline, Three.js.</dd></div>
-                <div><dt>Author</dt><dd>Rashid Srazhadin</dd></div>
-              </dl>
-              <div style="margin-top: auto; padding-top: 0.65rem;">
-                <button type="button" class="btn btn-primary" data-select-model="sun">Load Sun in 3D ↑</button>
-              </div>
-            </div>
-          </article>
-
-          <article data-author="rashid" class="work-card span-4 reveal">
-            <div class="work-body">
-              <div class="work-header">
                 <h2 class="work-title">15 — Gun Hard-Surface (Maya GLB)<span class="sup-index">17</span></h2>
                 <span class="work-tag">Maya 2026 → GLB</span>
               </div>
@@ -387,23 +367,6 @@
               </dl>
               <div style="margin-top: auto; padding-top: 0.65rem;">
                 <button type="button" class="btn btn-primary" data-select-model="beach_buggy">Load Beach Buggy ↑</button>
-              </div>
-            </div>
-          </article>
-
-          <article data-author="rashid" class="work-card span-4 reveal">
-            <div class="work-body">
-              <div class="work-header">
-                <h2 class="work-title">17 — Dance Character (GLB + Anim)<span class="sup-index">19</span></h2>
-                <span class="work-tag">Baked Anim · Maya GLB</span>
-              </div>
-              <dl class="work-meta-list">
-                <div><dt>Concept</dt><dd>Full-body character dance animation baked from <code>dance.mb</code> into real-time WebGL.</dd></div>
-                <div><dt>Tools</dt><dd>Autodesk Maya 2026 skeletal animation bake, Draco GLB, AnimationMixer.</dd></div>
-                <div><dt>Author</dt><dd>Rashid Srazhadin</dd></div>
-              </dl>
-              <div style="margin-top: auto; padding-top: 0.65rem;">
-                <button type="button" class="btn btn-primary" data-select-model="dance_anim">Play Dance Anim in 3D ↑</button>
               </div>
             </div>
           </article>
@@ -506,23 +469,6 @@
               </dl>
               <div style="margin-top: auto; padding-top: 0.65rem;">
                 <button type="button" class="btn btn-primary" data-select-model="character_design_26">Load Character 2026 ↑</button>
-              </div>
-            </div>
-          </article>
-
-          <article data-author="rashid" class="work-card span-4 reveal">
-            <div class="work-body">
-              <div class="work-header">
-                <h2 class="work-title">24 — Dialog Camera Sequence (GLB)<span class="sup-index">27</span></h2>
-                <span class="work-tag">9 Cameras · Baked Anim</span>
-              </div>
-              <dl class="work-meta-list">
-                <div><dt>Concept</dt><dd>Dialogue character animation with embedded Maya camera sequence (toggle <code>CAM: SCENE</code> / <code>ORBIT</code>).</dd></div>
-                <div><dt>Tools</dt><dd>Autodesk Maya 2026, 9-camera sequence, Blender 5.0 SCENE glTF export.</dd></div>
-                <div><dt>Author</dt><dd>Rashid Srazhadin</dd></div>
-              </dl>
-              <div style="margin-top: auto; padding-top: 0.65rem;">
-                <button type="button" class="btn btn-primary" data-select-model="dialog_anim">Play Dialog Scene in 3D ↑</button>
               </div>
             </div>
           </article>

@@ -260,14 +260,6 @@ if (container) {
       preserveMaterials: true,
       preserveLights: true
     },
-    sun: {
-      label: "Sun System Scene (Maya GLB)",
-      type: "glb",
-      path: "assets/models/maya/sun.glb",
-      preserveMaterials: true,
-      preserveLights: true,
-      playAnimation: true
-    },
     gun: {
       label: "Sci-Fi / Tactical Gun (Maya GLB)",
       type: "glb",
@@ -281,14 +273,6 @@ if (container) {
       path: "assets/models/maya/beach_buggy.glb",
       preserveMaterials: true,
       preserveLights: true
-    },
-    dance_anim: {
-      label: "Dance Character Rig (GLB + Anim)",
-      type: "glb",
-      path: "assets/models/maya/dance_anim.glb",
-      preserveMaterials: true,
-      preserveLights: true,
-      playAnimation: true
     },
     plane: {
       label: "Aircraft / Plane Model (Maya GLB)",
@@ -333,15 +317,6 @@ if (container) {
       path: "assets/models/maya/character_design_26.glb",
       preserveMaterials: true,
       preserveLights: true
-    },
-    dialog_anim: {
-      label: "Dialog Camera Sequence (GLB + Anim)",
-      type: "glb",
-      path: "assets/models/maya/dialog_anim.glb",
-      preserveMaterials: true,
-      preserveLights: true,
-      preserveCameras: true,
-      playAnimation: true
     }
   };
 
