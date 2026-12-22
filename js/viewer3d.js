@@ -69,6 +69,10 @@ if (container) {
     if (/wood_solid_14-l\.png/i.test(url)) {
       return "assets/models/ball/wood_solid_14-l.png";
     }
+    const saddleMatch = url.match(/saddle_DefaultMaterial_(BaseColor|Metallic|Normal|Roughness)\.(png|jpg)$/i);
+    if (saddleMatch) {
+      return `assets/models/saddle/${saddleMatch[1].toLowerCase()}.jpg`;
+    }
     return url;
   });
 
@@ -84,7 +88,7 @@ if (container) {
   let currentMixer = null;
   let animPaused = false;
   let sceneCameras = [];
-  let useSceneCam = false;
+  let sceneCamIdx = -1;
   const clock = new THREE.Clock();
   const SHADE_MODES = ["PBR", "CLAY", "WIRE", "NORMALS"];
   let shadeIdx = 0;
@@ -491,7 +495,7 @@ if (container) {
       currentRoot = null;
     }
     sceneCameras = [];
-    useSceneCam = false;
+    sceneCamIdx = -1;
     if (camBtn) camBtn.style.display = "none";
 
     const onLoaded = (obj, embeddedCameras = []) => {
@@ -510,18 +514,20 @@ if (container) {
           c.aspect = aspect;
           c.updateProjectionMatrix();
         });
-        useSceneCam = true;
       }
+      sceneCamIdx = -1;
       if (camBtn) {
         camBtn.style.display = sceneCameras.length > 0 ? "inline-flex" : "none";
-        camBtn.textContent = useSceneCam ? "CAM: SCENE" : "CAM: ORBIT";
-        camBtn.setAttribute("aria-pressed", String(useSceneCam));
+        camBtn.textContent = "CAM: ORBIT";
+        camBtn.setAttribute("aria-pressed", "false");
       }
 
       const hasAnim = Boolean(cfg.playAnimation && obj.animations && obj.animations.length > 0);
       if (hasAnim) {
         currentMixer = new THREE.AnimationMixer(obj);
-        currentMixer.clipAction(obj.animations[0]).play();
+        obj.animations.forEach((clip) => {
+          currentMixer.clipAction(clip).play();
+        });
       }
       if (animBtn) {
         animBtn.style.display = hasAnim ? "inline-flex" : "none";
@@ -587,9 +593,10 @@ if (container) {
 
   camBtn?.addEventListener("click", () => {
     if (sceneCameras.length === 0) return;
-    useSceneCam = !useSceneCam;
-    camBtn.textContent = useSceneCam ? "CAM: SCENE" : "CAM: ORBIT";
-    camBtn.setAttribute("aria-pressed", String(useSceneCam));
+    sceneCamIdx = sceneCamIdx >= sceneCameras.length - 1 ? -1 : sceneCamIdx + 1;
+    const isScene = sceneCamIdx >= 0;
+    camBtn.textContent = isScene ? `CAM: ${sceneCamIdx + 1}/${sceneCameras.length}` : "CAM: ORBIT";
+    camBtn.setAttribute("aria-pressed", String(isScene));
   });
 
   shadeBtn?.addEventListener("click", () => {
@@ -668,7 +675,7 @@ if (container) {
       currentMixer.update(delta);
     }
     controls.update();
-    const activeCam = useSceneCam && sceneCameras.length > 0 ? sceneCameras[0] : camera;
+    const activeCam = sceneCamIdx >= 0 && sceneCameras[sceneCamIdx] ? sceneCameras[sceneCamIdx] : camera;
     renderer.render(scene, activeCam);
   }
 
