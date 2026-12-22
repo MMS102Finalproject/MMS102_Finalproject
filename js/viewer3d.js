@@ -7,12 +7,15 @@ import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { OBJLoader } from "three/addons/loaders/OBJLoader.js";
 import { FBXLoader } from "three/addons/loaders/FBXLoader.js";
+import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+import { DRACOLoader } from "three/addons/loaders/DRACOLoader.js";
 
 const container = document.getElementById("viewer-container");
 const loaderEl = document.getElementById("viewer-loader");
 const statsEl = document.getElementById("viewer-stats");
 const modelButtons = document.querySelectorAll("[data-model]");
 const rotateBtn = document.getElementById("v3d-rotate");
+const animBtn = document.getElementById("v3d-anim");
 const shadeBtn = document.getElementById("v3d-shade");
 const lightBtn = document.getElementById("v3d-light");
 const resetBtn = document.getElementById("v3d-reset");
@@ -71,9 +74,14 @@ if (container) {
   const texLoader = new THREE.TextureLoader(loadingManager);
   const objLoader = new OBJLoader(loadingManager);
   const fbxLoader = new FBXLoader(loadingManager);
+  const dracoLoader = new DRACOLoader(loadingManager);
+  dracoLoader.setDecoderPath("https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/libs/draco/");
+  const gltfLoader = new GLTFLoader(loadingManager);
+  gltfLoader.setDRACOLoader(dracoLoader);
 
   let currentRoot = null;
   let currentMixer = null;
+  let animPaused = false;
   const clock = new THREE.Clock();
   const SHADE_MODES = ["PBR", "CLAY", "WIRE", "NORMALS"];
   let shadeIdx = 0;
@@ -171,6 +179,43 @@ if (container) {
         metalness: 0.65,
         roughness: 0.34
       }
+    },
+    lego_weapon: {
+      label: "Lego with Weapon (Maya GLB)",
+      type: "glb",
+      path: "assets/models/maya/lego_weapon.glb",
+      preserveMaterials: true,
+      preserveLights: true
+    },
+    character_mid: {
+      label: "Character Design Mid (Maya GLB)",
+      type: "glb",
+      path: "assets/models/maya/character_mid.glb",
+      preserveMaterials: true,
+      preserveLights: true
+    },
+    hw2_model: {
+      label: "HW2 3D Model (Maya GLB)",
+      type: "glb",
+      path: "assets/models/maya/hw2_model.glb",
+      preserveMaterials: true,
+      preserveLights: true
+    },
+    max_anim: {
+      label: "Max Character Rig (GLB + Anim)",
+      type: "glb",
+      path: "assets/models/maya/max_anim.glb",
+      preserveMaterials: true,
+      preserveLights: true,
+      playAnimation: true
+    },
+    final_project_anim: {
+      label: "3D Final Project Scene (GLB + Anim)",
+      type: "glb",
+      path: "assets/models/maya/final_project_anim.glb",
+      preserveMaterials: true,
+      preserveLights: true,
+      playAnimation: true
     }
   };
 
@@ -180,11 +225,17 @@ if (container) {
     return t;
   }
 
-  function stripEmbeddedLightsAndCameras(obj) {
+  function stripEmbeddedLightsAndCameras(obj, cfg) {
     const toRemove = [];
     obj.traverse((child) => {
-      if (child.isLight || child.isCamera) {
+      if (child.isCamera) {
         toRemove.push(child);
+      } else if (child.isLight) {
+        if (!cfg?.preserveLights) {
+          toRemove.push(child);
+        } else if (child.intensity > 5) {
+          child.intensity = 5;
+        }
       }
     });
     toRemove.forEach((node) => {
@@ -215,6 +266,16 @@ if (container) {
   }
 
   function applyMaterial(obj, cfg) {
+    if (cfg.preserveMaterials) {
+      obj.traverse((child) => {
+        if (child.isMesh) {
+          child.userData.originalMaterial = child.material;
+          child.castShadow = true;
+          child.receiveShadow = true;
+        }
+      });
+      return;
+    }
     let sharedMat = null;
     if (!cfg.materialHandler) {
       if (cfg.textures) {
@@ -309,16 +370,23 @@ if (container) {
     }
 
     const onLoaded = (obj) => {
-      stripEmbeddedLightsAndCameras(obj);
+      stripEmbeddedLightsAndCameras(obj, cfg);
       applyMaterial(obj, cfg);
       applyShadeMode(obj);
       fitCameraToObject(obj, cfg);
       scene.add(obj);
       currentRoot = obj;
+      animPaused = false;
 
-      if (cfg.playAnimation && obj.animations && obj.animations.length > 0) {
+      const hasAnim = Boolean(cfg.playAnimation && obj.animations && obj.animations.length > 0);
+      if (hasAnim) {
         currentMixer = new THREE.AnimationMixer(obj);
         currentMixer.clipAction(obj.animations[0]).play();
+      }
+      if (animBtn) {
+        animBtn.style.display = hasAnim ? "inline-flex" : "none";
+        animBtn.textContent = "ANIM: ON";
+        animBtn.setAttribute("aria-pressed", "true");
       }
 
       const { tris, verts } = computePolyStats(obj);
@@ -335,6 +403,17 @@ if (container) {
 
     if (cfg.type === "obj") {
       objLoader.load(cfg.path, onLoaded, undefined, onError);
+    } else if (cfg.type === "glb") {
+      gltfLoader.load(
+        cfg.path,
+        (gltf) => {
+          const root = gltf.scene;
+          root.animations = gltf.animations || [];
+          onLoaded(root);
+        },
+        undefined,
+        onError
+      );
     } else {
       fbxLoader.load(cfg.path, onLoaded, undefined, onError);
     }
@@ -355,6 +434,12 @@ if (container) {
     controls.autoRotate = !controls.autoRotate;
     rotateBtn.setAttribute("aria-pressed", String(controls.autoRotate));
     rotateBtn.textContent = controls.autoRotate ? "AUTO-ROTATE: ON" : "AUTO-ROTATE: OFF";
+  });
+
+  animBtn?.addEventListener("click", () => {
+    animPaused = !animPaused;
+    animBtn.textContent = animPaused ? "ANIM: PAUSED" : "ANIM: ON";
+    animBtn.setAttribute("aria-pressed", String(!animPaused));
   });
 
   shadeBtn?.addEventListener("click", () => {
@@ -425,7 +510,7 @@ if (container) {
       window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduced) {
       controls.autoRotate = false;
-    } else if (currentMixer) {
+    } else if (currentMixer && !animPaused) {
       currentMixer.update(delta);
     }
     controls.update();
