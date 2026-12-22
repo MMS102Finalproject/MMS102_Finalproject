@@ -77,7 +77,10 @@
               <span class="kicker">Interactive Canvas 2D Tool</span>
               <h2 class="display-title display-md" id="canvas-lab-title" style="margin-bottom: 0.25rem;">BEFORE / AFTER &amp; GRADE INSPECTOR</h2>
             </div>
-            <button type="button" class="btn" id="lab-reset">Reset Grade</button>
+            <div class="header-controls">
+              <button type="button" class="btn btn-primary" id="lab-download">Download PNG ↓</button>
+              <button type="button" class="btn" id="lab-reset">Reset Grade</button>
+            </div>
           </div>
 
           <div class="lab-grid">
@@ -122,6 +125,16 @@
               <div class="slider-row">
                 <label class="slider-label" for="lab-saturate"><span>Saturation</span><span id="val-saturate">112%</span></label>
                 <input id="lab-saturate" type="range" min="0" max="200" value="112">
+              </div>
+
+              <div class="slider-row">
+                <span class="slider-label"><span>Quick Grade Presets</span></span>
+                <div class="pill-bar" role="group" aria-label="Color grading presets">
+                  <button type="button" class="filter-pill" data-grade-preset="raw">RAW</button>
+                  <button type="button" class="filter-pill" data-grade-preset="cinema">CINEMA</button>
+                  <button type="button" class="filter-pill" data-grade-preset="noir">NOIR B&amp;W</button>
+                  <button type="button" class="filter-pill is-active" data-grade-preset="acid">STUDIO ACID</button>
+                </div>
               </div>
 
               <div class="slider-row">

@@ -291,3 +291,64 @@
     });
   });
 })();
+
+// One-click grading presets & full-resolution PNG export for Canvas 2D Lab
+(() => {
+  const brightInput = document.getElementById("lab-brightness");
+  const contrastInput = document.getElementById("lab-contrast");
+  const satInput = document.getElementById("lab-saturate");
+  const tintInput = document.getElementById("lab-tint");
+  const sourceSelect = document.getElementById("lab-source");
+  const downloadBtn = document.getElementById("lab-download");
+  const presetBtns = document.querySelectorAll("[data-grade-preset]");
+
+  const PRESETS = {
+    raw: { bright: 100, contrast: 100, sat: 100, tint: 0 },
+    cinema: { bright: 96, contrast: 132, sat: 118, tint: 8 },
+    noir: { bright: 104, contrast: 148, sat: 0, tint: 0 },
+    acid: { bright: 100, contrast: 118, sat: 112, tint: 12 }
+  };
+
+  presetBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const p = PRESETS[btn.dataset.gradePreset];
+      if (!p || !brightInput) return;
+      presetBtns.forEach((b) => b.classList.toggle("is-active", b === btn));
+      brightInput.value = String(p.bright);
+      contrastInput.value = String(p.contrast);
+      satInput.value = String(p.sat);
+      tintInput.value = String(p.tint);
+      brightInput.dispatchEvent(new Event("input"));
+    });
+  });
+
+  downloadBtn?.addEventListener("click", () => {
+    if (!sourceSelect) return;
+    const exportImg = new Image();
+    exportImg.onload = () => {
+      const off = document.createElement("canvas");
+      off.width = exportImg.naturalWidth || 1280;
+      off.height = exportImg.naturalHeight || 720;
+      const octx = off.getContext("2d");
+      if (!octx) return;
+
+      octx.filter = `brightness(${brightInput.value}%) contrast(${contrastInput.value}%) saturate(${satInput.value}%)`;
+      octx.drawImage(exportImg, 0, 0, off.width, off.height);
+      octx.filter = "none";
+
+      const tintAlpha = Number(tintInput.value) / 100;
+      if (tintAlpha > 0) {
+        octx.fillStyle = `rgba(212, 255, 42, ${tintAlpha * 0.45})`;
+        octx.globalCompositeOperation = "soft-light";
+        octx.fillRect(0, 0, off.width, off.height);
+        octx.globalCompositeOperation = "source-over";
+      }
+
+      const link = document.createElement("a");
+      link.download = "mms102-graded.png";
+      link.href = off.toDataURL("image/png");
+      link.click();
+    };
+    exportImg.src = sourceSelect.value;
+  });
+})();
