@@ -17,7 +17,7 @@
     }
   </script>
   <script src="js/main.js?v=12" defer></script>
-  <script type="module" src="js/viewer3d.js?v=12"></script>
+  <script type="module" src="js/viewer3d.js?v=13"></script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -60,7 +60,7 @@
         <div class="page-hero-top">
           <div>
             <span class="kicker">04 / 3D Graphics &amp; Interactive WebGL</span>
-            <h1 class="display-title display-lg">INTERACTIVE<br>3D VIEWER<span class="sup-index">20</span></h1>
+            <h1 class="display-title display-lg">INTERACTIVE<br>3D VIEWER<span class="sup-index">21</span></h1>
             <p class="lead-text">
               Explore 3D models directly in the browser with Three.js. Rotate, orbit, and zoom using mouse, touch, or keyboard controls, toggle wireframe topology, and switch studio lighting rigs.
             </p>
@@ -97,6 +97,7 @@
               <button type="button" class="filter-pill" data-model="beach_buggy" aria-pressed="false">16 / Beach Buggy (GLB)</button>
               <button type="button" class="filter-pill" data-model="dance_anim" aria-pressed="false">17 / Dance (GLB + Anim)</button>
               <button type="button" class="filter-pill" data-model="plane" aria-pressed="false">18 / Plane (GLB)</button>
+              <button type="button" class="filter-pill" data-model="modular_wall_" aria-pressed="false">19 / Modular_Wall_ (FBX)</button>
             </div>
             <div class="header-controls">
               <button type="button" class="icon-btn" id="v3d-rotate" aria-pressed="true">AUTO-ROTATE: ON</button>
@@ -418,7 +419,7 @@
           </article>
 
           <!-- Zhaksybaiuly Assyl 3D Models -->
-          <article data-author="assyl" class="work-card span-4 reveal">
+          <article data-author="assyl" class="work-card span-6 reveal">
             <div class="work-body">
               <div class="work-header">
                 <h2 class="work-title">07 — Wood Ball Animation (FBX)<span class="sup-index">07</span></h2>
@@ -436,7 +437,7 @@
             </div>
           </article>
 
-          <article data-author="assyl" class="work-card span-4 reveal">
+          <article data-author="assyl" class="work-card span-6 reveal">
             <div class="work-body">
               <div class="work-header">
                 <h2 class="work-title">08 — Modular wall (FBX · Bamboo)<span class="sup-index">08</span></h2>
@@ -454,7 +455,7 @@
             </div>
           </article>
 
-          <article data-author="assyl" class="work-card span-4 reveal">
+          <article data-author="assyl" class="work-card span-6 reveal">
             <div class="work-body">
               <div class="work-header">
                 <h2 class="work-title">09 — Modular_Wall (FBX · Steel)<span class="sup-index">09</span></h2>
@@ -468,6 +469,24 @@
               </dl>
               <div style="margin-top: auto; padding-top: 0.65rem;">
                 <button type="button" class="btn btn-primary" data-select-model="modular_wall">Load Modular_Wall in 3D Viewer ↑</button>
+              </div>
+            </div>
+          </article>
+
+          <article data-author="assyl" class="work-card span-6 reveal">
+            <div class="work-body">
+              <div class="work-header">
+                <h2 class="work-title">19 — Modular_Wall_ (FBX · 28 Bodies)<span class="sup-index">21</span></h2>
+                <span class="work-tag">Fusion 360 · Dual Material</span>
+              </div>
+              <dl class="work-meta-list">
+                <div><dt>Concept / Purpose</dt><dd>Updated 28-body Autodesk Fusion 360 assembly (<code>Modular_Wall_.fbx</code>) combining Bamboo Light and Satin Steel material groups.</dd></div>
+                <div><dt>Tools &amp; Techniques</dt><dd>Autodesk Fusion 360 Translation Framework, multi-body FBX export, dual-material Three.js PBR mapping.</dd></div>
+                <div><dt>Work Performed</dt><dd>Exported 28-body assembly with distinct bamboo and steel surface assignments and integrated into the WebGL viewer.</dd></div>
+                <div><dt>Author</dt><dd>Zhaksybaiuly Assyl — Parametric CAD revision and multi-material export.</dd></div>
+              </dl>
+              <div style="margin-top: auto; padding-top: 0.65rem;">
+                <button type="button" class="btn btn-primary" data-select-model="modular_wall_">Load Modular_Wall_ in 3D Viewer ↑</button>
               </div>
             </div>
           </article>

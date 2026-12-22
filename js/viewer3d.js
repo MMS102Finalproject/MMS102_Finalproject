@@ -180,6 +180,35 @@ if (container) {
         roughness: 0.34
       }
     },
+    modular_wall_: {
+      label: "Modular_Wall_ (FBX · Fusion 360 v3)",
+      type: "fbx",
+      path: "assets/models/modular-wall/Modular_Wall_.fbx",
+      textures: null,
+      materialHandler: (child, wireframe) => {
+        const toStudioMat = (mat) => {
+          const matName = (mat?.name || "").toLowerCase();
+          if (matName.includes("steel") || matName.includes("satin")) {
+            return new THREE.MeshStandardMaterial({
+              color: 0xbac2cc,
+              metalness: 0.65,
+              roughness: 0.34,
+              wireframe
+            });
+          }
+          return new THREE.MeshStandardMaterial({
+            color: 0xcfa76e,
+            metalness: 0.08,
+            roughness: 0.42,
+            wireframe
+          });
+        };
+        if (Array.isArray(child.material)) {
+          return child.material.map(toStudioMat);
+        }
+        return toStudioMat(child.material);
+      }
+    },
     lego_weapon: {
       label: "Lego with Weapon (Maya GLB)",
       type: "glb",
@@ -561,7 +590,16 @@ if (container) {
     renderer.render(scene, camera);
   }
 
-  loadModel("arrow");
+  const paramModel = new URLSearchParams(window.location.search).get("model");
+  const initialModel = MODELS[paramModel] ? paramModel : "arrow";
+  if (initialModel !== "arrow") {
+    modelButtons.forEach((b) => {
+      const active = b.dataset.model === initialModel;
+      b.classList.toggle("is-active", active);
+      b.setAttribute("aria-pressed", String(active));
+    });
+  }
+  loadModel(initialModel);
   animate();
 }
 
