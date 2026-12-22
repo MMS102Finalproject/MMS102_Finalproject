@@ -40,9 +40,10 @@ Then open **`http://localhost:8000`** in Chrome, Edge, or Firefox.
    - `js/home-canvas.js`: Interactive kinetic vector/dot field reacting to cursor proximity.
    - `js/images.js`: Interactive Before/After split-wipe comparison and live exposure/contrast/saturation/tint grading on `<canvas>`.
    - `js/audio.js`: Real-time Web Audio API `AnalyserNode` frequency & waveform visualizer with 3 modes (`Spectrum Bars`, `Oscilloscope`, `Radial Pulse`).
-2. **Website Interface Animations:**
-   - Implemented with CSS transitions (`cubic-bezier(0.16, 1, 0.3, 1)`), `IntersectionObserver` scroll reveals (`.reveal`), subtle magnetic buttons, custom desktop cursor ring, and smooth multi-page curtain transitions (`js/main.js`).
-   - Respects `prefers-reduced-motion: reduce` and includes a manual **MOTION: ON/OFF** toggle in the header, plus **DARK/LIGHT** theme switching.
+2. **Website Interface Animations & Interactive UX:**
+   - Implemented with CSS transitions (`cubic-bezier(0.16, 1, 0.3, 1)`), `IntersectionObserver` scroll reveals (`.reveal`), Studio Freight GPU scroll progress hairline, subtle magnetic buttons, custom desktop cursor ring, Snellenberg floating cursor preview index, `Ctrl+K` Studio Command Palette, `View Transitions` radial iris theme toggle, and smooth multi-page shutter transitions (`js/main.js`).
+   - Interactive media tools: Canvas 2D Image Lab with one-click grading presets (`RAW`, `CINEMA`, `NOIR B&W`, `STUDIO ACID`) and PNG export (`js/images.js`), floating `NOW PLAYING` audio mini-dock (`js/audio.js`), and Three.js 3D Viewer with `PBR / Clay / Wireframe / Normals` shading modes and live triangle/vertex counter (`js/viewer3d.js`).
+   - Respects `prefers-reduced-motion: reduce` and includes a manual **FX: ON/OFF** toggle in the header, plus **DARK/LIGHT** theme switching and **ALL / R.S / A.Z** portfolio filtering.
 3. **Libraries & External Code:**
    - **Three.js (`0.170.0`)** via jsDelivr CDN (`three`, `OrbitControls`, `OBJLoader`, `FBXLoader`) for interactive WebGL 3D viewing.
    - **Google Fonts**: `Syne`, `Plus Jakarta Sans`, `JetBrains Mono`.
