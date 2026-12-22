@@ -75,8 +75,16 @@ body {
   color: var(--ink);
   font-family: var(--font-body);
   line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
   overflow-x: hidden;
   transition: background-color var(--dur-fast) ease, color var(--dur-fast) ease;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--accent-ink);
 }
 
 img,
@@ -657,7 +665,9 @@ html[data-motion="reduced"] .motion-bars span {
   gap: 0.55rem;
   font-family: var(--font-mono);
   font-size: 0.78rem;
-  letter-spacing: 0.08em;
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--ink-muted);
 }
@@ -666,6 +676,7 @@ html[data-motion="reduced"] .motion-bars span {
   content: "";
   width: 8px;
   height: 8px;
+  flex-shrink: 0;
   border-radius: 50%;
   background: var(--accent);
   border: 1px solid color-mix(in srgb, var(--ink) 22%, transparent);
@@ -676,6 +687,7 @@ html[data-motion="reduced"] .motion-bars span {
   font-weight: 800;
   line-height: 0.96;
   letter-spacing: -0.04em;
+  text-wrap: balance;
   margin: 0.6rem 0 1.2rem;
 }
 
@@ -693,17 +705,41 @@ html[data-motion="reduced"] .motion-bars span {
 
 .lead-text {
   font-size: clamp(1rem, 1.4vw, 1.22rem);
+  line-height: 1.55;
   color: var(--ink-muted);
-  max-width: 64ch;
+  max-width: 60ch;
+  text-wrap: pretty;
   margin: 0;
 }
 
+.lead-text strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
 .sup-index {
+  display: inline-block;
   font-family: var(--font-mono);
   font-size: 0.72rem;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  font-variant-numeric: tabular-nums;
   color: var(--accent-text);
-  vertical-align: super;
+  vertical-align: top;
+  transform: translateY(0.14em);
   margin-left: 0.25rem;
+}
+
+.nav-idx,
+.work-tag,
+.sv-time,
+.track-time,
+.curtain-pct,
+.slider-label,
+.case-spec-value,
+.portal-top,
+.scroll-top-pill {
+  font-variant-numeric: tabular-nums;
 }
 
 /* Buttons & Pills */
@@ -982,8 +1018,10 @@ html[data-motion="reduced"] .motion-bars span {
   font-family: var(--font-display);
   font-size: clamp(1.4rem, 2.4vw, 2rem);
   font-weight: 800;
+  line-height: 1.08;
   margin: 0 0 0.5rem;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
 }
 
 /* MMS102 Work Card & Metadata Breakdown */
@@ -1111,7 +1149,9 @@ html[data-motion="reduced"] .motion-bars span {
   font-size: 1.35rem;
   font-weight: 700;
   margin: 0;
-  line-height: 1.2;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
 }
 
 .work-tag {
@@ -1131,6 +1171,7 @@ html[data-motion="reduced"] .motion-bars span {
   padding-top: 0.75rem;
   border-top: 1px solid var(--border);
   font-size: 0.88rem;
+  line-height: 1.5;
 }
 
 .work-meta-list div {
@@ -1149,6 +1190,8 @@ html[data-motion="reduced"] .motion-bars span {
 .work-meta-list dt {
   font-family: var(--font-mono);
   font-size: 0.74rem;
+  letter-spacing: 0.06em;
+  padding-top: 0.12rem;
   color: var(--ink-muted);
   text-transform: uppercase;
 }
@@ -1156,6 +1199,7 @@ html[data-motion="reduced"] .motion-bars span {
 .work-meta-list dd {
   margin: 0;
   color: var(--ink);
+  text-wrap: pretty;
 }
 
 .reserved-card {
