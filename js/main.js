@@ -503,7 +503,7 @@
     const ITEMS = [
       { title: "00 / Home — Kinetic Exhibition", sub: "Page · Main overview & highlights", href: "index.html", tags: "home index overview" },
       { title: "01 / Image Editing & Canvas 2D Lab", sub: "Page · 11 visual projects + Grading Lab", href: "images.html", tags: "images photos renders canvas lab" },
-      { title: "02 / Video Editing & VFX", sub: "Page · 22 films, 3D/2D & concert visuals", href: "video.html", tags: "video vfx parkour drift concert ai keruen" },
+      { title: "02 / Video Editing & VFX", sub: "Page · 23 films, 3D/2D & concert visuals", href: "video.html", tags: "video vfx parkour drift concert ai keruen memory trailer" },
       { title: "03 / Audio Editing & Spectrum Visualizer", sub: "Page · 7 mixes & OBD engine acoustics", href: "audio.html", tags: "audio sound design engine sfx" },
       { title: "04 / Interactive 3D Graphics Viewer", sub: "Page · Three.js PBR models & Fusion 360", href: "3d.html", tags: "3d webgl threejs arrow bow saddle bird ball wall" },
       { title: "05 / Team Contributions & Archive", sub: "Page · Rashid Srazhadin & Zhaksybaiuly Assyl", href: "team.html", tags: "team contributions archive geoai" },
@@ -516,6 +516,7 @@
       { title: "Assyl: 3D Cafe Diorama & Alley Photo", sub: "Zhaksybaiuly Assyl · Images showcase", href: "images.html", tags: "assyl cafe exterior topdown alley" },
       { title: "Assyl: Ball Scene & Fusion 360 Modular Wall", sub: "Zhaksybaiuly Assyl · 3D Graphics viewer", href: "3d.html", tags: "assyl ball modular wall fusion 360" },
       { title: "Assyl: KERUEN Travel App Motion Promo", sub: "Zhaksybaiuly Assyl · 29s motion promo video", href: "video.html", tags: "assyl keruen video promo app" },
+      { title: "Assyl: MEMORY: Lost Memories — Game Trailer", sub: "Zhaksybaiuly Assyl · 1m 10s 2D game trailer", href: "video.html", tags: "assyl memory lost memories game trailer 2d" },
       { title: "Action: Toggle Dark / Light Theme", sub: "Interface · Dramatic radial iris switch", action: () => document.getElementById("theme-toggle")?.click(), tags: "theme dark light" },
       { title: "Action: Toggle Studio Motion FX", sub: "Accessibility · Enable or pause animations", action: () => document.getElementById("motion-toggle")?.click(), tags: "motion fx reduced" },
       { title: "Filter: Show All Team Works (ALL)", sub: "Portfolio Switcher · Rashid + Assyl", action: () => document.querySelector('.switcher-btn[data-portfolio="all"]')?.click(), tags: "all team filter" },

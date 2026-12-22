@@ -7,7 +7,7 @@ An interactive, multi-page editorial studio portfolio presenting multimedia work
 
 ## Team Members
 - **Rashid Srazhadin** — Website Architecture, Design System, Canvas 2D, Three.js 3D Viewer, 3D/VFX/Audio Production
-- **Zhaksybaiuly Assyl** — Group Co-Creator: 3D Modeling & Animation (`ball.fbx`, Fusion 360 `Modular wall.fbx`, `Modular_Wall.fbx` & `Modular_Wall_.fbx`), `KERUEN` travel app motion promo (`keruen.mp4`), 3D Cafe Diorama Renders, Street Photography Study, and QA Review
+- **Zhaksybaiuly Assyl** — Group Co-Creator: 3D Modeling & Animation (`ball.fbx`, Fusion 360 `Modular wall.fbx`, `Modular_Wall.fbx` & `Modular_Wall_.fbx`), `KERUEN` app promo (`keruen.mp4`), `MEMORY: Lost Memories` game trailer (`memory_trailer.mp4`), 3D Cafe Diorama Renders, Street Photography Study, and QA Review
 
 *(GitHub usernames can be added here prior to final repository submission.)*
 
@@ -28,7 +28,7 @@ Then open **`http://localhost:8000`** in Chrome, Edge, or Firefox.
 ## Multi-Page Structure
 - `index.html` — Home introduction, Canvas 2D kinetic vector field, 4 media portals, and showreel preview
 - `images.html` — 01 / Image Editing: 11 distinct visual projects (renders, 3D cafe dioramas, street photography, diagrams), aspect-preserving fullscreen lightbox, and interactive Canvas 2D Before/After & Color Grading Lab
-- `video.html` — 02 / Video Editing: 22 VFX/simulation/motion videos (including `KERUEN` app motion promo) with direct playback, full-screen support, and production credits
+- `video.html` — 02 / Video Editing: 23 VFX/simulation/motion videos (including `KERUEN` promo & `MEMORY: Lost Memories` trailer) with direct playback, full-screen support, and production credits
 - `audio.html` — 03 / Audio Editing: 6 normalized audio tracks (VFX mixes & OBD Engine Sim synthesis) + live Canvas 2D Web Audio spectrum visualizer
 - `3d.html` — 04 / 3D Graphics: Interactive Three.js PBR/FBX model viewer (Arrow OBJ, Wooden Bow FBX, Leather Saddle FBX, Stylized Bird FBX, Animated Ball FBX, Modular wall FBX, Modular_Wall FBX, Modular_Wall_ FBX) + Maya rigging & external CAD notes
 - `team.html` — 05 / Team Contributions table & Engineering Archive
