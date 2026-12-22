@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=11">
+  <link rel="stylesheet" href="css/style.css?v=12">
   <script type="importmap">
     {
       "imports": {
@@ -16,8 +16,8 @@
       }
     }
   </script>
-  <script src="js/main.js?v=11" defer></script>
-  <script type="module" src="js/viewer3d.js?v=11"></script>
+  <script src="js/main.js?v=12" defer></script>
+  <script type="module" src="js/viewer3d.js?v=12"></script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -60,7 +60,7 @@
         <div class="page-hero-top">
           <div>
             <span class="kicker">04 / 3D Graphics &amp; Interactive WebGL</span>
-            <h1 class="display-title display-lg">INTERACTIVE<br>3D VIEWER<span class="sup-index">14</span></h1>
+            <h1 class="display-title display-lg">INTERACTIVE<br>3D VIEWER<span class="sup-index">20</span></h1>
             <p class="lead-text">
               Explore 3D models directly in the browser with Three.js. Rotate, orbit, and zoom using mouse, touch, or keyboard controls, toggle wireframe topology, and switch studio lighting rigs.
             </p>
@@ -91,6 +91,12 @@
               <button type="button" class="filter-pill" data-model="hw2_model" aria-pressed="false">10 / HW2 3D (GLB)</button>
               <button type="button" class="filter-pill" data-model="max_anim" aria-pressed="false">11 / Max (GLB + Anim)</button>
               <button type="button" class="filter-pill" data-model="final_project_anim" aria-pressed="false">12 / Final Project (GLB + Anim)</button>
+              <button type="button" class="filter-pill" data-model="caller" aria-pressed="false">13 / Caller (GLB)</button>
+              <button type="button" class="filter-pill" data-model="sun" aria-pressed="false">14 / Sun (GLB)</button>
+              <button type="button" class="filter-pill" data-model="gun" aria-pressed="false">15 / Gun (GLB)</button>
+              <button type="button" class="filter-pill" data-model="beach_buggy" aria-pressed="false">16 / Beach Buggy (GLB)</button>
+              <button type="button" class="filter-pill" data-model="dance_anim" aria-pressed="false">17 / Dance (GLB + Anim)</button>
+              <button type="button" class="filter-pill" data-model="plane" aria-pressed="false">18 / Plane (GLB)</button>
             </div>
             <div class="header-controls">
               <button type="button" class="icon-btn" id="v3d-rotate" aria-pressed="true">AUTO-ROTATE: ON</button>
@@ -305,6 +311,108 @@
               </dl>
               <div style="margin-top: auto; padding-top: 0.65rem;">
                 <button type="button" class="btn btn-primary" data-select-model="final_project_anim">Play Final Project in 3D ↑</button>
+              </div>
+            </div>
+          </article>
+
+          <article data-author="rashid" class="work-card span-4 reveal">
+            <div class="work-body">
+              <div class="work-header">
+                <h2 class="work-title">13 — Caller Character (Maya GLB)<span class="sup-index">15</span></h2>
+                <span class="work-tag">Maya 2026 → GLB</span>
+              </div>
+              <dl class="work-meta-list">
+                <div><dt>Concept</dt><dd>Stylized character scene exported from <code>Caller.mb</code> with embedded materials and lighting.</dd></div>
+                <div><dt>Tools</dt><dd>Autodesk Maya 2026, Draco GLB, Three.js GLTFLoader.</dd></div>
+                <div><dt>Author</dt><dd>Rashid Srazhadin</dd></div>
+              </dl>
+              <div style="margin-top: auto; padding-top: 0.65rem;">
+                <button type="button" class="btn btn-primary" data-select-model="caller">Load Caller in 3D ↑</button>
+              </div>
+            </div>
+          </article>
+
+          <article data-author="rashid" class="work-card span-4 reveal">
+            <div class="work-body">
+              <div class="work-header">
+                <h2 class="work-title">14 — Sun System Scene (Maya GLB)<span class="sup-index">16</span></h2>
+                <span class="work-tag">Maya 2026 → GLB</span>
+              </div>
+              <dl class="work-meta-list">
+                <div><dt>Concept</dt><dd>Solar / orbital 3D composition exported from <code>sun.mb</code> with textures and animation.</dd></div>
+                <div><dt>Tools</dt><dd>Autodesk Maya 2026, Blender Draco glTF pipeline, Three.js.</dd></div>
+                <div><dt>Author</dt><dd>Rashid Srazhadin</dd></div>
+              </dl>
+              <div style="margin-top: auto; padding-top: 0.65rem;">
+                <button type="button" class="btn btn-primary" data-select-model="sun">Load Sun in 3D ↑</button>
+              </div>
+            </div>
+          </article>
+
+          <article data-author="rashid" class="work-card span-4 reveal">
+            <div class="work-body">
+              <div class="work-header">
+                <h2 class="work-title">15 — Gun Hard-Surface (Maya GLB)<span class="sup-index">17</span></h2>
+                <span class="work-tag">Maya 2026 → GLB</span>
+              </div>
+              <dl class="work-meta-list">
+                <div><dt>Concept</dt><dd>Hard-surface weapon prop modeled in Autodesk Maya (<code>Gun.mb</code>).</dd></div>
+                <div><dt>Tools</dt><dd>Autodesk Maya 2026, polygonal beveling, Draco GLB export.</dd></div>
+                <div><dt>Author</dt><dd>Rashid Srazhadin</dd></div>
+              </dl>
+              <div style="margin-top: auto; padding-top: 0.65rem;">
+                <button type="button" class="btn btn-primary" data-select-model="gun">Load Gun in 3D ↑</button>
+              </div>
+            </div>
+          </article>
+
+          <article data-author="rashid" class="work-card span-4 reveal">
+            <div class="work-body">
+              <div class="work-header">
+                <h2 class="work-title">16 — Beach Buggy Racing Car 2<span class="sup-index">18</span></h2>
+                <span class="work-tag">Vehicle · Maya GLB</span>
+              </div>
+              <dl class="work-meta-list">
+                <div><dt>Concept</dt><dd>Stylized off-road racing buggy vehicle modeled from <code>beach buggy racing car 2.mb</code>.</dd></div>
+                <div><dt>Tools</dt><dd>Autodesk Maya 2026, vehicle modeling, PBR materials, GLB export.</dd></div>
+                <div><dt>Author</dt><dd>Rashid Srazhadin</dd></div>
+              </dl>
+              <div style="margin-top: auto; padding-top: 0.65rem;">
+                <button type="button" class="btn btn-primary" data-select-model="beach_buggy">Load Beach Buggy ↑</button>
+              </div>
+            </div>
+          </article>
+
+          <article data-author="rashid" class="work-card span-4 reveal">
+            <div class="work-body">
+              <div class="work-header">
+                <h2 class="work-title">17 — Dance Character (GLB + Anim)<span class="sup-index">19</span></h2>
+                <span class="work-tag">Baked Anim · Maya GLB</span>
+              </div>
+              <dl class="work-meta-list">
+                <div><dt>Concept</dt><dd>Full-body character dance animation baked from <code>dance.mb</code> into real-time WebGL.</dd></div>
+                <div><dt>Tools</dt><dd>Autodesk Maya 2026 skeletal animation bake, Draco GLB, AnimationMixer.</dd></div>
+                <div><dt>Author</dt><dd>Rashid Srazhadin</dd></div>
+              </dl>
+              <div style="margin-top: auto; padding-top: 0.65rem;">
+                <button type="button" class="btn btn-primary" data-select-model="dance_anim">Play Dance Anim in 3D ↑</button>
+              </div>
+            </div>
+          </article>
+
+          <article data-author="rashid" class="work-card span-4 reveal">
+            <div class="work-body">
+              <div class="work-header">
+                <h2 class="work-title">18 — Aircraft / Plane (Maya GLB)<span class="sup-index">20</span></h2>
+                <span class="work-tag">Hard-Surface · GLB</span>
+              </div>
+              <dl class="work-meta-list">
+                <div><dt>Concept</dt><dd>Hard-surface aircraft model converted from <code>plane.mb</code> with materials intact.</dd></div>
+                <div><dt>Tools</dt><dd>Autodesk Maya 2026, clean topology, Draco GLB export.</dd></div>
+                <div><dt>Author</dt><dd>Rashid Srazhadin</dd></div>
+              </dl>
+              <div style="margin-top: auto; padding-top: 0.65rem;">
+                <button type="button" class="btn btn-primary" data-select-model="plane">Load Plane in 3D ↑</button>
               </div>
             </div>
           </article>

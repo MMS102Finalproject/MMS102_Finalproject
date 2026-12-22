@@ -216,6 +216,50 @@ if (container) {
       preserveMaterials: true,
       preserveLights: true,
       playAnimation: true
+    },
+    caller: {
+      label: "Caller Character (Maya GLB)",
+      type: "glb",
+      path: "assets/models/maya/caller.glb",
+      preserveMaterials: true,
+      preserveLights: true
+    },
+    sun: {
+      label: "Sun System Scene (Maya GLB)",
+      type: "glb",
+      path: "assets/models/maya/sun.glb",
+      preserveMaterials: true,
+      preserveLights: true,
+      playAnimation: true
+    },
+    gun: {
+      label: "Sci-Fi / Tactical Gun (Maya GLB)",
+      type: "glb",
+      path: "assets/models/maya/gun.glb",
+      preserveMaterials: true,
+      preserveLights: true
+    },
+    beach_buggy: {
+      label: "Beach Buggy Racing Car 2 (Maya GLB)",
+      type: "glb",
+      path: "assets/models/maya/beach_buggy.glb",
+      preserveMaterials: true,
+      preserveLights: true
+    },
+    dance_anim: {
+      label: "Dance Character Rig (GLB + Anim)",
+      type: "glb",
+      path: "assets/models/maya/dance_anim.glb",
+      preserveMaterials: true,
+      preserveLights: true,
+      playAnimation: true
+    },
+    plane: {
+      label: "Aircraft / Plane Model (Maya GLB)",
+      type: "glb",
+      path: "assets/models/maya/plane.glb",
+      preserveMaterials: true,
+      preserveLights: true
     }
   };
 
