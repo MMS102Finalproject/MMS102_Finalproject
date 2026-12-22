@@ -460,3 +460,160 @@
 
     updateScrollUI();
   });
+
+  // 12. Studio Command Palette (Ctrl+K / Cmd+K)
+  document.addEventListener("DOMContentLoaded", () => {
+    const controls = document.querySelector(".site-header .header-controls");
+    if (!controls) return;
+
+    const trigger = document.createElement("button");
+    trigger.type = "button";
+    trigger.className = "icon-btn cmd-trigger";
+    trigger.id = "cmd-open-btn";
+    trigger.setAttribute("aria-label", "Open quick search palette (Ctrl+K)");
+    trigger.innerHTML = `<span>SEARCH</span><kbd class="cmd-kbd">Ctrl K</kbd>`;
+    controls.insertBefore(trigger, controls.firstChild);
+
+    const backdrop = document.createElement("div");
+    backdrop.className = "cmd-backdrop";
+    backdrop.id = "cmd-backdrop";
+    backdrop.setAttribute("role", "dialog");
+    backdrop.setAttribute("aria-modal", "true");
+    backdrop.setAttribute("aria-label", "Studio Command Palette");
+    backdrop.innerHTML = `
+      <div class="cmd-dialog">
+        <div class="cmd-input-row">
+          <span class="kicker" style="font-size:0.72rem;">⌘K</span>
+          <input type="text" class="cmd-input" id="cmd-input" placeholder="Search projects, 3D models, video, audio, or actions..." autocomplete="off">
+          <button type="button" class="icon-btn" id="cmd-close" style="height:30px;">ESC</button>
+        </div>
+        <div class="cmd-list" id="cmd-list" role="listbox"></div>
+        <div class="cmd-foot">
+          <span>↑↓ Navigate · Enter Open</span>
+          <span>MMS102 Studio Index</span>
+        </div>
+      </div>
+    `;
+    document.body.appendChild(backdrop);
+
+    const input = document.getElementById("cmd-input");
+    const list = document.getElementById("cmd-list");
+    const closeBtn = document.getElementById("cmd-close");
+
+    const ITEMS = [
+      { title: "00 / Home — Kinetic Exhibition", sub: "Page · Main overview & highlights", href: "index.html", tags: "home index overview" },
+      { title: "01 / Image Editing & Canvas 2D Lab", sub: "Page · 11 visual projects + Grading Lab", href: "images.html", tags: "images photos renders canvas lab" },
+      { title: "02 / Video Editing & VFX", sub: "Page · 21 films, 3D/2D & concert visuals", href: "video.html", tags: "video vfx parkour drift concert ai" },
+      { title: "03 / Audio Editing & Spectrum Visualizer", sub: "Page · 7 mixes & OBD engine acoustics", href: "audio.html", tags: "audio sound design engine sfx" },
+      { title: "04 / Interactive 3D Graphics Viewer", sub: "Page · Three.js PBR models & Fusion 360", href: "3d.html", tags: "3d webgl threejs arrow bow saddle bird ball wall" },
+      { title: "05 / Team Contributions & Archive", sub: "Page · Rashid Srazhadin & Zhaksybaiuly Assyl", href: "team.html", tags: "team contributions archive geoai" },
+      { title: "Case Study: Interactive 360° Maya Dome", sub: "Rashid · Three.js 360° spherical panorama", href: "project-maya-renders.html", tags: "360 maya panorama dome" },
+      { title: "Case Study: Ishtar Rosette Jewelry Ring", sub: "Rashid · 16 CAD renders & Figma deck", href: "project-jewelry.html", tags: "jewelry ring ishtar rosette" },
+      { title: "Case Study: BrandBook Identity System", sub: "Rashid · 16 Illustrator spreads", href: "project-brandbook.html", tags: "brandbook illustrator identity" },
+      { title: "Case Study: Character Design Look-Dev", sub: "Rashid · 6 Arnold studio passes", href: "project-character.html", tags: "character maya arnold" },
+      { title: "Case Study: DFM Wave Portal", sub: "Rashid · 3D assembly & CNC nesting", href: "project-dfm.html", tags: "dfm cad nesting" },
+      { title: "Case Study: Photoshop Concept Sketch", sub: "Rashid · Digital ink & value plate", href: "project-sketch.html", tags: "sketch photoshop drawing" },
+      { title: "Assyl: 3D Cafe Diorama & Alley Photo", sub: "Zhaksybaiuly Assyl · Images showcase", href: "images.html", tags: "assyl cafe exterior topdown alley" },
+      { title: "Assyl: Ball Scene & Fusion 360 Modular Wall", sub: "Zhaksybaiuly Assyl · 3D Graphics viewer", href: "3d.html", tags: "assyl ball modular wall fusion 360" },
+      { title: "Action: Toggle Dark / Light Theme", sub: "Interface · Dramatic radial iris switch", action: () => document.getElementById("theme-toggle")?.click(), tags: "theme dark light" },
+      { title: "Action: Toggle Studio Motion FX", sub: "Accessibility · Enable or pause animations", action: () => document.getElementById("motion-toggle")?.click(), tags: "motion fx reduced" },
+      { title: "Filter: Show All Team Works (ALL)", sub: "Portfolio Switcher · Rashid + Assyl", action: () => document.querySelector('.switcher-btn[data-portfolio="all"]')?.click(), tags: "all team filter" },
+      { title: "Filter: Rashid Srazhadin Only (R.S)", sub: "Portfolio Switcher · Filter to R.S", action: () => document.querySelector('.switcher-btn[data-portfolio="rashid"]')?.click(), tags: "rashid filter" },
+      { title: "Filter: Zhaksybaiuly Assyl Only (A.Z)", sub: "Portfolio Switcher · Filter to A.Z", action: () => document.querySelector('.switcher-btn[data-portfolio="assyl"]')?.click(), tags: "assyl filter" }
+    ];
+
+    let filtered = ITEMS;
+    let selectedIdx = 0;
+
+    function renderList() {
+      if (!list) return;
+      if (filtered.length === 0) {
+        list.innerHTML = `<div class="cmd-empty">No matching works or commands found.</div>`;
+        return;
+      }
+      list.innerHTML = filtered
+        .map(
+          (item, i) => `
+          <button type="button" class="cmd-item ${i === selectedIdx ? "is-selected" : ""}" data-cmd-idx="${i}" role="option" aria-selected="${i === selectedIdx}">
+            <span class="cmd-item-title">${item.title}</span>
+            <span class="cmd-item-sub">${item.sub}</span>
+          </button>`
+        )
+        .join("");
+
+      list.querySelectorAll(".cmd-item").forEach((btn) => {
+        btn.addEventListener("click", () => executeItem(Number(btn.dataset.cmdIdx)));
+      });
+    }
+
+    function executeItem(idx) {
+      const item = filtered[idx];
+      if (!item) return;
+      closePalette();
+      if (item.action) {
+        item.action();
+      } else if (item.href) {
+        window.location.href = item.href;
+      }
+    }
+
+    function openPalette() {
+      filtered = ITEMS;
+      selectedIdx = 0;
+      if (input) input.value = "";
+      renderList();
+      backdrop.classList.add("is-open");
+      setTimeout(() => input?.focus(), 20);
+    }
+
+    function closePalette() {
+      backdrop.classList.remove("is-open");
+    }
+
+    trigger.addEventListener("click", openPalette);
+    closeBtn?.addEventListener("click", closePalette);
+    backdrop.addEventListener("click", (e) => {
+      if (e.target === backdrop) closePalette();
+    });
+
+    input?.addEventListener("input", () => {
+      const q = input.value.trim().toLowerCase();
+      filtered = q
+        ? ITEMS.filter(
+            (it) =>
+              it.title.toLowerCase().includes(q) ||
+              it.sub.toLowerCase().includes(q) ||
+              it.tags.toLowerCase().includes(q)
+          )
+        : ITEMS;
+      selectedIdx = 0;
+      renderList();
+    });
+
+    input?.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowDown") {
+        e.preventDefault();
+        if (filtered.length) selectedIdx = (selectedIdx + 1) % filtered.length;
+        renderList();
+      } else if (e.key === "ArrowUp") {
+        e.preventDefault();
+        if (filtered.length) selectedIdx = (selectedIdx - 1 + filtered.length) % filtered.length;
+        renderList();
+      } else if (e.key === "Enter") {
+        e.preventDefault();
+        executeItem(selectedIdx);
+      } else if (e.key === "Escape") {
+        closePalette();
+      }
+    });
+
+    window.addEventListener("keydown", (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        if (backdrop.classList.contains("is-open")) closePalette();
+        else openPalette();
+      } else if (e.key === "Escape" && backdrop.classList.contains("is-open")) {
+        closePalette();
+      }
+    });
+  });
