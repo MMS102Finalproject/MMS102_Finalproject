@@ -372,7 +372,11 @@ if (container) {
   function fitCameraToObject(obj, cfg) {
     obj.updateMatrixWorld(true);
     const focusTarget = cfg?.focusObjectName ? obj.getObjectByName(cfg.focusObjectName) || obj : obj;
-    const box = new THREE.Box3().setFromObject(focusTarget);
+    const box = new THREE.Box3();
+    focusTarget.traverse((c) => {
+      if (c.isMesh) box.expandByObject(c);
+    });
+    if (box.isEmpty()) box.setFromObject(focusTarget);
     const size = box.getSize(new THREE.Vector3());
     const center = box.getCenter(new THREE.Vector3());
     const maxDim = Math.max(size.x, size.y, size.z) || 1;
@@ -380,7 +384,11 @@ if (container) {
 
     obj.scale.multiplyScalar(scale);
     obj.updateMatrixWorld(true);
-    box.setFromObject(focusTarget);
+    box.makeEmpty();
+    focusTarget.traverse((c) => {
+      if (c.isMesh) box.expandByObject(c);
+    });
+    if (box.isEmpty()) box.setFromObject(focusTarget);
     box.getCenter(center);
 
     obj.position.sub(center);
@@ -515,11 +523,11 @@ if (container) {
           c.updateProjectionMatrix();
         });
       }
-      sceneCamIdx = -1;
+      sceneCamIdx = sceneCameras.length > 0 ? 0 : -1;
       if (camBtn) {
         camBtn.style.display = sceneCameras.length > 0 ? "inline-flex" : "none";
-        camBtn.textContent = "CAM: ORBIT";
-        camBtn.setAttribute("aria-pressed", "false");
+        camBtn.textContent = sceneCamIdx >= 0 ? `CAM: 1/${sceneCameras.length}` : "CAM: ORBIT";
+        camBtn.setAttribute("aria-pressed", String(sceneCamIdx >= 0));
       }
 
       const hasAnim = Boolean(cfg.playAnimation && obj.animations && obj.animations.length > 0);
